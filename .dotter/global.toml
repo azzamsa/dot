@@ -133,6 +133,9 @@ depends = ["shell"]
 [mpd.files]
 "utils/mpd" = "~/.config/mpd"
 
+[wlkbptr.files]
+"utils/wlkbptr" = "~/.config/wl-kbptr"
+
 #
 # Browsers
 #

@@ -65,7 +65,7 @@ binds {
     Mod+T { toggle-column-tabbed-display; }
 
     // Hints
-    Mod+S { spawn "sh" "-c" "wl-kbptr -o modes=tile,bisect,click"; }
+    Mod+S { spawn "sh" "-c" "wl-kbptr"; }
 
     // Handy
     Mod+f8 { spawn "sh" "-c" "handy --toggle-transcription"; }

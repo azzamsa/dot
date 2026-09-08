@@ -1,0 +1,20 @@
+[general]
+home_row_keys=nshtcaeimyo
+modes=tile,bisect,click
+
+[mode_tile]
+# Label text
+label_color=#ff66ff
+# Border color
+selectable_border_color=#f5e0dcff
+
+label_font_size=14 60% 150
+label_symbols=abcdefghijklmnopqrstuvwxyz
+
+[mode_bisect]
+# Label text
+label_color=#ff66ff
+label_font_size=22
+label_font_family=monospace
+even_area_bg_color=#00d3d0
+odd_area_border_color=#fec43f

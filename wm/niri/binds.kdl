@@ -1,33 +1,36 @@
 binds {
     // or hot corner, or do a four-finger swipe up on a touchpad
-    Mod+O repeat=false { toggle-overview; }
-    Mod+Q repeat=false { close-window; }
+    Mod+U repeat=false { toggle-overview; }
+    Mod+W repeat=false { close-window; }
 
-    Mod+Left  { focus-column-left; }
-    Mod+Down  { focus-window-down; }
-    Mod+Up    { focus-window-up; }
-    Mod+Right { focus-column-right; }
+    Mod+Left       { focus-column-left; }
+    Mod+Page_Down  { focus-window-down; }
+    Mod+Page_Up    { focus-window-up; }
+    Mod+Right      { focus-column-right; }
 
-    Mod+C  { focus-column-left; }
-    Mod+A  { focus-window-down; }
-    Mod+E  { focus-window-up; }
-    Mod+I  { focus-column-right; }
+    Mod+C          { focus-column-left; }
+    Mod+Semicolon  { focus-window-down; }
+    Mod+Slash      { focus-window-up; }
+    Mod+I          { focus-column-right; }
 
     // mouse with side scroll wheel
     Mod+WheelScrollRight      cooldown-ms=150  { focus-column-right; }
     Mod+WheelScrollLeft       cooldown-ms=150  { focus-column-left; }
     // I don't have fancy mouse
-    Mod+Alt+WheelScrollDown   cooldown-ms=150  { focus-column-right; }
-    Mod+Alt+WheelScrollUp     cooldown-ms=150  { focus-column-left; }
+    Mod+Ctrl+WheelScrollDown   cooldown-ms=150  { focus-column-right; }
+    Mod+Ctrl+WheelScrollUp     cooldown-ms=150  { focus-column-left; }
 
     Mod+Home { focus-column-first; }
     Mod+End  { focus-column-last; }
 
-    Mod+Page_Down   { focus-workspace-down; }
-    Mod+Page_Up     { focus-workspace-up; }
+    Mod+Down   { focus-workspace-down; }
+    Mod+Up     { focus-workspace-up; }
 
-    Mod+Slash      { focus-workspace-down; }
-    Mod+Semicolon  { focus-workspace-up; }
+    Mod+A      { focus-workspace-down; }
+    Mod+E      { focus-workspace-up; }
+
+    Mod+WheelScrollDown   cooldown-ms=150  {  focus-workspace-down; }
+    Mod+WheelScrollUp     cooldown-ms=150  {  focus-workspace-up;   }
 
     Mod+1 { focus-workspace 1; }
     Mod+2 { focus-workspace 2; }
@@ -65,7 +68,9 @@ binds {
     Mod+T { toggle-column-tabbed-display; }
 
     // Hints
-    Mod+S { spawn "sh" "-c" "wl-kbptr"; }
+    Mod+S           { spawn "sh" "-c" "neru scroll"; }
+    Mod+H           { spawn "sh" "-c" "neru recursive_grid"; }
+    Mod+Alt+H       { spawn "sh" "-c" "neru hints"; }
 
     // Handy
     Mod+f8 { spawn "sh" "-c" "handy --toggle-transcription"; }

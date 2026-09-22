@@ -6,3 +6,5 @@ extend-exclude = ["CHANGELOG.md", "**/*themes/**", "colors.fish", "**/assets/*",
 gir = "gir"
 # GoUp
 goup = "goup"
+# noice.nvim
+noice = "noice"

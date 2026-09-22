@@ -18,3 +18,15 @@ label_font_size=22
 label_font_family=monospace
 even_area_bg_color=#00d3d0
 odd_area_border_color=#fec43f
+
+
+## Configuration for floating mode ##
+[mode_floating]
+source=detect
+# Label text
+label_color=#ff66ff
+# Label color for selected regions
+label_select_color=#fd0d
+# Font family for labels
+label_font_family=monospace
+label_font_size=14 60% 150

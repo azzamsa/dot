@@ -9,7 +9,7 @@ packages = [
     # Terminals
     "wezterm",
     "ghostty",
-    # "kitty",
+    "kitty",
     # "alacritty",
     # "rio",
     # "foot",
@@ -40,10 +40,13 @@ packages = [
     # "lla",
     "eget",
     "jjui",
-    # "sane-break" # sane-break doesn't work with symlink
+    # sane-break doesn't work with symlink
+    # "sane-break"
     "mise",
     "satty",
     "mpd",
+    # "wlkbptr",
+    "neru",
 
     # Programming Languages
     "cargo",
@@ -59,9 +62,9 @@ packages = [
 
 [variables]
 user = "strider"
-editor = "hx"
+editor = "nvim"
 font = "JetBrainsMono Nerd Font"
 terminal_font_size = 20
 atuin_server = "https://shell.me.com"
-theme = "modus_vivendi"
+theme = "tokyo_black"
 wm_theme = "one"

@@ -136,6 +136,9 @@ depends = ["shell"]
 [wlkbptr.files]
 "utils/wlkbptr" = "~/.config/wl-kbptr"
 
+[neru.files]
+"utils/neru" = "~/.config/neru"
+
 #
 # Browsers
 #

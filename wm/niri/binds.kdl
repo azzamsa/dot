@@ -1,6 +1,9 @@
 binds {
     // or hot corner, or do a four-finger swipe up on a touchpad
-    Mod+U repeat=false { toggle-overview; }
+    Mod+O repeat=false { toggle-overview; }
+    Mod+L repeat=false { toggle-overview; }
+
+    Mod+Q repeat=false { close-window; }
     Mod+W repeat=false { close-window; }
 
     Mod+Left       { focus-column-left; }
@@ -68,9 +71,9 @@ binds {
     Mod+T { toggle-column-tabbed-display; }
 
     // Hints
+    Mod+N           { spawn "sh" "-c" "neru recursive_grid"; }
+    Mod+H           { spawn "sh" "-c" "neru bisect"; }
     Mod+S           { spawn "sh" "-c" "neru scroll"; }
-    Mod+H           { spawn "sh" "-c" "neru recursive_grid"; }
-    Mod+Alt+H       { spawn "sh" "-c" "neru hints"; }
 
     // Handy
     Mod+f8 { spawn "sh" "-c" "handy --toggle-transcription"; }

@@ -1,0 +1,117 @@
+[theme.light]
+surface = "#EEF2FF"
+accent = "#ff66ff"
+accent_alt = "#0B2377"
+on_accent_alt = "#F8FAFF"
+text = "#17327A"
+
+[theme.dark]
+surface = "#0A1338"
+accent = "#efef00"
+accent_alt = "#00eff0"
+on_accent_alt = "#081022"
+text = "#ffffff"
+
+[hints.ui]
+font_size = 10
+font_family = "monospace"
+
+# Recursive grid mode (recommended)
+[recursive_grid]
+keys = "nshtcaeil"
+
+[recursive_grid.ui]
+font_size = 15
+font_family = "monospace"
+
+[recursive_grid.hotkeys]
+"Escape" = "idle"
+"Return" = "idle"
+"`" = "toggle-cursor-follow-selection"
+
+"Space" = "action reset"
+"Backspace" = "action backspace"
+
+"p" = "action left_click"
+"y" = "action right_click"
+"'" = "action middle_click"
+
+"Shift+I" = "action left_click --state down"
+"Shift+U" = "action left_click --state up"
+
+"Up" = "action move_mouse_relative --dx=0 --dy=-10"
+"Down" = "action move_mouse_relative --dx=0 --dy=10"
+"Left" = "action move_mouse_relative --dx=-10 --dy=0"
+"Right" = "action move_mouse_relative --dx=10 --dy=0"
+
+[scroll.hotkeys]
+"Escape" = "idle"
+"Return" = "idle"
+
+"e" = "action scroll_up"
+"a" = "action scroll_down"
+"c" = "action scroll_left"
+"i" = "action scroll_right"
+
+"gg" = "action go_top"
+"Shift+G" = "action go_bottom"
+
+";" = "action page_up"
+"/" = "action page_down"
+"PageUp" = "action page_up"
+"PageDown" = "action page_down"
+
+"p" = "action left_click"
+"y" = "action right_click"
+"'" = "action middle_click"
+
+"Shift+I" = "action left_click --state down"
+"Shift+U" = "action left_click --state up"
+
+"Up" = "action move_mouse_relative --dx=0 --dy=-10"
+"Down" = "action move_mouse_relative --dx=0 --dy=10"
+"Left" = "action move_mouse_relative --dx=-10 --dy=0"
+"Right" = "action move_mouse_relative --dx=10 --dy=0"
+
+[mode_indicator.ui]
+font_size = 20
+font_family = "monospace"
+border_width = 4
+
+[bisect.hotkeys]
+"Escape" = "idle"
+"Return" = "idle"
+"`" = "toggle-cursor-follow-selection"
+
+"c" = "action bisect --direction=left"
+"a" = "action bisect --direction=down"
+"e" = "action bisect --direction=up"
+"i" = "action bisect --direction=right"
+
+"g" = "action bisect --direction=up_left"
+"u" = "action bisect --direction=up_right"
+"w" = "action bisect --direction=down_left"
+";" = "action bisect --direction=down_right"
+
+"Up" = "action move_mouse_relative --dx=0 --dy=-10"
+"Down" = "action move_mouse_relative --dx=0 --dy=10"
+"Left" = "action move_mouse_relative --dx=-10 --dy=0"
+"Right" = "action move_mouse_relative --dx=10 --dy=0"
+
+"Space" = "action reset"
+"Backspace" = "action backspace"
+
+"p" = "action left_click"
+"y" = "action right_click"
+"'" = "action middle_click"
+
+"Shift+I" = "action left_click --state down"
+"Shift+U" = "action left_click --state up"
+
+# Smooth cursor (animates cursor movement between positions)
+[smooth_cursor]
+move_mouse_enabled = true # Enable smooth mouse movement
+
+# Smooth scroll (animates scroll actions with eased chunking)
+[smooth_scroll]
+enabled = true

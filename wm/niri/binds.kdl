@@ -4,17 +4,21 @@ binds {
     Mod+L repeat=false { toggle-overview; }
 
     Mod+Q repeat=false { close-window; }
-    Mod+W repeat=false { close-window; }
 
     Mod+Left       { focus-column-left; }
     Mod+Page_Down  { focus-window-down; }
     Mod+Page_Up    { focus-window-up; }
     Mod+Right      { focus-column-right; }
-
+    //
     Mod+C          { focus-column-left; }
     Mod+Semicolon  { focus-window-down; }
     Mod+Slash      { focus-window-up; }
     Mod+I          { focus-column-right; }
+
+    Mod+Ctrl+C          { move-column-left; }
+    Mod+Ctrl+Semicolon  { move-window-down; }
+    Mod+Ctrl+Slash      { move-window-up; }
+    Mod+Ctrl+I          { move-column-right; }
 
     // mouse with side scroll wheel
     Mod+WheelScrollRight      cooldown-ms=150  { focus-column-right; }
@@ -23,14 +27,19 @@ binds {
     Mod+Ctrl+WheelScrollDown   cooldown-ms=150  { focus-column-right; }
     Mod+Ctrl+WheelScrollUp     cooldown-ms=150  { focus-column-left; }
 
-    Mod+Home { focus-column-first; }
-    Mod+End  { focus-column-last; }
-
+    Mod+Home   { focus-column-first; }
+    Mod+End    { focus-column-last; }
     Mod+Down   { focus-workspace-down; }
     Mod+Up     { focus-workspace-up; }
-
     Mod+A      { focus-workspace-down; }
     Mod+E      { focus-workspace-up; }
+
+    Mod+Ctrl+Home        { move-column-to-first; }
+    Mod+Ctrl+End         { move-column-to-last; }
+    Mod+Ctrl+Down  { move-column-to-workspace-down; }
+    Mod+Ctrl+Up    { move-column-to-workspace-up; }
+    Mod+Ctrl+A     { move-column-to-workspace-down; }
+    Mod+Ctrl+E     { move-column-to-workspace-up; }
 
     Mod+WheelScrollDown   cooldown-ms=150  {  focus-workspace-down; }
     Mod+WheelScrollUp     cooldown-ms=150  {  focus-workspace-up;   }
@@ -38,10 +47,14 @@ binds {
     Mod+1 { focus-workspace 1; }
     Mod+2 { focus-workspace 2; }
     Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
     // I usually use the mouse
     Mod+Ctrl+1 { move-column-to-workspace 1; }
     Mod+Ctrl+2 { move-column-to-workspace 2; }
     Mod+Ctrl+3 { move-column-to-workspace 3; }
+    Mod+Ctrl+4 { move-column-to-workspace 4; }
+    Mod+Ctrl+5 { move-column-to-workspace 5; }
 
     Mod+R { switch-preset-column-width; }
     Mod+Shift+R { switch-preset-window-height; }
@@ -53,9 +66,11 @@ binds {
     // Makes the column "fill the rest of the space".
     Mod+Ctrl+F { expand-column-to-available-width; }
 
-    Mod+X { center-column; }
+    Mod+M { maximize-window-to-edges; }
+
+    Mod+K { center-column; }
     // Center all fully visible columns on screen.
-    Mod+Ctrl+X { center-visible-columns; }
+    Mod+Ctrl+K { center-visible-columns; }
 
     // Finer adjustments.
     Mod+Minus { set-window-height "-10%"; }
@@ -68,11 +83,11 @@ binds {
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }
 
     // Toggle tabbed column display mode.
-    Mod+T { toggle-column-tabbed-display; }
+    Mod+W { toggle-column-tabbed-display; }
 
     // Hints
-    Mod+N           { spawn "sh" "-c" "neru recursive_grid"; }
-    Mod+H           { spawn "sh" "-c" "neru bisect"; }
+    Mod+H           { spawn "sh" "-c" "neru recursive_grid"; }
+    Mod+T           { spawn "sh" "-c" "neru bisect"; }
     Mod+S           { spawn "sh" "-c" "neru scroll"; }
 
     // Handy

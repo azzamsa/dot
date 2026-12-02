@@ -1,4 +1,0 @@
-[shell.variables]
-pkg = "sudo nala"
-install = "sudo apt install"
-uninstall = "sudo apt purge"

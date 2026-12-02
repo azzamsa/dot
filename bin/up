@@ -24,11 +24,6 @@ const SELECTED_FLATPAK_PACKAGES = [
     it.mijorus.gearlever
 ]
 
-const SELECTED_CARGO_PACKAGES = [
-    dotter
-    nu
-]
-
 def task-flatpak [--full]: nothing -> nothing {
     if $full {
         flatpak update
@@ -42,11 +37,7 @@ def task-appimages []: nothing -> nothing {
 }
 
 def task-cargo [--full]: nothing -> nothing {
-    if $full {
-        cargo install-update --all --locked
-    } else {
-        cargo install-update ...$SELECTED_CARGO_PACKAGES
-    }
+    cargo install-update --all --locked
     rustup update stable
 }
 

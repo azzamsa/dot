@@ -5,6 +5,7 @@ cargo-binstall = "latest"
 # shell prompt
 atuin = "latest"
 zoxide = "latest"
+starship = "latest"
 
 # cli tools
 dua = "latest"
@@ -20,6 +21,7 @@ jaq = "latest"
 "cargo:cargo-update" = "latest"
 "cargo:goup-rs" = "latest"
 "cargo:ttyper" = "latest"
+"cargo:genact" = "latest"
 
 "pipx:grip" = "latest"
 "pipx:qmk" = "latest"

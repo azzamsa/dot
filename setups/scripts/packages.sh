@@ -9,7 +9,7 @@ sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/t
 # cores
 cores=(
   niri dms bibata-cursor-theme satty
-  fish starship eza
+  fish eza
   zoxide bat yazi fd-find ripgrep
   ghostty kitty
 )

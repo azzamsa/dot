@@ -2,13 +2,16 @@
 dotfiles.root = ".."
 
 [vars]
-editor = "nvim"
-font = "Maple Mono NF"
-terminal_font_size = "20.5"
-wm_theme = "one"
-theme = "modus_vivendi"
 install = "sudo dnf install"
 uninstall = "sudo dnf remove"
+
+editor = "nvim"
+wm_theme = "one"
+theme = "modus_vivendi"
+terminal_font_size = "20.5"
+
+font = "Maple Mono NF"
+# font = "JetBrains Mono"
 
 [dotfiles]
 # Single files. Directories are deployed as groups below.
@@ -162,7 +165,7 @@ depends = ["check", "audit:*"]
 # Apply automatic fixes, then check.
 # Intended for use before commit or push.
 description = "Enforce rules"
-depends = ["update-example", "fmt", "check"]
+depends = ["fmt", "check"]
 
 [tasks.check]
 # Quality check. Primarily used in CI.

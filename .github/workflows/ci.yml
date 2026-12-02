@@ -16,8 +16,15 @@ jobs:
 
       - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
-          install: true
+          install: false
           cache: true
+
+      # Install cargo-binstall first so `cargo:*` tools download prebuilt binaries.
+      - name: Install cargo-binstall
+        run: mise use --global cargo-binstall
+
+      - name: Install tools
+        run: mise install
 
       - name: Show version information
         shell: bash

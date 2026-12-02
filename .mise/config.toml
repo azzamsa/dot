@@ -18,6 +18,7 @@ uninstall = "sudo dnf remove"
 
 "~/.config/starship.toml" = { source = "../utils/starship/starship.toml", mode = "template" }
 "~/.local/share/cargo/config.toml" = { source = "../langs/cargo/config.toml", mode = "symlink" }
+"~/.config/SaneBreak/SaneBreak.ini" = { source = "../utils/sanebreak/SaneBreak.ini", mode = "copy" }
 "~/.config/mise/config.toml" = { source = "../utils/mise/config.toml", mode = "copy" }
 
 # Shell

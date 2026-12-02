@@ -45,7 +45,7 @@ packages = [
     "mise",
     "satty",
     "mpd",
-    # "wlkbptr",
+    "wlkbptr",
     "neru",
 
     # Programming Languages

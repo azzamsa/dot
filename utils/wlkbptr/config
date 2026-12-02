@@ -29,4 +29,4 @@ label_color=#ff66ff
 label_select_color=#fd0d
 # Font family for labels
 label_font_family=monospace
-label_font_size=14 60% 150
+label_font_size=22 50% 100

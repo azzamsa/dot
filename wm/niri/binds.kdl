@@ -15,6 +15,11 @@ binds {
     Mod+Slash      { focus-window-up; }
     Mod+I          { focus-column-right; }
 
+    Mod+Ctrl+Left       { move-column-left; }
+    Mod+Ctrl+Page_Down  { move-window-down; }
+    Mod+Ctrl+Page_Up    { move-window-up; }
+    Mod+Ctrl+Right      { move-column-right; }
+
     Mod+Ctrl+C          { move-column-left; }
     Mod+Ctrl+Semicolon  { move-window-down; }
     Mod+Ctrl+Slash      { move-window-up; }
@@ -86,13 +91,11 @@ binds {
     Mod+W { toggle-column-tabbed-display; }
 
     // Hints
-    Mod+H           { spawn "sh" "-c" "neru recursive_grid"; }
-    Mod+T           { spawn "sh" "-c" "neru bisect"; }
-    Mod+S           { spawn "sh" "-c" "neru scroll"; }
+    Mod+H      { spawn "sh" "-c" "wl-kbptr -o modes=tile,click"; }
+    Mod+T      { spawn "sh" "-c" "wl-kbptr -o modes=floating,click -o mode_floating.source=detect"; }
 
     // Handy
     Mod+f8 { spawn "sh" "-c" "handy --toggle-transcription"; }
-
 
     //
     // Media

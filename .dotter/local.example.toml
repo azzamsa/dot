@@ -63,8 +63,20 @@ packages = [
 [variables]
 user = "strider"
 editor = "nvim"
-font = "JetBrainsMono Nerd Font"
-terminal_font_size = 20
+terminal_font_size = 20.5
 atuin_server = "https://shell.me.com"
-theme = "tokyo_black"
 wm_theme = "one"
+
+theme = "modus_vivendi"
+# theme = "tokyo_black"
+# theme = "github_dark"
+# theme = "dracula"
+
+# font = "0xProto" # 19
+# font = "Nordwand Mono"
+# font = "Lyth Mono" # 20
+# font = "JetBrainsMono Nerd Font"
+font = "Maple Mono NF" # 20
+# font = "IoskeleyMonoTerm Nerd Font"
+# font = "Intel One Mono" # 21
+# font = "SauceCodePro Nerd Font"

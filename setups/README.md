@@ -51,7 +51,7 @@ $ # Wait until flatpak installed,
 Then in new terminal
 $ ./flatpak.sh
 
-$ ./cargo.sh
+$ mise install
 ```
 
 ## Configure Apps

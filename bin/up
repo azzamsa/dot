@@ -8,7 +8,6 @@ const SELECTED_SYSTEM_PACKAGES = [
     fish
     starship
     eza
-    zoxide
     yazi
     podman-compose
     mold

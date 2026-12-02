@@ -9,27 +9,4 @@ rustup component add rust-analyzer
 # shellcheck source=/dev/null
 source "$CARGO_HOME/env"
 
-#
-# Cargo
-#
-cargo install cargo-binstall
-
-pkgs=(
-  # core
-  dotter
-  nu
-  toor
-
-  # Utils
-  gitu
-  bilal
-  kondo
-
-  # Terra can't catch up
-  atuin
-  bob-nvim
-)
-
-for pkg in "${pkgs[@]}"; do
-    cargo binstall --no-confirm --no-symlinks --secure "$pkg"
-done
+mise install

@@ -1,20 +1,11 @@
-# Auto-deploy dotfiles on terminal start
-def --env dot-deploy [] {
-    let old = $env.PWD
-    cd ~/dot
-    dotter deploy
-    cd $old
-}
-dot-deploy
-
 #
 # Aliases
 #
 
 alias c = clear
 
-alias in = {{ install }}
-alias out = {{ uninstall }}
+alias in = {{ vars.install }}
+alias out = {{ vars.uninstall }}
 alias cin = cargo binstall --no-confirm --no-symlinks --secure
 alias cout = cargo remove
 

@@ -83,7 +83,7 @@ M.color_schemes = {
 
 function M.append(config)
     config.color_schemes = M.color_schemes
-    config.color_scheme = "{{ theme }}"
+    config.color_scheme = "{{ vars.theme }}"
     config.colors = {
         foreground = "#ffffff",
         background = "#000000",

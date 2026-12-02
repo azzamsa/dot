@@ -15,8 +15,8 @@ set -gx HISTFILESIZE 100000
 
 # Editors
 set -gx TERM xterm-256color
-set -gx VISUAL "{{ editor }}"
-set -gx EDITOR "{{ editor }}"
+set -gx VISUAL "{{ vars.editor }}"
+set -gx EDITOR "{{ vars.editor }}"
 
 #
 # Private envs

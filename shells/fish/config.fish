@@ -33,8 +33,8 @@ alias sudo 'sudo '
 alias cat bat
 
 # I don’t want to replace my commands each time I move to a different Linux distro.
-alias in '{{ install }}'
-alias out '{{ uninstall }}'
+alias in '{{ vars.install }}'
+alias out '{{ vars.uninstall }}'
 
 alias cin "cargo binstall --no-confirm --no-symlinks --secure"
 alias cout "cargo remove"
@@ -143,7 +143,7 @@ end
 # Theme
 #
 
-set -g theme "{{ theme }}"
+set -g theme "{{ vars.theme }}"
 source ~/.config/fish/colors.fish
 
 # Syntax Highlighting Colors

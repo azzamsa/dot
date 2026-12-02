@@ -2,7 +2,7 @@ copy_command "wl-copy" // I am using Wayland
 show_startup_tips false // default: true
 
 // https://zellij.dev/documentation/theme-list.html
-theme "{{ theme }}"
+theme "{{ vars.theme }}"
 
 ui {
     pane_frames {

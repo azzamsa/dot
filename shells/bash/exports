@@ -14,8 +14,8 @@ export HISTTIMEFORMAT="%d/%m/%y %T "
 export HISTCONTROL="ignoreboth"
 
 # Editors
-export VISUAL="{{ editor }}"
-export EDITOR="{{ editor }}"
+export VISUAL="{{ vars.editor }}"
+export EDITOR="{{ vars.editor }}"
 
 # Paths
 export PATH=~/.local/bin:$PATH

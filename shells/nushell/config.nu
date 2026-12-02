@@ -32,4 +32,4 @@ $env.config.hooks.env_change = {
 #
 # Themes
 #
-source ~/.config/nushell/themes/{{ theme }}.nu
+source ~/.config/nushell/themes/{{ vars.theme }}.nu

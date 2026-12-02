@@ -4,3 +4,6 @@
 
 # It just a link
 utils/yazi/theme.toml
+
+# Machine-specific mise vars
+.mise/config.local.toml

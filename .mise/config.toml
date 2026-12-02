@@ -1,5 +1,138 @@
-[env]
-MISE_TASK_MONOREPO_EXCLUDE_DIRS = "utils/mise"
+[settings]
+dotfiles.root = ".."
+
+[vars]
+editor = "nvim"
+font = "Maple Mono NF"
+terminal_font_size = "20.5"
+wm_theme = "one"
+theme = "modus_vivendi"
+install = "sudo dnf install"
+uninstall = "sudo dnf remove"
+
+[dotfiles]
+# Single files. Directories are deployed as groups below.
+"~/.bashrc" = { source = "../shells/bash/bashrc", mode = "template" }
+"~/.exports" = { source = "../shells/bash/exports", mode = "template" }
+"~/.bash_profile" = { source = "../shells/bash/bash_profile", mode = "template" }
+
+"~/.config/starship.toml" = { source = "../utils/starship/starship.toml", mode = "template" }
+"~/.local/share/cargo/config.toml" = { source = "../langs/cargo/config.toml", mode = "symlink" }
+"~/.config/mise/config.toml" = { source = "../utils/mise/config.toml", mode = "copy" }
+
+# Shell
+[dotfile_groups.fish]
+root = "shells/fish"
+target = "~/.config/fish"
+exclude = ["fish_variables"]
+entries."~/.config/fish/config.fish".mode = "template"
+entries."~/.config/fish/exports.fish".mode = "template"
+
+[dotfile_groups.nushell]
+root = "shells/nushell"
+target = "~/.config/nushell"
+entries."~/.config/nushell/config.nu".mode = "template"
+entries."~/.config/nushell/env.nu".mode = "template"
+
+# Terminals
+[dotfile_groups.ghostty]
+root = "terms/ghostty"
+target = "~/.config/ghostty"
+entries."~/.config/ghostty/config".mode = "template"
+
+[dotfile_groups.kitty]
+root = "terms/kitty"
+target = "~/.config/kitty"
+entries."~/.config/kitty/kitty.conf".mode = "template"
+
+# Fetchers
+[dotfile_groups.fastfetch]
+root = "fetchers/fastfetch"
+target = "~/.config/fastfetch"
+
+# Scripts
+[dotfile_groups.bin]
+target = "~/.local/bin"
+
+# Editor
+[dotfile_groups.neovide]
+root = "editors/neovide"
+target = "~/.config/neovide"
+entries."~/.config/neovide/config.toml".mode = "template"
+
+[dotfile_groups.helix]
+root = "editors/helix"
+target = "~/.config/helix"
+
+[dotfile_groups.zed]
+root = "editors/zed"
+target = "~/.config/zed"
+
+# VCS
+[dotfile_groups.git]
+root = "vcs/git"
+target = "~/.config/git"
+
+[dotfile_groups.jj]
+root = "vcs/jj"
+target = "~/.config/jj"
+
+# Utils
+[dotfile_groups.fontconfig]
+root = "utils/fontconfig"
+target = "~/.config/fontconfig"
+
+[dotfile_groups.gnupg]
+root = "utils/gnupg"
+target = "~/.gnupg"
+
+[dotfile_groups.atuin]
+root = "utils/atuin"
+target = "~/.config/atuin"
+entries."~/.config/atuin/config.toml".mode = "template"
+
+[dotfile_groups.zellij]
+root = "utils/zellij"
+target = "~/.config/zellij"
+entries."~/.config/zellij/config.kdl".mode = "template"
+
+[dotfile_groups.yazi]
+root = "utils/yazi"
+target = "~/.config/yazi"
+
+[dotfile_groups.jjui]
+root = "utils/jjui"
+target = "~/.config/jjui"
+
+[dotfile_groups.satty]
+root = "utils/satty"
+target = "~/.config/satty"
+
+[dotfile_groups.mpd]
+root = "utils/mpd"
+target = "~/.config/mpd"
+
+[dotfile_groups.wlkbptr]
+root = "utils/wlkbptr"
+target = "~/.config/wl-kbptr"
+
+[dotfile_groups.neru]
+root = "utils/neru"
+target = "~/.config/neru"
+
+# Window Managers
+[dotfile_groups.niri]
+root = "wm/niri"
+target = "~/.config/niri"
+
+[dotfile_groups.dms]
+root = "wm/dms"
+target = "~/.config/dms"
+entries."~/.config/dms/settings.json".mode = "template"
+
+[dotfile_groups.matugen]
+root = "wm/matugen"
+target = "~/.config/matugen"
 
 [tools]
 stylua = "latest"
@@ -8,6 +141,7 @@ typos = "latest"
 dprint = "latest"
 actionlint = "latest"
 zizmor = "latest"
+"aqua:suzuki-shunsuke/pinact" = "latest"
 shellcheck = "latest"
 "cargo:nu" = "latest"
 "cargo:nu-lint" = "latest"
@@ -20,7 +154,6 @@ depends = ["hooks"]
 
 [tasks.audit]
 # Extras, deep, thorough checks. Should be run locally.
-hide = true
 description = "Exhaustive quality check"
 depends = ["check", "audit:*"]
 
@@ -32,7 +165,6 @@ depends = ["update-example", "fmt", "check"]
 
 [tasks.check]
 # Quality check. Primarily used in CI.
-hide = true
 description = "Quality check"
 depends = "lint"
 
@@ -61,11 +193,15 @@ hide = true
 description = "Lint shell scripts"
 run = "grep -lE '^#!.*\\b(bash|sh)$' bin/* .mise/tasks/* setups/scripts/* | xargs -r shellcheck"
 
-[tasks.publish]
-alias = "p"
-description = "Publish configs and binaries"
+[tasks.apply]
+description = "Apply configs and binaries"
 depends = "lint"
-run = "dotter deploy"
+run = ["mise dot apply", { task = "theme" }]
+
+[tasks.theme]
+hide = true
+description = "Generate colors from the selected WM theme"
+run = "matugen json wm/dms/themes/{{ vars.wm_theme }}.json"
 
 [tasks.up]
 hide = true
@@ -78,7 +214,7 @@ interactive = true
 description = "Dependency analysis"
 run = [
     # Dependencies
-    "pnpx actions-up",
+    "pinact run --update",
     # GitHub CI
     "actionlint",
     "zizmor .github/workflows/*",

@@ -8,5 +8,3 @@ rustup default stable
 rustup component add rust-analyzer
 # shellcheck source=/dev/null
 source "$CARGO_HOME/env"
-
-mise install

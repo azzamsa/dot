@@ -1,50 +1,38 @@
-[settings]
-color_theme = "catppuccin"
-
 [tools]
-"cargo:atuin" = "latest"
-"cargo:beancount-language-server" = "latest"
-"cargo:bilal" = "latest"
+# core
+cargo-binstall = "latest"
+
+# shell prompt
+atuin = "latest"
+zoxide = "latest"
+
+# cli tools
+dua = "latest"
+nu = "latest"
+gitu = "latest"
+jaq = "latest"
+
+"cargo:kondo" = "latest"
+"cargo:motus" = "latest"
 "cargo:bob-nvim" = "latest"
 "cargo:cargo-binstall" = "latest"
 "cargo:cargo-edit" = "latest"
 "cargo:cargo-update" = "latest"
-"cargo:digs" = "latest"
-"cargo:dotter" = "latest"
-"cargo:dprint" = "latest"
-"cargo:dua-cli" = "latest"
-"cargo:git-cliff" = "latest"
-"cargo:gitu" = "latest"
 "cargo:goup-rs" = "latest"
-"cargo:jaq" = "latest"
-"cargo:just" = "latest"
-"cargo:just-lsp" = "latest"
-"cargo:kondo" = "latest"
-"cargo:motus" = "latest"
-"cargo:nu" = "latest"
-"cargo:nu-lint" = "latest"
-"cargo:taplo-cli" = "latest"
-"cargo:toor" = "latest"
 "cargo:ttyper" = "latest"
-"cargo:uwu_colors" = "latest"
-"cargo:zoxide" = "latest"
-"github:charmbracelet/crush" = "latest"
-"go:golang.org/x/tools/gopls" = "latest"
-"go:gotest.tools/gotestsum" = "latest"
-just = "latest"
-node = "26"
-"npm:bash-language-server" = "latest"
-"npm:fish-lsp" = "latest"
-"npm:vscode-css-languageservice" = "latest"
-"npm:yaml-language-server" = "latest"
-"pipx:beancount" = "latest"
+
 "pipx:grip" = "latest"
 "pipx:qmk" = "latest"
 "pipx:yt-dlp" = "latest"
-pnpm = "latest"
-poetry = "latest"
+
+# dev
 shellcheck = "latest"
 uv = "latest"
+git-cliff = "latest"
 zizmor = "latest"
+dprint = "latest"
 
-[env]
+# mine
+"cargo:digs" = "latest"
+"cargo:toor" = "latest"
+"cargo:bilal" = "latest"

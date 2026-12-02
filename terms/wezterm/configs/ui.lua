@@ -8,9 +8,9 @@ function M.append(config)
         cursor_thickness = 2,
         -- stylua: ignore start
         -- selene: allow(undefined_variable)
-        font_size = {{ terminal_font_size }}, -- default: 12.0
+        font_size = {{ vars.terminal_font_size }}, -- default: 12.0
         -- stylua: ignore end
-        font = wezterm.font_with_fallback({ "{{ font }}", "Noto Color Emoji" }),
+        font = wezterm.font_with_fallback({ "{{ vars.font }}", "Noto Color Emoji" }),
 
         enable_scroll_bar = true, --default: false
         scrollback_lines = 10000, --default: 3500

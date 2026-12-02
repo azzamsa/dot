@@ -28,7 +28,7 @@ code=(
   pkgconf perl-FindBin perl-IPC-Cmd openssl-devel
   # hurlfmt
   libxml2-devel
-  podman-compose telnet mise
+  podman-compose telnet mise just
 )
 
 # utils

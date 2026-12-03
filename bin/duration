@@ -1,7 +1,7 @@
 #!/usr/bin/env nu
 
 # Calculate duration between two times in "HH:MM-HH:MM" format
-# Usage: nu duration.nu "07:37-09:46"
+# Usage: duration "07:37-09:46"
 
 def to-minutes [t: string]: any -> int {
     let p = $t | split row :

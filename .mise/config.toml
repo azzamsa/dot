@@ -144,6 +144,14 @@ exclude = ["settings.json"]
 root = "wm/matugen"
 target = "~/.config/matugen"
 
+# [dotfile_groups.noctalia]
+# root = "wm/noctalia"
+# target = "~/.config/noctalia"
+
+[dotfile_groups.umbriel]
+root = "wm/umbriel"
+target = "~/.config/umbriel"
+
 [tools]
 stylua = "latest"
 "aqua:Kampfkarren/selene" = "latest"

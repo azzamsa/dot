@@ -23,6 +23,7 @@ font = "Maple Mono NF"
 "~/.local/share/cargo/config.toml" = { source = "../langs/cargo/config.toml", mode = "symlink" }
 "~/.config/SaneBreak/SaneBreak.ini" = { source = "../utils/sanebreak/SaneBreak.ini", mode = "copy" }
 "~/.config/mise/config.toml" = { source = "../utils/mise/config.toml", mode = "copy" }
+"~/.config/dms/settings.json/shared" = { source = "../wm/dms/settings.json", merge = true, template = "tera" }
 
 # Shell
 [dotfile_groups.fish]
@@ -132,7 +133,8 @@ target = "~/.config/niri"
 [dotfile_groups.dms]
 root = "wm/dms"
 target = "~/.config/dms"
-entries."~/.config/dms/settings.json".mode = "template"
+# DMS rewrites settings.json from its GUI; own only a few keys via the merge entry below.
+exclude = ["settings.json"]
 
 [dotfile_groups.matugen]
 root = "wm/matugen"

@@ -5,10 +5,23 @@ if [ -f "$HOME/.exports" ]; then
 	source "$HOME/.exports"
 fi
 
+# Load Bash completion in interactive shells.
+if [[ $- == *i* ]] && ! shopt -oq posix; then
+	if [ -f /usr/share/bash-completion/bash_completion ]; then
+		. /usr/share/bash-completion/bash_completion
+	elif [ -f /etc/bash_completion ]; then
+		. /etc/bash_completion
+	fi
+fi
+
 eval "$(atuin init bash)"
 eval "$(starship init bash)"
 eval "$(zoxide init bash)"
 eval "$(mise activate bash)"
+
+if [ -f "$HOME/.config/bash/colors.sh" ]; then
+	source "$HOME/.config/bash/colors.sh"
+fi
 
 . "$HOME/.local/share/cargo/env"
 
@@ -17,3 +30,44 @@ eval "$(mise activate bash)"
 if [ -f "$HOME/.config/meta/env" ]; then
     . "$HOME/.config/meta/env"
 fi
+
+# ls
+l() {
+	eza --icons --git "$@"
+}
+
+ls() {
+	l "$@"
+}
+
+la() {
+	eza --icons --git --all --octal-permissions --long "$@"
+}
+
+tree() {
+	eza --icons --tree "$@"
+}
+
+# Aliases
+alias ..='cd ..'
+alias ...='cd ../..'
+
+alias c='clear'
+alias g='git'
+alias gcl='git clone --depth 1'
+alias sudo='sudo '
+
+alias cat='bat'
+
+# I don’t want to replace my commands each time I move to a different Linux distro.
+alias in='{{ vars.install }}'
+alias out='{{ vars.uninstall }}'
+
+alias cin='cargo binstall --no-confirm --no-symlinks --secure'
+alias cout='cargo remove'
+
+# alias r='just'
+alias r='mise run' # runner
+alias f='nyazi' # file
+alias rr='root'
+alias x='scratch'

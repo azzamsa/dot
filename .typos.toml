@@ -1,5 +1,5 @@
 [files]
-extend-exclude = ["CHANGELOG.md", "**/*themes/**", "colors.fish", "**/assets/*", "**/shaders/**"]
+extend-exclude = ["CHANGELOG.md", "**/*themes/**", "colors.fish", "colors.sh", "**/assets/*", "**/shaders/**"]
 
 [default.extend-words]
 # GObject Introspection

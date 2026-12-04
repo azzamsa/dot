@@ -15,10 +15,6 @@ font = "Maple Mono NF"
 
 [dotfiles]
 # Single files. Directories are deployed as groups below.
-"~/.bashrc" = { source = "../shells/bash/bashrc", mode = "template" }
-"~/.exports" = { source = "../shells/bash/exports", mode = "template" }
-"~/.bash_profile" = { source = "../shells/bash/bash_profile", mode = "template" }
-
 "~/.config/starship.toml" = { source = "../utils/starship/starship.toml", mode = "template" }
 "~/.local/share/cargo/config.toml" = { source = "../langs/cargo/config.toml", mode = "symlink" }
 "~/.config/SaneBreak/SaneBreak.ini" = { source = "../utils/sanebreak/SaneBreak.ini", mode = "copy" }
@@ -26,6 +22,14 @@ font = "Maple Mono NF"
 "~/.config/dms/settings.json/shared" = { source = "../wm/dms/settings.json", merge = true, template = "tera" }
 
 # Shell
+[dotfile_groups.bash]
+root = "shells/bash"
+target = "~"
+entries."~/.bashrc" = { source = "bashrc", mode = "template" }
+entries."~/.exports" = { source = "exports", mode = "template" }
+entries."~/.bash_profile" = { source = "bash_profile", mode = "template" }
+entries."~/.config/bash/colors.sh" = { source = "colors.sh", mode = "template" }
+
 [dotfile_groups.fish]
 root = "shells/fish"
 target = "~/.config/fish"
@@ -40,10 +44,10 @@ entries."~/.config/nushell/config.nu".mode = "template"
 entries."~/.config/nushell/env.nu".mode = "template"
 
 # Terminals
-[dotfile_groups.ghostty]
-root = "terms/ghostty"
-target = "~/.config/ghostty"
-entries."~/.config/ghostty/config".mode = "template"
+# [dotfile_groups.ghostty]
+# root = "terms/ghostty"
+# target = "~/.config/ghostty"
+# entries."~/.config/ghostty/config".mode = "template"
 
 [dotfile_groups.kitty]
 root = "terms/kitty"
@@ -96,10 +100,10 @@ root = "utils/atuin"
 target = "~/.config/atuin"
 entries."~/.config/atuin/config.toml".mode = "template"
 
-[dotfile_groups.zellij]
-root = "utils/zellij"
-target = "~/.config/zellij"
-entries."~/.config/zellij/config.kdl".mode = "template"
+# [dotfile_groups.zellij]
+# root = "utils/zellij"
+# target = "~/.config/zellij"
+# entries."~/.config/zellij/config.kdl".mode = "template"
 
 [dotfile_groups.yazi]
 root = "utils/yazi"
@@ -121,9 +125,9 @@ target = "~/.config/mpd"
 root = "utils/wlkbptr"
 target = "~/.config/wl-kbptr"
 
-[dotfile_groups.neru]
-root = "utils/neru"
-target = "~/.config/neru"
+# [dotfile_groups.neru]
+# root = "utils/neru"
+# target = "~/.config/neru"
 
 # Window Managers
 [dotfile_groups.niri]

@@ -1,4 +1,3 @@
 #!/bin/sh
 
-export MISE_EXPERIMENTAL=1
-exec mise run lint --verbose
+exec mise run lint

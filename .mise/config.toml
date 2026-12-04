@@ -170,21 +170,21 @@ confirm = "⚠️ This command will alter your system. Continue?"
 description = "Setup the project"
 depends = ["hooks"]
 
+[tasks.ci]
+# Quality check. Primarily used in CI.
+description = "Quality check"
+depends = "lint"
+
 [tasks.audit]
 # Extras, deep, thorough checks. Should be run locally.
 description = "Exhaustive quality check"
 depends = ["check", "audit:*"]
 
-[tasks.fix]
+[tasks.check]
 # Apply automatic fixes, then check.
 # Intended for use before commit or push.
 description = "Enforce rules"
-depends = ["fmt", "check"]
-
-[tasks.check]
-# Quality check. Primarily used in CI.
-description = "Quality check"
-depends = "lint"
+depends = ["fmt", "lint"]
 
 [tasks.lint]
 # Minimal, fast feedback checks.
@@ -212,7 +212,7 @@ description = "Lint shell scripts"
 run = "grep -lE '^#!.*\\b(bash|sh)$' bin/* .mise/tasks/* setups/scripts/* | xargs -r shellcheck"
 
 [tasks.apply]
-description = "Apply configs and binaries"
+description = "Deploy configs and binaries"
 depends = "lint"
 run = ["mise dot apply", { task = "theme" }]
 

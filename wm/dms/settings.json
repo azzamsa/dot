@@ -5,7 +5,7 @@
   "matugenTemplateGtk": false,
   "matugenTemplateZenBrowser": false,
   "fontFamily": "Lexend Deca",
-  "monoFontFamily": "{{ vars.font }}",
+  "monoFontFamily": "JetBrains Mono",
   "fontScale": 1.2,
   "lockBeforeSuspend": true,
   "lockScreenPowerOffMonitorsOnLock": true

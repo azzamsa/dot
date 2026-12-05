@@ -1,9 +1,6 @@
 #!/usr/bin/env fish
 
-function fish_greeting
-    set -l quote (quotes --period)
-    echo "$(set_color magenta)$quote$(set_color normal)"
-end
+set fish_greeting # no greeting
 
 # Force true-color support; otherwise, the Neovim Terminal inside Neovide
 # (not the case with Neovim inside the Terminal) will use slightly different colors,
@@ -30,8 +27,6 @@ alias g git
 alias gcl 'git clone --depth 1'
 alias sudo 'sudo '
 
-alias cat bat
-
 # I don’t want to replace my commands each time I move to a different Linux distro.
 alias in '{{ vars.install }}'
 alias out '{{ vars.uninstall }}'
@@ -51,7 +46,8 @@ alias x scratch
 
 atuin init fish | source
 starship init fish | source
-zoxide init --cmd cd fish | source
+# z is too far to reach
+zoxide init --cmd j fish | source
 
 if status is-interactive
     mise activate fish | source
@@ -61,8 +57,12 @@ end
 # jj util completion fish | source
 
 source ~/.config/fish/exports.fish
-source ~/.local/share/cargo/env.fish
-source ~/.goup/env
+if test -f ~/.local/share/cargo/env.fish
+    source ~/.local/share/cargo/env.fish
+end
+if test -f ~/.goup/env
+    source ~/.goup/env
+end
 
 #
 # Functions

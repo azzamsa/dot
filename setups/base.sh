@@ -3,7 +3,11 @@ set -euo pipefail
 
 # Ask for the sudo password up front
 sudo -v
-while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
+while true; do
+    sudo -n true
+    sleep 60
+    kill -0 "$$" || exit
+done 2>/dev/null &
 
 # Respect XDG
 export XDG_DATA_HOME="$HOME/.local/share"

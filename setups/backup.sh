@@ -25,6 +25,7 @@ set -l paths \
     .local/share/atuin \
     .local/share/flatpak/overrides \
     .var/app/org.gnome.World.PikaBackup/config \
+    .var/app/com.calibre_ebook.calibre \
     .var/app/moe.kopuz.kopuz/config \
     .var/app/net.ankiweb.Anki/data \
     .face \

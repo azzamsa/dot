@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-sudo dnf install -y just bottom
-sudo dnf install -y zed
+sudo dnf install -y qt6ct qt5ct
+sudo dnf install -y zed just bottom nomacs steam-devices
 sudo dnf copr enable -y allanchain/sane-break && sudo dnf install -y sane-break
 
 # Fish Completions
 mkdir -p ~/.config/fish/completions
 atuin gen-completions --shell fish --out-dir ~/.config/fish/completions/
-just --completions fish > ~/.config/fish/completions/just.fish
-rg --generate complete-fish > ~/.config/fish/completions/rg.fish
-bob complete fish > ~/.config/fish/completions/bob.fish
+just --completions fish >~/.config/fish/completions/just.fish
+rg --generate complete-fish >~/.config/fish/completions/rg.fish
+bob complete fish >~/.config/fish/completions/bob.fish
 
 # Flatpaks
 flatpak install https://release.silverbullet.md/flatpak/silverbullet.flatpakref
 flatpak install -y flathub \
-        org.mozilla.thunderbird moe.kopuz.kopuz com.super_productivity.SuperProductivity \
-        io.github.kolunmi.Bazaar
+    org.mozilla.thunderbird moe.kopuz.kopuz com.super_productivity.SuperProductivity \
+    io.github.kolunmi.Bazaar
 
 flatpak install -y flathub \
-  com.bilingify.readest com.calibre_ebook.calibre com.dec05eba.gpu_screen_recorder \
-  com.github.IsmaelMartinez.teams_for_linux io.github.diegopvlk.Cine com.rafaelmardojai.Blanket \
-  com.valvesoftware.Steam
+    com.bilingify.readest com.calibre_ebook.calibre com.dec05eba.gpu_screen_recorder \
+    com.github.IsmaelMartinez.teams_for_linux io.github.diegopvlk.Cine com.rafaelmardojai.Blanket \
+    com.valvesoftware.Steam

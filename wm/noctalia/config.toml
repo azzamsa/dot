@@ -25,15 +25,15 @@ order = ["default"]
 
 [bar.default]
 background_opacity = 0.69999998435378075
-center = ["clock", "notifications"]
-end = ["media", "indicator", "tray", "group:g1", "volume", "session"]
+center = ["active_window"]
+end = ["media", "tray", "group:g1", "session", "clock", "notifications"]
 font_weight = 500
 margin_edge = 0
 margin_ends = 20
 margin_opposite_edge = 3
 padding = 8
 scale = 1.4000000134110451
-start = ["workspaces", "active_window"]
+start = ["workspaces"]
 thickness = 40
 widget_spacing = 20
 
@@ -44,7 +44,7 @@ border_width = 1.0
 enabled = true
 fill = "surface_container"
 id = "g1"
-members = ["network", "bluetooth"]
+members = ["network", "indicator", "bluetooth", "volume"]
 opacity = 1.0
 padding = 6.0
 

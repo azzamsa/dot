@@ -1,0 +1,7 @@
+[flags]
+basic = true
+default_widget_type = "proc"
+
+[processes]
+columns = ["PID", "Name", "CPU%", "Mem%", "User"]
+default_sort = "CPU%"

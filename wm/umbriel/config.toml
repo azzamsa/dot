@@ -1,14 +1,12 @@
-[include]
-files = ["shaders/community/animation/flame-grilled/effect.toml"]
-
-[include.optional]
-files = []
-
 [general]
 autostart = ["noctalia", "kitty"]
+show_cheatsheet = false
 
 [appearance.blur]
 radius = 3
+
+[colors.border]
+unfocused = "#6c6c78ff"
 
 [input.keyboard]
 numlock_toggle = true
@@ -54,8 +52,10 @@ numlock_toggle = true
 #  C   I
 #    A
 "Mod+C" = "window-focus-left"
-"Mod+A" = "window-focus-down"
-"Mod+E" = "window-focus-up"
+# "Mod+A" = "window-focus-down"
+# "Mod+E" = "window-focus-up"
+"Mod+A" = { action = "workspace-next" }
+"Mod+E" = { action = "workspace-previous" }
 "Mod+I" = "window-focus-right"
 
 "Mod+F1" = "window-focus-next"
@@ -86,9 +86,9 @@ numlock_toggle = true
 "Mod+Alt+Left" = "column-focus-tab-previous"
 "Mod+WheelUp" = "window-focus-left"
 "Mod+WheelDown" = "window-focus-right"
+
 "Mod+Shift+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
 "Mod+Shift+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
-
 "Mod+1" = "workspace-switch 1"
 "Mod+2" = "workspace-switch 2"
 "Mod+3" = "workspace-switch 3"
@@ -112,12 +112,12 @@ numlock_toggle = true
 "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
 
 [layout]
-extent_presets = [0.333, 0.5, 0.667]
+extent_presets = [0.333, 0.5, 0.667, 1.0]
 
 [layout.stacking]
 
 [layout.scrolling]
-default_extent_fraction = 0.5
+default_extent_fraction = 1.0
 
 [[window_rule]]
 blur = true
@@ -159,13 +159,11 @@ enabled = true
 
 [animation.windows_in]
 enabled = true
-effect = "flame-grilled"
 duration_ms = 300
 curve = "linear"
 
 [animation.windows_out]
 enabled = true
-effect = "flame-grilled"
 duration_ms = 550
 curve = "linear"
 
@@ -173,3 +171,6 @@ curve = "linear"
 enabled = true
 delay_ms = 500
 action = "overview-open"
+
+[include.optional]
+files = ["noctalia-shaders.toml"]

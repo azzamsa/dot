@@ -6,6 +6,12 @@ The steps I follow to install a fresh GNU/Linux distro on my machine.
 
 ## Pre-Migration Steps
 
+⚠️ Make sure to backup the files.
+
+```bash
+$ ./backup.sh
+```
+
 - Run Pika Backup “Home.”
 - Keep a Fedora live USB ready for emergencies.
 - Use a torrent to get the [Sway Spin live ISO][1].
@@ -20,7 +26,7 @@ The steps I follow to install a fresh GNU/Linux distro on my machine.
 
 ## Bootstrap
 
-⚠️ Make sure you copied your previous backup to `~/.config`, `~/.local`, and `~/.var`.
+💡️ Copy the backup files to `~/.config`, `~/.local`, and `~/.var`.
 
 ```bash
 $ ./base.sh

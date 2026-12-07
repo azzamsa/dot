@@ -1,17 +1,11 @@
 [tools]
-# core
-cargo-binstall = "latest"
-
-# shell prompt
-atuin = "latest"
-zoxide = "latest"
-starship = "latest"
-
 # cli tools
+atuin = "latest"
 dua = "latest"
 nu = "latest"
 gitu = "latest"
 jaq = "latest"
+shfmt = "latest"
 
 "cargo:kondo" = "latest"
 "cargo:motus" = "latest"

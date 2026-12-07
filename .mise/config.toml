@@ -58,16 +58,6 @@ confirm = "⚠️ This command will alter your system. Continue?"
 description = "Setup the project"
 depends = ["hooks"]
 
-[tasks.ci]
-# Quality check. Primarily used in CI.
-description = "Quality check"
-depends = "lint"
-
-[tasks.audit]
-# Extras, deep, thorough checks. Should be run locally.
-description = "Exhaustive quality check"
-depends = ["check", "audit:*"]
-
 [tasks.check]
 # Apply automatic fixes, then check.
 # Intended for use before commit or push.
@@ -109,10 +99,16 @@ hide = true
 description = "Upgrade dependencies"
 run = "dprint config update"
 
-[tasks."audit:extras"]
-hide = true
+[tasks.ci]
+# Quality check. Primarily used in CI.
+description = "Quality check"
+depends = "lint"
+
+[tasks.audit]
+# Extras, deep, thorough checks. Should be run locally.
+description = "Exhaustive quality check"
+depends = "check"
 interactive = true
-description = "Dependency analysis"
 run = [
     # Dependencies
     "pinact run --update",

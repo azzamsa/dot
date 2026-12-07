@@ -15,8 +15,8 @@ set -gx HISTFILESIZE 100000
 
 # Editors
 set -gx TERM xterm-256color
-set -gx VISUAL "{{ vars.editor }}"
-set -gx EDITOR "{{ vars.editor }}"
+set -gx VISUAL "nvim"
+set -gx EDITOR "nvim"
 
 #
 # Private envs

@@ -28,8 +28,8 @@ alias gcl 'git clone --depth 1'
 alias sudo 'sudo '
 
 # I don’t want to replace my commands each time I move to a different Linux distro.
-alias in '{{ vars.install }}'
-alias out '{{ vars.uninstall }}'
+alias in 'sudo dnf install'
+alias out 'sudo dnf remove'
 
 alias cin "cargo binstall --no-confirm --no-symlinks --secure"
 alias cout "cargo remove"
@@ -44,16 +44,19 @@ alias x scratch
 # Apps
 #
 
-atuin init fish | source
-starship init fish | source
-# z is too far to reach
-zoxide init --cmd j fish | source
-
+# some apps is installed via mise.
+# it has to start early to sets up PATH
 if status is-interactive
     mise activate fish | source
 else
     mise activate fish --shims | source
 end
+
+starship init fish | source
+# z is too far to reach
+zoxide init --cmd j fish | source
+atuin init fish | source
+
 # jj util completion fish | source
 
 source ~/.config/fish/exports.fish
@@ -143,7 +146,7 @@ end
 # Theme
 #
 
-set -g theme "{{ vars.theme }}"
+set -g theme "modus_vivendi"
 source ~/.config/fish/colors.fish
 
 # Syntax Highlighting Colors

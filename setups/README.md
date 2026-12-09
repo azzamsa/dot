@@ -20,9 +20,9 @@ $ ./backup.sh
 
 ## During Live Install
 
+- Use EN UK for the language.
 - Check your password for typos before continuing.
 - Encrypt the entire storage device using “Guided Mode.” It’s less hassle and less error-prone than manual partitioning.
-- Stick with the defaults during installation. You can change the settings later.
 
 ## Bootstrap
 

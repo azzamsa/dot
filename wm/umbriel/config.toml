@@ -11,6 +11,9 @@ unfocused = "#6c6c78ff"
 [input.keyboard]
 numlock_toggle = true
 
+[input.touchpad]
+sensitivity = 0.5
+
 [keybinds]
 "Mod" = { action = "overview-toggle", repeat = false }
 "Mod+Tab" = "window-focus-last"

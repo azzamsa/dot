@@ -20,9 +20,11 @@ font = "Maple Mono NF"
 "~/.config/fish" = { source = "../shells/fish", mode = "symlink-each", exclude = ["fish_variables"] }
 # Terminals
 "~/.config/kitty" = { source = "../terms/kitty", mode = "symlink-each" }
+"~/.config/ghostty" = { source = "../terms/ghostty", mode = "symlink-each" }
 # Scripts
 "~/.local/bin" = { source = "../bin", mode = "symlink-each" }
 # Editor
+"~/.config/helix" = { source = "../editors/helix", mode = "symlink-each" }
 "~/.config/zed" = { source = "../editors/zed", mode = "symlink-each" }
 "~/.config/neovide/config.toml" = { source = "../editors/neovide/config.toml", mode = "template" }
 # VCS
@@ -50,8 +52,7 @@ actionlint = "latest"
 zizmor = "latest"
 pinact = "latest"
 shellcheck = "latest"
-"cargo:nu" = "latest"
-"cargo:nu-lint" = "latest"
+nu = "latest"
 
 [tasks.setup]
 hide = true
@@ -88,12 +89,12 @@ run = ["dprint fmt", "stylua . --allow-hidden"]
 [tasks."lint:shell"]
 hide = true
 description = "Lint shell scripts"
-run = "grep -lE '^#!.*\\b(bash|sh)$' bin/* .mise/tasks/* setups/scripts/* | xargs -r shellcheck"
+run = "grep -lE '^#!.*\\b(bash|sh)$' bin/* .mise/tasks/* setups/* | xargs -r shellcheck"
 
 [tasks.apply]
 description = "Deploy configs and binaries"
 depends = "lint"
-run = ["mise dot apply", { task = "theme" }]
+run = "mise dot apply"
 
 [tasks.up]
 hide = true

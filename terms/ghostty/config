@@ -7,8 +7,8 @@ cursor-style = bar
 adjust-cursor-thickness = 200%
 
 # Fonts
-font-family = {{ vars.font }}
-font-size = {{ vars.terminal_font_size }}
+font-family = JetBrainsMono Nerd Font
+font-size = 20.5
 
 # UI
 window-padding-x = 10
@@ -44,4 +44,4 @@ keybind = ctrl+equal=reset_font_size
 
 # Theme
 # See https://github.com/mbadolato/iTerm2-Color-Schemes
-theme = {{ vars.theme }}
+theme = modus_vivendi

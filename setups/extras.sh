@@ -2,7 +2,7 @@
 set -euo pipefail
 
 sudo dnf install -y qt6ct qt5ct
-sudo dnf install -y zed just bottom nomacs steam-devices
+sudo dnf install -y zed lazygit just bottom nomacs steam-devices
 sudo dnf copr enable -y allanchain/sane-break && sudo dnf install -y sane-break
 
 # Fish Completions
@@ -15,6 +15,7 @@ bob complete fish >~/.config/fish/completions/bob.fish
 # Flatpaks
 flatpak install https://release.silverbullet.md/flatpak/silverbullet.flatpakref
 flatpak install -y flathub \
+    org.gnome.TextEditor \
     org.mozilla.thunderbird moe.kopuz.kopuz com.super_productivity.SuperProductivity \
     io.github.kolunmi.Bazaar
 

@@ -30,6 +30,7 @@ sudo dnf install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.co
 
 # Core packages
 sudo dnf install -y mise fish starship zoxide eza
+mise dot apply --force
 
 # Use binstall to avoids local compilation in Mise.
 sudo dnf install -y clang mold openssl-devel cargo-binstall
@@ -37,14 +38,12 @@ sudo dnf install -y clang mold openssl-devel cargo-binstall
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
 rustup component add rust-analyzer
 
-# Install cli tools
-mise dot apply --force
-mise install
+# Install more packages
+cargo binstall cargo-binstall
 
-# More packages
-sudo dnf install -y kitty
-sudo dnf install -y bat yazi fd-find ripgrep
-sudo dnf install -y nano vim emacs
+cargo-binstall atuin
+sudo dnf install -y kitty bat yazi fd-find ripgrep
+sudo dnf install -y nano nvim emacs
 
 # Window Manager
 sudo dnf install -y noctalia umbriel-nightly noctalia-greeter luciole-nightly \

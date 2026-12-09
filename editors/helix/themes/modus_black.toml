@@ -4,7 +4,12 @@ inherits = "modus_vivendi_tinted"
 # "ui.linenr.selected" = { fg = "magenta-intense", bg = "bg-dim" }
 "ui.statusline" = { fg = "fg-mode-line-active", bg = "bg-dim" }
 "ui.popup" = { fg = "fg-main", bg = "bg-main" }
+"ui.popup.info" = { fg = "fg-main", bg = "bg-main" }
+"ui.help" = { fg = "fg-main", bg = "bg-main" }
 "ui.menu" = { fg = "fg-main", bg = "bg-main" }
+# No bg: the cmdline icon uses this style. Pickers fall back to `ui.menu.selected`.
+"ui.text.focus" = { fg = "fg-main", modifiers = ["bold"] }
+"ui.explorer.marked" = { fg = "fg-main", bg = "bg-completion", modifiers = ["bold"] }
 
 [palette]
 # Basic values

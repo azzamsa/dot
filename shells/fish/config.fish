@@ -24,7 +24,6 @@ alias ... 'cd ../..'
 
 alias c clear
 alias g git
-alias gcl 'git clone --depth 1'
 alias sudo 'sudo '
 
 # I don’t want to replace my commands each time I move to a different Linux distro.
@@ -34,7 +33,7 @@ alias out 'sudo dnf remove'
 alias cin "cargo binstall --no-confirm --no-symlinks --secure"
 alias cout "cargo remove"
 
-# alias r just
+alias e hx
 alias r 'mise run' # runner
 alias f nyazi # file
 alias rr root
@@ -116,14 +115,13 @@ end
 
 #
 # Create and cd to new dir
-function take
-    mkdir -p "$argv[1]"
-    cd "$argv[1]"
+function mkcd
+    mkdir -p "$argv[1]"; and cd "$argv[1]"
 end
 
 #
 # Clone any repo then cd into it.
-function clone
+function gcl
     if test (count $argv) -ne 1
         echo "Usage: gcl <repository-url>"
         return 1
@@ -146,7 +144,7 @@ end
 # Theme
 #
 
-set -g theme "modus_vivendi"
+set -g theme modus_vivendi
 source ~/.config/fish/colors.fish
 
 # Syntax Highlighting Colors

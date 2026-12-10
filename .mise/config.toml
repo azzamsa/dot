@@ -25,7 +25,9 @@ font = "Maple Mono NF"
 "~/.local/bin" = { source = "../bin", mode = "symlink-each" }
 # Editor
 "~/.config/helix" = { source = "../editors/helix", mode = "symlink-each" }
-"~/.config/zed" = { source = "../editors/zed", mode = "symlink-each" }
+"~/.config/zed" = { source = "../editors/zed", mode = "symlink-each", exclude = ["settings.json"] }
+# Only the keys in the source are managed; Zed-written keys stay local
+"~/.config/zed/settings.json/shared" = { source = "../editors/zed/settings.json", merge = true, format = "jsonc" }
 "~/.config/neovide/config.toml" = { source = "../editors/neovide/config.toml", mode = "template" }
 # VCS
 "~/.config/git" = { source = "../vcs/git", mode = "symlink-each" }

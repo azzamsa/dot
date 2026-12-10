@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# qt
 sudo dnf install -y qt6ct qt5ct
-sudo dnf install -y zed lazygit just bottom nomacs steam-devices
+# sane break
 sudo dnf copr enable -y allanchain/sane-break && sudo dnf install -y sane-break
+# more tools
+cargo-binstall bacon
+sudo dnf install -y zed lazygit just bottom nomacs steam-devices fastfetch wl-kbptr
 
 # Fish Completions
 mkdir -p ~/.config/fish/completions

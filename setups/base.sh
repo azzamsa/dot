@@ -42,7 +42,7 @@ rustup component add rust-analyzer
 cargo binstall cargo-binstall
 
 cargo-binstall atuin
-sudo dnf install -y kitty bat yazi fd-find ripgrep
+sudo dnf install -y kitty ghostty bat yazi fd-find ripgrep
 sudo dnf install -y nano nvim emacs
 
 # Window Manager

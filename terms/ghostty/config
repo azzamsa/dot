@@ -7,8 +7,9 @@ cursor-style = bar
 adjust-cursor-thickness = 200%
 
 # Fonts
-font-family = JetBrainsMono Nerd Font
-font-size = 20.5
+# font-family = JetBrainsMono Nerd Font
+font-family   = Maple Mono NF
+font-size     = 20.5
 
 # UI
 window-padding-x = 10

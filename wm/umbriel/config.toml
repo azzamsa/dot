@@ -3,6 +3,8 @@ autostart = [
     "noctalia",
     "ghostty",
     "sane-break",
+    "flatpak run plus.silverbullet.desktop",
+    "flatpak run app.zen_browser.zen",
     "flatpak run --command=pika-backup-monitor org.gnome.World.PikaBackup",
 ]
 show_cheatsheet = false
@@ -84,7 +86,7 @@ sensitivity = 0.5
 "Mod+Equal" = "window-modify-primary-extent +0.02"
 "Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
 "Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
-"Mod+Comma" = "window-consume-left"
+"Mod+Comma" = { action = "scratchpad-toggle main", repeat = false }
 "Mod+Period" = "window-consume-right"
 "Mod+Ctrl+Comma" = "window-consume-from-left"
 "Mod+Ctrl+Period" = "window-consume-from-right"
@@ -116,8 +118,9 @@ sensitivity = 0.5
 "Mod+Shift+8" = "window-move-to-workspace --index 8"
 "Mod+Shift+9" = "window-move-to-workspace --index 9"
 
-"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
-"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad main", repeat = false }
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad main", repeat = false }
+"Mod+V" = { action = "scratchpad-toggle vpn", repeat = false }
 
 # Hints
 "Mod+F" = "spawn wl-kbptr -o modes=floating,click -o mode_floating.source=detect"
@@ -143,8 +146,22 @@ match.app_id = "^dev.zed.Zed$"
 default_workspace = 2
 
 [[window_rule]]
-match.app_id = "^plus.silverbullet.desktop$"
+match.app_id = "^(zen|app\\.zen_browser\\.zen)$"
+default_workspace = 2
+
+[[window_rule]]
+match.app_id = "^(SilverBullet|plus\\.silverbullet\\.desktop)$"
 default_workspace = 3
+
+[[scratchpad]]
+name = "main"
+
+[[scratchpad]]
+name = "vpn"
+
+[[window_rule]]
+match.app_id = "^F5 VPN$"
+default_scratchpad = "vpn"
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"

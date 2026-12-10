@@ -8,3 +8,6 @@ search_mode = "daemon-fuzzy"
 [daemon]
 enabled = true
 autostart = true
+
+[threads]
+enabled = true

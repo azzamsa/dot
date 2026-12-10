@@ -26,3 +26,7 @@ language-servers = ["marksman", "markdown-oxide", "rumdl", "uwu_colors", "fs_wat
 [[language]]
 name = "css"
 language-servers = ["vscode-css-language-server", "uwu_colors"]
+
+[[language]]
+name = "git-commit"
+word-completion = { enable = true, trigger-length = 3 }

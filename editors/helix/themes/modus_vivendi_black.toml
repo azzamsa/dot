@@ -1,0 +1,18 @@
+# An opinionated `Modus` theme
+inherits = "modus_vivendi"
+
+# "ui.linenr.selected" = { fg = "magenta-intense", bg = "bg-dim" }
+"ui.statusline" = { fg = "fg-mode-line-active", bg = "bg-dim" }
+"ui.popup" = { fg = "fg-main", bg = "bg-main" }
+"ui.popup.info" = { fg = "fg-main", bg = "bg-main" }
+"ui.help" = { fg = "fg-main", bg = "bg-main" }
+"ui.menu" = { fg = "fg-main", bg = "bg-main" }
+# No bg: the cmdline icon uses this style. Pickers fall back to `ui.menu.selected`.
+"ui.text.focus" = { fg = "fg-main", modifiers = ["bold"] }
+"ui.explorer.marked" = { fg = "fg-main", bg = "bg-completion", modifiers = ["bold"] }
+
+[palette]
+# Basic values
+bg-main = "#000000"
+# darker bg-dim, default: "#1d2235"
+bg-dim = "#0d0e1c" # bg-main

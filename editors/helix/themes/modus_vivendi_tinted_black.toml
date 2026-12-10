@@ -1,4 +1,4 @@
-# Modus Vivendi Tinted Me: An opinionated `Modus Viviendi Tinted`
+# An opinionated `Modus` theme
 inherits = "modus_vivendi_tinted"
 
 # "ui.linenr.selected" = { fg = "magenta-intense", bg = "bg-dim" }

@@ -52,7 +52,6 @@ nu = "latest"
 
 [tasks.setup]
 hide = true
-confirm = "⚠️ This command will alter your system. Continue?"
 description = "Setup the project"
 depends = ["hooks"]
 
@@ -99,11 +98,13 @@ run = "dprint config update"
 
 [tasks.ci]
 # Quality check. Primarily used in CI.
+hide = true
 description = "Quality check"
 depends = "lint"
 
 [tasks.audit]
 # Extras, deep, thorough checks. Should be run locally.
+hide = true
 description = "Exhaustive quality check"
 depends = "check"
 interactive = true

@@ -5,12 +5,6 @@ dotfiles.root = ".."
 install = "sudo dnf install"
 uninstall = "sudo dnf remove"
 
-theme = "modus_vivendi"
-terminal_font_size = "20.5"
-
-font = "Maple Mono NF"
-# font = "JetBrains Mono"
-
 [dotfiles]
 # Shell
 "~/.config/starship.toml" = { source = "../utils/starship/starship.toml", mode = "symlink" }

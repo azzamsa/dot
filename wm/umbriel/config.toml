@@ -1,5 +1,10 @@
 [general]
-autostart = ["noctalia", "kitty"]
+autostart = [
+    "noctalia",
+    "ghostty",
+    "sane-break",
+    "flatpak run --command=pika-backup-monitor org.gnome.World.PikaBackup",
+]
 show_cheatsheet = false
 
 [appearance.blur]
@@ -71,7 +76,7 @@ sensitivity = 0.5
 "Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
 
 "Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
-"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+# "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
 "Mod+R" = "window-cycle-primary-extent"
 "Mod+Shift+R" = "window-cycle-primary-extent-back"
@@ -114,6 +119,10 @@ sensitivity = 0.5
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
 "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
 
+# Hints
+"Mod+F" = "spawn wl-kbptr -o modes=floating,click -o mode_floating.source=detect"
+"Mod+L" = "spawn wl-kbptr -o modes=tile,click"
+
 [layout]
 extent_presets = [0.333, 0.5, 0.667, 1.0]
 
@@ -124,6 +133,18 @@ default_extent_fraction = 1.0
 
 [[window_rule]]
 blur = true
+
+[[window_rule]]
+match.app_id = "^kitty$"
+default_workspace = 1
+
+[[window_rule]]
+match.app_id = "^dev.zed.Zed$"
+default_workspace = 2
+
+[[window_rule]]
+match.app_id = "^plus.silverbullet.desktop$"
+default_workspace = 3
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
@@ -176,4 +197,4 @@ delay_ms = 500
 action = "overview-open"
 
 [include.optional]
-files = ["noctalia-shaders.toml"]
+files = ["noctalia-shaders.toml", "cursor.toml"]

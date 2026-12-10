@@ -1,0 +1,45 @@
+#!/usr/bin/env nu
+
+#
+# toor 🫚
+#
+# Find project root.
+# Port of https://github.com/azzamsa/toor
+
+# Files considered to mark the root of a project.
+# https://github.com/bbatsov/projectile/blob/71f18add5e66201c3ea7c9650b848968db3aec42/projectile.el#L326
+const PROJECT_ROOT_MARKS = [
+    ".project"    # Default project mark for Emacs
+    ".projectile" # Default project mark for Projectile
+    ".git"        # Git VCS root dir
+    ".hg"         # Mercurial VCS root dir
+    ".fslckout"   # Fossil VCS root dir
+    "_FOSSIL_"    # Fossil VCS root DB on Windows
+    ".bzr"        # Bazaar VCS root dir
+    "_darcs"      # Darcs VCS root dir
+    ".pijul"      # Pijul VCS root dir
+    ".jj"         # Jujutsu VCS root dir
+]
+
+# Find project root.
+def main [
+    path?: path            # Path to start searching from (default: current directory)
+    --roots (-r): string   # Replace default root pattern, e.g. ".project,.git"
+] {
+    let marks = if $roots == null { $PROJECT_ROOT_MARKS } else { $roots | split row "," }
+    mut current = ($path | default $env.PWD | path expand)
+
+    loop {
+        let dir = $current
+        if ($marks | any {|m| $dir | path join $m | path exists }) {
+            print $dir
+            exit 0
+        }
+        let parent = ($dir | path dirname)
+        if $parent == $dir { break }
+        $current = $parent
+    }
+
+    print -e "Error: Project root is not found."
+    exit 1
+}

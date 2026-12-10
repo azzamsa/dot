@@ -11,7 +11,6 @@ const SELECTED_SYSTEM_PACKAGES = [
     yazi
     podman-compose
     mold
-    satty
     tailscale
     mise
 ]
@@ -32,18 +31,11 @@ def task-flatpak [--full]: nothing -> nothing {
     }
 }
 
-def task-appimages []: nothing -> nothing {
-    flatpak run it.mijorus.gearlever --list-updates
-}
-
 def task-cargo [--full]: nothing -> nothing {
     cargo install-update --all --locked
     rustup update stable
 }
 
-def task-golang []: nothing -> nothing {
-    gup update
-}
 
 def task-system [--full]: nothing -> nothing {
     if $full {
@@ -53,21 +45,10 @@ def task-system [--full]: nothing -> nothing {
     }
 }
 
-def task-node []: nothing -> nothing {
-    try {
-        cd ($env.HOME | path join .local/bin/node)
-        npx taze major --write
-        npm install
-    } catch {|err|
-        error make {msg: $"task-node failed: ($err.msg)"}
-    }
-}
 
 def run-default [--full]: nothing -> nothing {
     print "📦 Upgrading Flatpak apps"
     task-flatpak --full=$full
-    print "⚙️ List Upgradable Appimages"
-    task-appimages
     print "🦀 Upgrading Cargo apps"
     task-cargo --full=$full
     print "🐧 Upgrading System apps"
@@ -77,16 +58,10 @@ def run-default [--full]: nothing -> nothing {
 def run-all [--full]: nothing -> nothing {
     print "📦 Upgrading Flatpak apps"
     task-flatpak --full=$full
-    print "⚙️ List Upgradable Appimages"
-    task-appimages
     print "🦀 Upgrading Cargo apps"
     task-cargo --full=$full
-    print "🐹 Upgrading Go apps"
-    task-golang
     print "🐧 Upgrading System apps"
     task-system --full=$full
-    print "🦖 Upgrading Node apps"
-    task-node
 }
 
 # Upgrade system and apps.

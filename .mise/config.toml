@@ -7,7 +7,7 @@ uninstall = "sudo dnf remove"
 
 [dotfiles]
 # Shell
-"~/.config/fish" = { source = "../shells/fish", mode = "symlink-each", exclude = ["fish_variables"] }
+"~/.config/fish" = { source = "../terms/fish", mode = "symlink-each", exclude = ["fish_variables"] }
 # Terminals
 "~/.config/kitty" = { source = "../terms/kitty", mode = "symlink-each" }
 "~/.config/ghostty" = { source = "../terms/ghostty", mode = "symlink-each" }

@@ -144,7 +144,7 @@ end
 # Theme
 #
 
-set -g theme tokyo_black
+set -g theme tokyo_moon
 source ~/.config/fish/colors.fish
 
 # Syntax Highlighting Colors

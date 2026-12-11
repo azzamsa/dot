@@ -1,7 +1,8 @@
 themes {
-    modus_mochandi {
+    catppuccin_mocha {
         text_unselected {
             base 205 214 244
+            // Mantle -> Black. to match the terminal bg
             background 0 0 0
             emphasis_0 250 179 135
             emphasis_1 137 220 235
@@ -25,17 +26,18 @@ themes {
             emphasis_3 53 91 155
         }
         ribbon_unselected {
-            base 255 255 255
-            background 69 71 90
-            emphasis_0 243 139 168
+            base 24 24 37
+            // Text -> . Too bright.
+            background 147 153 178
+            emphasis_0 155 60 91
             emphasis_1 86 90 102
             emphasis_2 71 94 130
             emphasis_3 123 80 112
         }
         ribbon_hover {
-            base 255 255 255
-            background 69 71 90
-            emphasis_0 243 139 168
+            base 24 24 37
+            background 205 214 244
+            emphasis_0 155 60 91
             emphasis_1 86 90 102
             emphasis_2 71 94 130
             emphasis_3 123 80 112

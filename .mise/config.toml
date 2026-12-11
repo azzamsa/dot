@@ -21,6 +21,9 @@ uninstall = "sudo dnf remove"
 "~/.config/zed" = { source = "../editors/zed", mode = "symlink-each", exclude = ["settings.json"] }
 # Only the keys in the source are managed; Zed-written keys stay local
 "~/.config/zed/settings.json/shared" = { source = "../editors/zed/settings.json", merge = true, format = "jsonc" }
+"~/.config/gram" = { source = "../editors/gram", mode = "symlink-each", exclude = ["settings.jsonc"] }
+# Only the keys in the source are managed; Gram-written keys stay local
+"~/.config/gram/settings.jsonc/shared" = { source = "../editors/gram/settings.jsonc", merge = true, format = "jsonc" }
 "~/.config/neovide/config.toml" = { source = "../editors/neovide/config.toml", mode = "template" }
 # VCS
 "~/.config/git" = { source = "../vcs/git", mode = "symlink-each" }

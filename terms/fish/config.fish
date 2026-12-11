@@ -144,7 +144,7 @@ end
 # Theme
 #
 
-set -g theme tokyo_moon
+set -g theme github_dark
 source ~/.config/fish/colors.fish
 
 # Syntax Highlighting Colors

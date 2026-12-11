@@ -36,15 +36,14 @@ if [ $theme = catppuccin_mocha ]
 end
 
 # GitHub Dark
-# Colors from terms/kitty/themes/github_dark.conf (bg #0d1117)
+# https://github.com/PyaeSoneAungRgn/github-zed-theme (GitHub Dark, bg #010409)
 if [ $theme = github_dark ]
-    set -g red ff7b72 # 7.51:1   #ff7b72
-    set -g green 3fb950 # 7.45:1   #3fb950
-    set -g yellow d29922 # 7.50:1   #d29922
-    set -g orange e3b341 # 9.72:1   #e3b341
-    set -g purple bc8cff # 7.51:1   #bc8cff
-    set -g cyan 39c5cf # 9.07:1   #39c5cf
-    set -g pink d2a8ff # 9.72:1   #d2a8ff
-    # set -g comment 6e7681 # 4.12:1   #6e7681
-    set -g comment 8b949e # 6.15:1   #8b949e
+    set -g red ff7b72 # 8.14:1   #ff7b72
+    set -g green 7ee787 # 13.37:1  #7ee787
+    set -g yellow d29922 # 8.14:1   #d29922
+    set -g orange ffa657 # 10.6:1   #ffa657
+    set -g purple be8fff # 8.37:1   #be8fff
+    set -g cyan 39c5cf # 9.84:1   #39c5cf
+    set -g pink d2a8ff # 10.55:1  #d2a8ff
+    set -g comment 9198a1 # 7.05:1   #9198a1
 end

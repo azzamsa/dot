@@ -1,110 +1,113 @@
 // Gram is a Zed fork without AI/collab; most keys mirror ../zed/settings.json.
 {
-  "format_on_save": "on",
-  "autosave": "on_focus_change",
-  // Font
-  "ui_font_family": "Lexend Deca",
-  "buffer_font_family": "Maple Mono NF",
-  "buffer_font_fallbacks": ["Noto Naskh Arabic"],
-  "buffer_font_size": 25,
-  "ui_font_size": 20,
-  "ui_font_features": {
-    "calt": true,
-  },
-  // Editing
-  "vim_mode": true,
-  "helix_mode": false,
-  "vim": {
-    "use_system_clipboard": "always",
-  },
-  "soft_wrap": "editor_width",
-  "relative_line_numbers": "enabled",
-  "minimap": {
-    "show": "auto",
-  },
-  "languages": {
-    "Rust": {
-      "inlay_hints": {
-        "enabled": true,
-      },
+    "format_on_save": "on",
+    "autosave": "on_focus_change",
+    // Font
+    "ui_font_family": "Lexend Deca",
+    "buffer_font_family": "Maple Mono NF",
+    "buffer_font_fallbacks": ["Noto Naskh Arabic"],
+    "buffer_font_size": 25,
+    "ui_font_size": 20,
+    "ui_font_features": {
+        "calt": true,
     },
-  },
-  "diagnostics": {
-    "inline": {
-      "enabled": true,
+    // Editing
+    "vim_mode": true,
+    "helix_mode": false,
+    "vim": {
+        "use_system_clipboard": "always",
     },
-  },
-  "lsp_document_colors": "background",
-  // Appearance
-  "icon_theme": "Catppuccin Mocha",
-  "theme": {
-    "mode": "dark",
-    "light": "Modus Operandi",
-    "dark": "Modus Vivendi",
-  },
-  "theme_overrides": {
-    // I love Modus's WCAG AAA syntax colors, but its UI chrome feels dated,
-    // so the gutter and statusline borrow from Catppuccin Mocha.
-    "Modus Vivendi": {
-      "tab_bar.background": "#000000",
-      "tab.inactive_background": "#000000",
-      // Catppuccin: mantle
-      "tab.active_background": "#181825", // bg-main
-      // Catppuccin: crust
-      "editor.gutter.background": "#11111b",
-      "status_bar.background": "#11111b",
+    "soft_wrap": "editor_width",
+    "relative_line_numbers": "enabled",
+    "minimap": {
+        "show": "auto",
     },
-  },
-  "auto_install_extensions": {
-    "basher": true,
-    "catppuccin-icons": true,
-    "color-highlight": true,
-    "dockerfile": true,
-    "elisp": true,
-    "fish": true,
-    "git-firefly": true,
-    "graphql": true,
-    "html": true,
-    "jsonnet": true,
-    "just": true,
-    "make": true,
-    "modus-themes": true,
-    "nu": true,
-    "nu-lint": true,
-    "scss": true,
-    "sql": true,
-    "svelte": true,
-    "toml": true,
-    "typst": true,
-    "vue": true,
-  },
-  // Gram asks before downloading binaries; allow them
-  "dap": {
-    "CodeLLDB": { "allow_binary_download": true },
-    "Debugpy": { "allow_binary_download": true },
-    "GDB": { "allow_binary_download": true },
-    "JavaScript": { "allow_binary_download": true },
-    "Delve": { "allow_binary_download": true },
-  },
-  "lsp": {
-    "package-version-server": {
-      "binary": {
-        "ignore_system_version": false,
+    "languages": {
+        "Rust": {
+            "inlay_hints": {
+                "enabled": true,
+            },
+        },
+    },
+    "diagnostics": {
+        "inline": {
+            "enabled": true,
+        },
+    },
+    "lsp_document_colors": "background",
+    // Appearance
+    "icon_theme": "Catppuccin Mocha",
+    "theme": {
+        "mode": "dark",
+        "light": "Modus Operandi",
+        "dark": "GitHub Dark",
+    },
+    "theme_overrides": {
+        // I love Modus's WCAG AAA syntax colors, but its UI chrome feels dated,
+        // so the gutter and statusline borrow from Catppuccin Mocha.
+        "Modus Vivendi": {
+            "tab_bar.background": "#000000",
+            "tab.inactive_background": "#000000",
+            // Catppuccin: mantle
+            "tab.active_background": "#181825", // bg-main
+            // Catppuccin: crust
+            "editor.gutter.background": "#11111b",
+            "status_bar.background": "#11111b",
+        },
+        "GitHub Dark": {
+            "editor.background": "#000000",
+        },
+    },
+    "auto_install_extensions": {
+        "basher": true,
+        "catppuccin-icons": true,
+        "color-highlight": true,
+        "dockerfile": true,
+        "elisp": true,
+        "fish": true,
+        "git-firefly": true,
+        "graphql": true,
+        "html": true,
+        "jsonnet": true,
+        "just": true,
+        "make": true,
+        "modus-themes": true,
+        "nu": true,
+        "nu-lint": true,
+        "scss": true,
+        "sql": true,
+        "svelte": true,
+        "toml": true,
+        "typst": true,
+        "vue": true,
+    },
+    // Gram asks before downloading binaries; allow them
+    "dap": {
+        "CodeLLDB": { "allow_binary_download": true },
+        "Debugpy": { "allow_binary_download": true },
+        "GDB": { "allow_binary_download": true },
+        "JavaScript": { "allow_binary_download": true },
+        "Delve": { "allow_binary_download": true },
+    },
+    "lsp": {
+        "package-version-server": {
+            "binary": {
+                "ignore_system_version": false,
+                "allow_binary_download": true,
+            },
+            "enable_lsp_tasks": true,
+        },
+        "json-language-server": {
+            "binary": {
+                "ignore_system_version": false,
+                "allow_binary_download": true,
+            },
+            "enable_lsp_tasks": true,
+        },
+    },
+    "node": {
+        "allow_prettier_download": true,
         "allow_binary_download": true,
-      },
-      "enable_lsp_tasks": true,
+        "allow_npm_install": true,
     },
-    "json-language-server": {
-      "binary": {
-        "ignore_system_version": false,
-        "allow_binary_download": true,
-      },
-      "enable_lsp_tasks": true,
-    },
-  },
-  "node": {
-    "allow_prettier_download": true,
-    "allow_binary_download": true,
-    "allow_npm_install": true,
-  },
 }

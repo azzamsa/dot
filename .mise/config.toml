@@ -85,7 +85,7 @@ run = ["dprint fmt", "stylua . --allow-hidden"]
 [tasks."lint:shell"]
 hide = true
 description = "Lint shell scripts"
-run = "grep -lE '^#!.*\\b(bash|sh)$' bin/* .mise/tasks/* setups/* | xargs -r shellcheck"
+run = "grep -lE '^#!.*\\b(bash|sh)$' bin/* .mise/tasks/* init/* | xargs -r shellcheck"
 
 [tasks.apply]
 description = "Deploy configs and binaries"

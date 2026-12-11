@@ -7,14 +7,13 @@ uninstall = "sudo dnf remove"
 
 [dotfiles]
 # Shell
-"~/.config/starship.toml" = { source = "../utils/starship/starship.toml", mode = "symlink" }
-"~/.bashrc" = { source = "../shells/bash/bashrc", mode = "symlink" }
-"~/.bash_profile" = { source = "../shells/bash/bash_profile", mode = "symlink" }
-"~/.exports" = { source = "../shells/bash/exports", mode = "symlink" }
 "~/.config/fish" = { source = "../shells/fish", mode = "symlink-each", exclude = ["fish_variables"] }
 # Terminals
 "~/.config/kitty" = { source = "../terms/kitty", mode = "symlink-each" }
 "~/.config/ghostty" = { source = "../terms/ghostty", mode = "symlink-each" }
+"~/.config/starship.toml" = { source = "../terms/starship/starship.toml", mode = "symlink" }
+"~/.config/atuin/config.toml" = { source = "../terms/atuin/config.toml", mode = "template" }
+"~/.config/zellij" = { source = "../terms/zellij", mode = "symlink-each" }
 # Scripts
 "~/.local/bin" = { source = "../bin", mode = "symlink-each" }
 # Editor
@@ -32,7 +31,6 @@ uninstall = "sudo dnf remove"
 # Utils
 "~/.gnupg" = { source = "../utils/gnupg", mode = "symlink-each" }
 "~/.config/bottom/bottom.toml" = { source = "../utils/bottom/bottom.toml", mode = "symlink" }
-"~/.config/atuin/config.toml" = { source = "../utils/atuin/config.toml", mode = "template" }
 "~/.config/yazi" = { source = "../utils/yazi", mode = "symlink-each" }
 "~/.config/wl-kbptr" = { source = "../utils/wlkbptr", mode = "symlink-each" }
 "~/.config/SaneBreak/SaneBreak.ini" = { source = "../utils/sanebreak/SaneBreak.ini", mode = "copy" }

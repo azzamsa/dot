@@ -57,8 +57,8 @@ description = "Setup the project"
 depends = ["hooks"]
 
 [tasks.check]
-# Apply automatic fixes, then check.
-# Intended for use before commit or push.
+# Apply automatic fixes, run the linter, then run tests.
+# Intended to be run before pushing.
 description = "Enforce rules"
 depends = ["fmt", "lint"]
 
@@ -96,6 +96,14 @@ run = "mise dot apply"
 hide = true
 description = "Upgrade dependencies"
 run = "dprint config update"
+
+[tasks.fix]
+# A faster version of `check`.
+# Apply automatic fixes, then run the linter.
+# Intended to be run before committing.
+hide = true
+description = "Comply with the rules"
+depends = ["fmt", "lint"]
 
 [tasks.ci]
 # Quality check. Primarily used in CI.

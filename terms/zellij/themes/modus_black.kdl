@@ -1,5 +1,5 @@
 themes {
-    modus_vivendi {
+    modus_black {
         text_unselected {
             base 255 255 255
             background 0   0   0

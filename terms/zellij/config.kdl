@@ -2,11 +2,17 @@ copy_command "wl-copy" // I am using Wayland
 show_startup_tips false // default: true
 
 // https://zellij.dev/documentation/theme-list.html
-theme "{{ vars.theme }}"
+theme "modus_black"
 
 ui {
     pane_frames {
         rounded_corners true // default: false
         hide_session_name true // default: false
     }
+}
+
+// Zellij's own terminal (`zellij terminal`)
+terminal {
+    font "Maple Mono NF"
+    font_size 20.5
 }

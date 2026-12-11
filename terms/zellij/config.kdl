@@ -2,7 +2,7 @@ copy_command "wl-copy" // I am using Wayland
 show_startup_tips false // default: true
 
 // https://zellij.dev/documentation/theme-list.html
-theme "modus_black"
+theme "github_dark"
 
 ui {
     pane_frames {
@@ -15,4 +15,7 @@ ui {
 terminal {
     font "Maple Mono NF"
     font_size 20.5
+    // Vertical breathing room (pixels) around the grid
+    padding_top 8
+    padding_bottom 8
 }

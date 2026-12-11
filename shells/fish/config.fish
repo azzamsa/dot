@@ -33,7 +33,7 @@ alias out 'sudo dnf remove'
 alias cin "cargo binstall --no-confirm --no-symlinks --secure"
 alias cout "cargo remove"
 
-alias e hx
+alias e nvim
 alias r 'mise run' # runner
 alias f nyazi # file
 alias rr root
@@ -144,7 +144,7 @@ end
 # Theme
 #
 
-set -g theme modus_vivendi
+set -g theme tokyo_black
 source ~/.config/fish/colors.fish
 
 # Syntax Highlighting Colors

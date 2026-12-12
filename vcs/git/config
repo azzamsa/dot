@@ -1,11 +1,26 @@
 [user]
 	name = "Azzam S.A"
 	email = noreply@azzamsa.com
-	signingKey = BB727432CD92080C!
+	signingkey = ~/.ssh/github.pub
 
 [credential]
 	helper = cache --timeout=86400
 	username = azzamsa
+
+[commit]
+	gpgsign = true
+
+[tag]
+	gpgSign = true
+
+[gpg]
+	format = ssh
+
+[init]
+	defaultBranch = main
+
+[core]
+	excludesfile = ~/.config/git/ignore
 
 [alias]
 	s  = status
@@ -40,15 +55,6 @@
 	added = green reverse
 	changed = yellow reverse
 	untracked = red reverse
-
-[gpg]
-	program = gpg
-
-[init]
-	defaultBranch = main
-
-[core]
-	excludesfile = ~/.config/git/ignore
 
 [include]
 	# Load local configs.

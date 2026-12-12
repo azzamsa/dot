@@ -1,7 +1,7 @@
 [general]
 autostart = [
     "noctalia",
-    "ghostty",
+    "kitty",
     "sane-break",
     "flatpak run plus.silverbullet.desktop",
     "flatpak run app.zen_browser.zen",

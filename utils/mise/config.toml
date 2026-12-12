@@ -1,1 +1,7 @@
 [tools]
+
+[settings]
+color_theme = "dracula"
+
+[settings.cargo]
+binstall_quickinstall = true

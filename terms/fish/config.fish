@@ -10,6 +10,17 @@ set fish_greeting # no greeting
 # All credits due to @fredizzimo (Neovide maintainer) for finding this solution.
 set -g fish_term24bit 1
 
+# Shorten terminal title
+# (used by Zellij pane/tab titles)
+function fish_title
+    set -l max 20
+    set -l title (status current-command)
+    if test "$title" = fish
+        set title (basename $PWD)
+    end
+    string shorten --max $max -- $title
+end
+
 #
 # Bindings
 #

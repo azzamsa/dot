@@ -24,7 +24,7 @@ tint_intensity = 0.29999999999999999
 order = ["default"]
 
 [bar.default]
-background_opacity = 0.84999998100101948
+background_opacity = 0.76999998278915882
 center = ["workspaces"]
 end = ["widget", "media", "tray", "network_rx", "group:g1", "volume", "session", "notifications", "clock"]
 font_weight = 500
@@ -57,7 +57,7 @@ enable_ddcutil = true
 enable_scheduled_brightness = true
 minimum_brightness = 0.19999999552965164
 scheduled_day_brightness = 0.59999998658895493
-scheduled_night_brightness = 0.24999999441206455
+scheduled_night_brightness = 0.34999999217689037
 sync_all_monitors = true
 
 [calendar]
@@ -97,8 +97,8 @@ visible = true
 [desktop_widgets.widget.desktop-widget-0000000000000002]
 box_height = 0.0
 box_width = 0.0
-cx = 1722.0
-cy = 236.0
+cx = 1786.0
+cy = 172.0
 output = "HDMI-A-1"
 placement_height = 1080.0
 placement_width = 1920.0
@@ -106,6 +106,7 @@ rotation = 0.0
 type = "imkruma/cookie-clock:clock"
 
 [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
+background = false
 background_color = "surface"
 dateStyle = "hide"
 dialStyle = "numbers"
@@ -164,7 +165,7 @@ action = "command"
 command = "overview-toggle"
 
 [hot_corners.top_right]
-action = "window_switcher"
+action = "none"
 
 [idle]
 behavior_order = ["lock", "screen-off", "idle-behavior"]
@@ -292,7 +293,7 @@ show_weather = true
 enabled = true
 force = false
 temperature_day = 6500
-temperature_night = 5700
+temperature_night = 4500
 
 [notification]
 background_opacity = 0.96999999999999997
@@ -342,6 +343,9 @@ wifi = true
 
 [plugin_settings."mahmoudomiesh/network-monitor"]
 show_ports = false
+
+[plugin_settings."thepunkoff/pomodoro"]
+use-bundled-alarm-sound = true
 
 [plugins]
 enabled = [
@@ -408,10 +412,10 @@ width = 760
 
 [shell.launcher.providers.calculator]
 global = true
-prefix = "c"
+prefix = "="
 
 [shell.launcher.providers.emoji]
-prefix = "e"
+prefix = ":e"
 
 [shell.launcher.providers.panels]
 prefix = "p"
@@ -486,10 +490,11 @@ network_poll_seconds = 3.0
 
 [theme]
 builtin = "Ayu"
-community_palette = "GitHub Dark"
+community_palette = "Tokyo Night Moon"
+custom_palette = "GitHub Dark"
 mode = "dark"
 pure_black_dark = false
-source = "community"
+source = "custom"
 wallpaper_scheme = "m3-content"
 
 [theme.templates]
@@ -583,7 +588,7 @@ widget-glyph-main = "hourglass-empty"
 
 [widget.workspaces]
 active_pill_size = 2.5
-focused_color = "secondary"
+focused_color = "primary"
 focused_output_only = true
 hide_when_empty = true
 max_label_chars = 2

@@ -1,0 +1,54 @@
+#!/usr/bin/env nu
+# wallhaven-url — download wallhaven wallpapers by URL or ID
+
+def parse-id [url: string]: nothing -> string {
+    let url = $url | str trim
+    if ($url | str contains "wallhaven.cc") {
+        $url | parse --regex 'wallhaven\.cc/w/(?P<id>[a-zA-Z0-9]+)' | get id | first
+    } else {
+        $url
+    }
+}
+
+def fetch [url: string, wall_dir: string, api_key: string]: nothing -> string {
+    let wall_id = parse-id $url
+    let headers = { User-Agent: "Wallhaven/1.0.0" }
+    let api_headers = if ($api_key | is-empty) { $headers } else { $headers | insert X-API-Key $api_key }
+
+    let img_url = (http get $"https://wallhaven.cc/api/v1/w/($wall_id)" --headers $api_headers).data.path
+    let file = $wall_dir | path join ($img_url | path basename)
+
+    if not ($file | path exists) {
+        http get $img_url --headers $headers | save --force $file
+    }
+
+    $file
+}
+
+def main [
+    ...urls: string  # wallhaven.cc wallpaper URLs or bare IDs
+] {
+    if ($urls | is-empty) {
+        error make { msg: "provide at least one wallhaven URL or ID" }
+    }
+
+    let wall_dir = "."
+    mkdir $wall_dir
+    let api_key = ($env | get -o WALLHAVEN_API_KEY | default "")
+
+    let results = $urls | each {|url|
+        try {
+            { url: $url, file: (fetch $url $wall_dir $api_key), error: null }
+        } catch {|err|
+            print -e $"failed: ($url): ($err.msg)"
+            { url: $url, file: null, error: $err.msg }
+        }
+    }
+
+    let failed = $results | where error != null
+    $results | where error == null | get file | each {|f| print $f }
+
+    if ($failed | is-not-empty) {
+        exit 1
+    }
+}

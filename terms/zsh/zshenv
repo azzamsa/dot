@@ -1,0 +1,3 @@
+# Linked to ~/.zshenv. Zsh reads this before anything else,
+# so it only points zsh to the real config directory.
+export ZDOTDIR="$HOME/.config/zsh"

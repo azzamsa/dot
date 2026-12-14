@@ -8,6 +8,8 @@ uninstall = "sudo dnf remove"
 [dotfiles]
 # Shell
 "~/.config/fish" = { source = "../terms/fish", mode = "symlink-each", exclude = ["fish_variables"] }
+"~/.zshenv" = { source = "../terms/zsh/zshenv", mode = "symlink" }
+"~/.config/zsh" = { source = "../terms/zsh", mode = "symlink-each", exclude = ["zshenv"] }
 # Terminals
 "~/.config/kitty" = { source = "../terms/kitty", mode = "symlink-each" }
 "~/.config/ghostty" = { source = "../terms/ghostty", mode = "symlink-each" }

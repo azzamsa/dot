@@ -1,3 +1,5 @@
-# Linked to ~/.zshenv. Zsh reads this before anything else,
-# so it only points zsh to the real config directory.
+# ~/.zshenv
+# Zsh reads only this .zshenv (from $HOME). Setting ZDOTDIR here
+# moves .zshrc and friends, but not .zshenv, so source it by hand.
 export ZDOTDIR="$HOME/.config/zsh"
+[[ -r $ZDOTDIR/.zshenv ]] && source "$ZDOTDIR/.zshenv"

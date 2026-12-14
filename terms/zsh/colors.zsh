@@ -16,7 +16,7 @@ case $theme in
     comment='#989898' # 7.27:1
     ;;
   # Based on folke's tokyonight moon
-  tokyo_moon)
+  tokyonight_moon)
     red='#ff757f'     # 8.1:1
     green='#c3e88d'   # 15.24:1
     yellow='#ffc777'  # 13.68:1
@@ -25,6 +25,17 @@ case $theme in
     cyan='#86e1fc'    # 14.18:1
     pink='#c099ff'    # 9.24:1
     comment='#9aa5ce' # 8.65:1
+    ;;
+  # Based on folke's tokyonight storm (kitty/themes/tokyonight_storm.conf)
+  tokyonight_storm)
+    red='#f7768e'     # 7.94:1  color1
+    green='#9ece6a'   # 11.49:1 color2
+    yellow='#e0af68'  # 10.5:1  color3
+    orange='#ff9e64'  # 10.33:1 color16
+    purple='#c7a9ff'  # 10.55:1 color13
+    cyan='#7dcfff'    # 12.24:1 color6
+    pink='#bb9af7'    # 9.08:1  color5
+    comment='#a9b1d6' # 9.95:1  color7
     ;;
   # https://catppuccin.com/palette
   catppuccin_mocha)

@@ -40,7 +40,7 @@
     "theme": {
         "mode": "dark",
         "light": "Modus Operandi",
-        "dark": "GitHub Dark",
+        "dark": "Modus Vivendi",
     },
     "theme_overrides": {
         // I love Modus's WCAG AAA syntax colors, but its UI chrome feels dated,

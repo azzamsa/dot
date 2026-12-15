@@ -15,8 +15,8 @@ set -gx HISTFILESIZE 100000
 
 # Editors
 set -gx TERM xterm-256color
-set -gx VISUAL "nvim"
-set -gx EDITOR "nvim"
+set -gx VISUAL nvim
+set -gx EDITOR nvim
 
 #
 # Private envs
@@ -28,15 +28,12 @@ end
 # Paths
 fish_add_path ~/.local/bin
 fish_add_path ~/.local/bin/appimages
-fish_add_path ~/.local/kitty.app/bin
-fish_add_path ~/.config/emacs/bin
 
 # Nvim
 fish_add_path ~/.local/share/bob/nvim-bin
 
 # Cargo / Rust
 fish_add_path ~/.local/share/cargo/bin
-fish_add_path ~/.cargo/bin
 set -gx CARGO_HOME "$XDG_DATA_HOME/cargo"
 set -gx RUSTUP_HOME "$XDG_DATA_HOME/rustup"
 
@@ -44,12 +41,9 @@ set -gx RUSTUP_HOME "$XDG_DATA_HOME/rustup"
 set -gx IPYTHONDIR "$XDG_CONFIG_HOME/ipython"
 
 # Golang
-fish_add_path ~/.local/share/go/bin
 set -gx GOPATH "$XDG_DATA_HOME/go"
 
 # Node
-fish_add_path ~/.local/bin/node/node_modules/.bin
-fish_add_path ~/.local/share/pnpm
 set -gx PNPM_HOME "$XDG_DATA_HOME/pnpm"
 
 # Emacs

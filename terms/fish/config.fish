@@ -155,7 +155,7 @@ end
 # Theme
 #
 
-set -g theme github_dark
+set -g theme modus_vivendi
 source ~/.config/fish/colors.fish
 
 # Syntax Highlighting Colors

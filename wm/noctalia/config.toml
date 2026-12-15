@@ -174,17 +174,17 @@ behavior_order = ["lock", "screen-off", "idle-behavior"]
 action = "suspend"
 enabled = true
 lock_before_suspend = false
-timeout = 600.0
+timeout = 180.0
 
 [idle.behavior.lock]
 action = "lock"
 enabled = true
-timeout = 600.0
+timeout = 180.0
 
 [idle.behavior.screen-off]
 action = "screen_off"
 enabled = true
-timeout = 660.0
+timeout = 180.0
 
 [keybinds]
 cancel = ["escape"]
@@ -206,18 +206,18 @@ grace_period_seconds = 0
 tint_color = "surface"
 tint_intensity = 0.2799999937415123
 transition = [
-    "fade",
-    "wipe",
-    "disc",
-    "stripes",
-    "zoom",
-    "honeycomb",
-    "vortex",
-    "pixel",
-    "diamond",
-    "golden",
-    "melt",
-    "crt",
+  "fade",
+  "wipe",
+  "disc",
+  "stripes",
+  "zoom",
+  "honeycomb",
+  "vortex",
+  "pixel",
+  "diamond",
+  "golden",
+  "melt",
+  "crt",
 ]
 transition_duration = 1500
 
@@ -349,12 +349,13 @@ use-bundled-alarm-sound = true
 
 [plugins]
 enabled = [
-    "vn1k/cursor",
-    "vn1k/icons",
-    "barrulus/umbriel-shaders",
-    "spont-427/alarm-clock",
-    "thepunkoff/pomodoro",
-    "imkruma/cookie-clock",
+  "vn1k/cursor",
+  "vn1k/icons",
+  "barrulus/umbriel-shaders",
+  "spont-427/alarm-clock",
+  "thepunkoff/pomodoro",
+  "imkruma/cookie-clock",
+  "oldirtty/color_picker",
 ]
 
 [shell]
@@ -412,10 +413,10 @@ width = 760
 
 [shell.launcher.providers.calculator]
 global = true
-prefix = "="
+prefix = "c"
 
 [shell.launcher.providers.emoji]
-prefix = ":e"
+prefix = "e"
 
 [shell.launcher.providers.panels]
 prefix = "p"
@@ -513,18 +514,18 @@ fill_color = ""
 fill_mode = "crop"
 sync_transitions = true
 transition = [
-    "fade",
-    "wipe",
-    "disc",
-    "stripes",
-    "zoom",
-    "honeycomb",
-    "vortex",
-    "pixel",
-    "diamond",
-    "golden",
-    "melt",
-    "crt",
+  "fade",
+  "wipe",
+  "disc",
+  "stripes",
+  "zoom",
+  "honeycomb",
+  "vortex",
+  "pixel",
+  "diamond",
+  "golden",
+  "melt",
+  "crt",
 ]
 transition_duration = 1500
 transition_on_startup = true

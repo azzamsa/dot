@@ -578,6 +578,7 @@ enabled = false
 
 [widget.tray]
 glyph = "versions-filled"
+glyph_position = "after"
 peek = true
 
 [widget.volume]

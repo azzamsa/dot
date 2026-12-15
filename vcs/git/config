@@ -1,6 +1,6 @@
 [user]
 	name = "Azzam S.A"
-	email = noreply@azzamsa.com
+	email = no@azzamsa.com
 	signingkey = ~/.ssh/github.pub
 
 [credential]

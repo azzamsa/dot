@@ -1,45 +1,87 @@
-#!/usr/bin/env bash
-#MISE description="Create a release with the given tag"
-#MISE hide=true
-#MISE confirm="Ready to ship?"
-#MISE depends=["check"]
-#USAGE arg "<tag>" help="The release tag, e.g. v7.1.0"
+#!/usr/bin/env python3
+# MISE description="Create a release"
+# MISE hide=true
+# MISE confirm="Ready to ship?"
+# MISE depends=["check"]
+# USAGE arg "[tag]" help="Release tag; defaults to the next YY.M.MICRO, e.g. 26.12.0"
+"""Create a release.
 
-#
-# Create a release.
-#
-# - Regenerates CHANGELOG.md and writes the `version` file
-# - Commits everything as the release commit
-# - Creates a signed, annotated tag (requires a GPG key)
+- Versions are CalVer YY.M.MICRO: MICRO counts releases within the month
+- Regenerates CHANGELOG.md
+- Commits everything as the release commit
+- Creates a signed, annotated tag (requires a GPG key)
 
-# Bash "strict mode": three safety switches.
-# -e           exit as soon as any command fails
-# -u           treat an unset variable as an error, not an empty string
-# -o pipefail  a pipeline fails if any command in it fails, not just the last
-set -euo pipefail
+Examples:
+  mise run release           # next tag, e.g. 26.12.0, then 26.12.1
+  mise run release 26.12.5   # explicit tag
+"""
 
-tag="${usage_tag:?tag is required}"
+import argparse
+import subprocess
+import sys
+from datetime import date
 
-# Refuse to release from a dirty working tree.
-# `git status --porcelain` prints one line per changed file, nothing when clean.
-# `[[ -n STR ]]` is true when STR is non-empty, i.e. something has changed.
-if [[ -n "$(git status --porcelain)" ]]; then
-	echo "Error: working tree is dirty" >&2
-	exit 1
-fi
 
-# Update and format the changelog.
-git-cliff --tag "$tag"
-mise run fmt
+def main() -> None:
+    """Cut the release."""
+    args = parse_args()
+    tag = args.tag or next_tag(date.today())
+    print(f"Releasing {tag}")
 
-# Record the new version.
-echo "$tag" >version
+    if git("status", "--porcelain"):
+        sys.exit("Error: working tree is dirty")
 
-# Commit the release.
-git add --all
-git commit --message "$tag"
-git show
+    try:
+        # Update and format the changelog.
+        run("git-cliff", "--tag", tag)
+        run("mise", "run", "fmt")
 
-# Sign and annotate the tag.
-git tag --sign --annotate "$tag" --message "For details, see the CHANGELOG.md"
-git tag --verify "$tag"
+        # Commit the release.
+        run("git", "add", "--all")
+        run("git", "commit", "--message", tag)
+        run("git", "show")
+
+        # Sign and annotate the tag.
+        run(
+            "git", "tag", "--sign", "--annotate", tag,
+            "--message", "For details, see the CHANGELOG.md",
+        )  # fmt: skip
+        run("git", "tag", "--verify", tag)
+    except subprocess.CalledProcessError as e:
+        sys.exit(e.returncode)
+
+
+def parse_args() -> argparse.Namespace:
+    """Parse command-line arguments."""
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument("tag", nargs="?", help="release tag (default: next YY.M.MICRO)")
+    return parser.parse_args()
+
+
+def next_tag(today: date) -> str:
+    """The next CalVer tag for this month: YY.M.0, or one past the latest.
+
+    The month has no leading zero (26.3.0, not 26.03.0) to stay semver-valid.
+    """
+    prefix = f"{today:%y}.{today.month}"
+    tags = git("tag", "--list", f"{prefix}.*").split()
+    micros = [int(t.rsplit(".", 1)[1]) for t in tags if t.rsplit(".", 1)[1].isdigit()]
+    return f"{prefix}.{max(micros) + 1 if micros else 0}"
+
+
+def git(*args: str) -> str:
+    """Run git and return its stripped output."""
+    return subprocess.run(
+        ["git", *args], capture_output=True, text=True, check=True
+    ).stdout.strip()
+
+
+def run(*cmd: str) -> None:
+    """Run a command, streaming its output; raise if it fails."""
+    subprocess.run(cmd, check=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -10,7 +10,7 @@
 Inputs come from the environment: REPO_NAME and RELEASE_VERSION.
 
 Examples:
-    REPO_NAME=dot RELEASE_VERSION=v7.1.0 mise run package
+    REPO_NAME=dot RELEASE_VERSION=26.12.0 mise run package
 """
 
 import os

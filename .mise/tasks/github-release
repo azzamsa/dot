@@ -11,7 +11,7 @@ Inputs come from the environment: RELEASE_VERSION, PKG_PATH, CHANGELOG,
 and optionally PRERELEASE_FLAG (e.g. `--prerelease`).
 
 Examples:
-    RELEASE_VERSION=v7.1.0 PKG_PATH=/tmp/package/dot-v7.1.0.tar.gz \\
+    RELEASE_VERSION=26.12.0 PKG_PATH=/tmp/package/dot-26.12.0.tar.gz \\
         CHANGELOG="$(cat notes.md)" mise run github-release
 """
 

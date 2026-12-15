@@ -3,7 +3,8 @@ name: Release
 on:
   push:
     tags:
-      - "v*"
+      # CalVer YY.M.MICRO, e.g. 26.12.0
+      - "[0-9]*"
 
 jobs:
   changelog:

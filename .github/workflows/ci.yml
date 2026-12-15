@@ -34,4 +34,4 @@ jobs:
 
       - name: Quality Check
         run: |
-          mise run ci
+          mise run check

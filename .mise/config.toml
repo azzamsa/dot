@@ -61,8 +61,7 @@ description = "Setup the project"
 depends = ["hooks"]
 
 [tasks.check]
-# Apply automatic fixes, run the linter, then run tests.
-# Intended to be run before pushing.
+# Run the linter, then run tests.
 description = "Enforce rules"
 depends = "lint"
 

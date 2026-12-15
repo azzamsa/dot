@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Snapshot selected files and application state before a fresh install.
+
+Copies to /run/media/$USER/e2/home-<dd-mon-yyyy>/, keeping paths relative
+to $HOME. /etc files go under root/etc/. Missing paths are skipped.
+
+Examples:
+  ./backup
+"""
+
+import argparse
+import getpass
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+HOME = Path.home()
+BACKUP_MOUNT = Path("/run/media") / getpass.getuser() / "e2"
+
+# Non-reproducible data.
+PERSONAL = [
+    ".config/autostart",
+    ".config/meta",
+    ".config/bilal",
+    ".config/noctalia",
+    ".config/umbriel",
+    ".config/luciole",
+    ".config/silverbullet",
+    ".config/yazi",
+    ".config/mimeapps.list",
+    ".local/share/fonts",
+    ".local/share/zoxide",
+    ".local/share/atuin",
+    ".local/share/flatpak/overrides",
+    ".var/app/org.gnome.World.PikaBackup/config",
+    ".var/app/com.calibre_ebook.calibre",
+    ".var/app/moe.kopuz.kopuz/config",
+    ".var/app/net.ankiweb.Anki/data",
+    ".face",
+    ".ssh",
+    ".gnupg",
+    ".dot",
+    ".bin",
+    "Pictures",
+    "Downloads",
+]
+
+# Re-downloadable data that takes time to restore.
+CACHES = [
+    ".ollama",
+    ".codex",
+    ".config/emacs",
+    ".config/vesktop",
+    ".local/share/mise",
+    ".local/share/rustup",
+    ".local/share/cargo",
+    ".local/share/icons",
+    ".local/share/zed",
+    ".local/share/gram",
+    ".local/share/claude",
+    ".local/share/flatpak",
+    ".local/share/nvim",
+    ".local/share/bob",
+    ".local/bin/appimages",
+    ".var/app/org.mozilla.thunderbird",
+    ".var/app/com.valvesoftware.Steam",
+    ".var/app/app.zen_browser.zen",
+    ".var/app/plus.silverbullet.desktop",
+    ".var/app/io.github.kolunmi.Bazaar",
+    ".var/app/com.github.IsmaelMartinez.teams_for_linux",
+    ".var/app/com.bilingify.readest",
+    ".var/app/com.super_productivity.SuperProductivity",
+    ".var/app/com.rafaelmardojai.Blanket",
+    ".var/app/io.github.flattool.Warehouse",
+    ".var/app/com.github.tchx84.Flatseal",
+    ".var/app/it.mijorus.gearlever",
+    ".var/app/io.ente.auth",
+    ".var/app/io.github.AllanChain.sane-break",
+]
+
+# System configuration, relative to /etc.
+SYSTEM = ["hosts", "wireguard"]
+
+RSYNC = ["rsync", "--archive", "--info=progress2"]
+
+
+def main() -> None:
+    """Back up $HOME, Podman storage and /etc to the backup drive."""
+    parse_args()
+    if not BACKUP_MOUNT.is_mount():
+        sys.exit(f"Backup drive is not mounted at {BACKUP_MOUNT}")
+
+    backup_dir = BACKUP_MOUNT / f"home-{date.today():%d-%b-%Y}".lower()
+    print(f"Backing up to {backup_dir}")
+
+    # Keep going if one step fails, so the rest still gets backed up.
+    failed = []
+    if not backup_home(backup_dir):
+        failed.append("home")
+    if not backup_containers(backup_dir):
+        failed.append("containers")
+    if not backup_etc(backup_dir):
+        failed.append("/etc")
+
+    if failed:
+        sys.exit(f"Backup incomplete, failed: {', '.join(failed)}")
+    print("✨ Backup complete")
+
+
+def parse_args() -> argparse.Namespace:
+    """Parse command-line arguments."""
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    return parser.parse_args()
+
+
+def backup_home(backup_dir: Path) -> bool:
+    """Copy the listed $HOME paths in one rsync, keeping their structure."""
+    paths = existing(HOME, PERSONAL + CACHES)
+    backup_dir.mkdir(parents=True, exist_ok=True)
+    return run([*RSYNC, *files_from(), f"{HOME}/", f"{backup_dir}/"], paths)
+
+
+def backup_containers(backup_dir: Path) -> bool:
+    """Copy rootless Podman storage, if any.
+
+    It holds files owned by subuids, so copy it from inside the user namespace:
+    they stay readable and keep their ownership for restore.
+    """
+    containers = HOME / ".local/share/containers"
+    if not containers.is_dir():
+        return True
+    dest = backup_dir / ".local/share"
+    dest.mkdir(parents=True, exist_ok=True)
+    return run(["podman", "unshare", *RSYNC, str(containers), f"{dest}/"])
+
+
+def backup_etc(backup_dir: Path) -> bool:
+    """Copy system configuration to root/etc in the snapshot, as root."""
+    paths = existing(Path("/etc"), SYSTEM)
+    dest = backup_dir / "root/etc"
+    dest.mkdir(parents=True, exist_ok=True)
+    return run(["sudo", *RSYNC, *files_from(), "/etc/", f"{dest}/"], paths)
+
+
+def existing(base: Path, paths: list[str]) -> list[str]:
+    """Keep only paths that exist under base; rsync errors on missing ones."""
+    found = []
+    for path in paths:
+        if (base / path).exists():
+            found.append(path)
+        else:
+            print(f"Skipping missing {base / path}", file=sys.stderr)
+    return found
+
+
+def files_from() -> list[str]:
+    """rsync flags to copy the paths listed on stdin.
+
+    --files-from implies --relative (keeps structure) but not --recursive.
+    """
+    return ["--recursive", "--files-from=-"]
+
+
+def run(cmd: list[str], stdin_lines: list[str] | None = None) -> bool:
+    """Run a command, optionally feeding it lines on stdin; True if it succeeded."""
+    # An empty list still means "use stdin": rsync then copies nothing,
+    # instead of waiting for input from the terminal.
+    stdin = None
+    if stdin_lines is not None:
+        stdin = "".join(f"{line}\n" for line in stdin_lines)
+    result = subprocess.run(cmd, input=stdin, text=True, check=False)
+    return result.returncode == 0
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit(130)

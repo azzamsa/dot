@@ -9,7 +9,7 @@ The steps I follow to install a fresh GNU/Linux distro on my machine.
 ⚠️ Make sure to backup the files.
 
 ```bash
-$ ./backup.sh
+$ ./backup
 ```
 
 - Run Pika Backup “Home.”

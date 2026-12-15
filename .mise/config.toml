@@ -68,15 +68,14 @@ hide = true
 description = "Lint"
 depends = "lint:*"
 run = [
-    "typos",
+  "typos",
 ]
 
 [tasks.fmt]
 hide = true
 description = "Format"
 run = [
-    "{{vars.python_scripts}} | xargs -r ruff check --fix",
-    "{{vars.python_scripts}} | xargs -r ruff format",
+  "{{vars.python_scripts}} | xargs -r ruff format",
 ]
 
 [tasks."lint:shell"]
@@ -88,8 +87,9 @@ run = "grep -lE '^#!.*\\b(bash|sh)$' bin/* .mise/tasks/* init/* | xargs -r shell
 hide = true
 description = "Lint Python scripts"
 run = [
-    "{{vars.python_scripts}} | xargs -r ruff format --check",
-    "{{vars.python_scripts}} | xargs -r ruff check",
+  # ruff check --fix"
+  "{{vars.python_scripts}} | xargs -r ruff format --check",
+  "{{vars.python_scripts}} | xargs -r ruff check",
 ]
 
 [tasks.apply]
@@ -100,6 +100,10 @@ run = "mise dot apply"
 [tasks.up]
 hide = true
 description = "Upgrade dependencies"
+run = [
+  # Dependencies
+  "pinact run --update",
+]
 
 [tasks.audit]
 # Extras, deep, thorough checks. Should be run locally.
@@ -107,9 +111,9 @@ description = "Exhaustive quality check"
 depends = "check"
 interactive = true
 run = [
-    # Dependencies
-    "pinact run --update",
-    # GitHub CI
-    "actionlint",
-    "zizmor .github/workflows/*",
+  # Dependencies
+  "pinact run --check",
+  # GitHub CI
+  "actionlint",
+  "zizmor .github/workflows/*",
 ]

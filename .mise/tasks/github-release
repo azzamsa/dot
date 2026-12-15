@@ -1,32 +1,47 @@
-#!/usr/bin/env bash
-#MISE description="Publish a GitHub release"
-#MISE hide=true
+#!/usr/bin/env python3
+# MISE description="Publish a GitHub release"
+# MISE hide=true
+"""Publish a GitHub release.
 
-#
-# Publish a GitHub release.
-#
-# - Uploads the prebuilt package as a release asset
-# - Uses the provided changelog as the release notes
-# - Optionally marks the release as a prerelease
+- Uploads the prebuilt package as a release asset
+- Uses the provided changelog as the release notes
+- Optionally marks the release as a prerelease
 
-set -euo pipefail
+Inputs come from the environment: RELEASE_VERSION, PKG_PATH, CHANGELOG,
+and optionally PRERELEASE_FLAG (e.g. `--prerelease`).
 
-# Validate required inputs up front.
-: "${RELEASE_VERSION:?RELEASE_VERSION is required}"
-: "${PKG_PATH:?PKG_PATH is required}"
-: "${CHANGELOG:?CHANGELOG is required}"
+Examples:
+    RELEASE_VERSION=v7.1.0 PKG_PATH=/tmp/package/dot-v7.1.0.tar.gz \\
+        CHANGELOG="$(cat notes.md)" mise run github-release
+"""
 
-# Assemble optional flags (e.g. --prerelease) without tripping `set -u`.
-RELEASE_ARGS=()
-[[ -n "${PRERELEASE_FLAG:-}" ]] && RELEASE_ARGS+=("$PRERELEASE_FLAG")
+import os
+import subprocess
+import sys
 
-# Write the changelog to a temp file so gh can consume it as --notes-file.
-CHANGELOG_FILE="$(mktemp)"
-trap 'rm -f "$CHANGELOG_FILE"' EXIT
-printf "%s\n" "$CHANGELOG" > "$CHANGELOG_FILE"
 
-gh release create "$RELEASE_VERSION" \
-  "$PKG_PATH" \
-  --title "$RELEASE_VERSION" \
-  --notes-file "$CHANGELOG_FILE" \
-  "${RELEASE_ARGS[@]}"
+def main() -> None:
+    """Create the release with gh."""
+    version = require_env("RELEASE_VERSION")
+    pkg_path = require_env("PKG_PATH")
+    changelog = require_env("CHANGELOG")
+
+    cmd = ["gh", "release", "create", version, pkg_path, "--title", version]
+    # Feed the changelog through stdin instead of a temp file.
+    cmd += ["--notes-file", "-"]
+    if flag := os.environ.get("PRERELEASE_FLAG"):
+        cmd.append(flag)
+
+    subprocess.run(cmd, input=f"{changelog}\n", text=True, check=True)
+
+
+def require_env(name: str) -> str:
+    """Return an environment variable, or exit if it is unset or empty."""
+    value = os.environ.get(name)
+    if not value:
+        sys.exit(f"{name} is required")
+    return value
+
+
+if __name__ == "__main__":
+    main()

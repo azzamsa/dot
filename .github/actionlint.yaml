@@ -1,0 +1,5 @@
+# actionlint's built-in runner list lags behind GitHub's hosted runners.
+# Declare newer labels here until actionlint knows them, then remove them.
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04

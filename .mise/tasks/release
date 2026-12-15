@@ -1,32 +1,45 @@
-#!/usr/bin/env -S nu --stdin
+#!/usr/bin/env bash
 #MISE description="Create a release with the given tag"
 #MISE hide=true
 #MISE confirm="Ready to ship?"
 #MISE depends=["check"]
+#USAGE arg "<tag>" help="The release tag, e.g. v7.1.0"
 
-def main [
-    tag: string  # The release tag. e.g. `v7.1.0`.
-]: nothing -> nothing {
-    # Check for dirty working tree
-    if (git status --porcelain | str trim) != "" {
-        error make {msg: "Error: working tree is dirty"}
-    }
+#
+# Create a release.
+#
+# - Regenerates CHANGELOG.md and writes the `version` file
+# - Commits everything as the release commit
+# - Creates a signed, annotated tag (requires a GPG key)
 
-    # Update the changelog
-    git-cliff --config .cliff.toml --tag $tag --output CHANGELOG.md
+# Bash "strict mode": three safety switches.
+# -e           exit as soon as any command fails
+# -u           treat an unset variable as an error, not an empty string
+# -o pipefail  a pipeline fails if any command in it fails, not just the last
+set -euo pipefail
 
-    # Format the newly created changelog file
-    mise run fmt
+tag="${usage_tag:?tag is required}"
 
-    # Write the new version to a file 'version'
-    $tag | save --force version
+# Refuse to release from a dirty working tree.
+# `git status --porcelain` prints one line per changed file, nothing when clean.
+# `[[ -n STR ]]` is true when STR is non-empty, i.e. something has changed.
+if [[ -n "$(git status --porcelain)" ]]; then
+	echo "Error: working tree is dirty" >&2
+	exit 1
+fi
 
-    # Commit a release
-    git add --all
-    git commit --message $tag
-    git show
+# Update and format the changelog.
+git-cliff --config .cliff.toml --tag "$tag" --output CHANGELOG.md
+mise run fmt
 
-    # Sign and annotate the tag (requires GPG key to be available)
-    git tag --sign --annotate $tag --message "For details, see the CHANGELOG.md"
-    git tag --verify $tag
-}
+# Record the new version.
+echo "$tag" >version
+
+# Commit the release.
+git add --all
+git commit --message "$tag"
+git show
+
+# Sign and annotate the tag.
+git tag --sign --annotate "$tag" --message "For details, see the CHANGELOG.md"
+git tag --verify "$tag"

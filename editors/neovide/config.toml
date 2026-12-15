@@ -1,5 +1,5 @@
 maximized = true # default: false
-neovim-bin = "~/.local/share/bob/nvim-bin/nvim"
+neovim-bin = "/usr/bin/nvim"
 
 [box-drawing]
 mode = "selected-native"

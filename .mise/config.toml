@@ -10,12 +10,9 @@ python_scripts = "grep -lE '^#!.*(python|uv run)' bin/* .mise/tasks/* init/*"
 [dotfiles]
 # Shell
 "~/.config/fish" = { source = "../terms/fish", mode = "symlink-each", exclude = ["fish_variables"] }
-"~/.zshenv" = { source = "../terms/zsh/zshenv", mode = "symlink" }
-"~/.config/zsh" = { source = "../terms/zsh", mode = "symlink-each", exclude = ["zshenv"] }
 # Terminals
 "~/.config/kitty" = { source = "../terms/kitty", mode = "symlink-each" }
 "~/.config/ghostty" = { source = "../terms/ghostty", mode = "symlink-each" }
-"~/.config/starship.toml" = { source = "../terms/starship/starship.toml", mode = "symlink" }
 "~/.config/atuin/config.toml" = { source = "../terms/atuin/config.toml", mode = "template" }
 "~/.config/zellij" = { source = "../terms/zellij", mode = "symlink-each" }
 # Scripts

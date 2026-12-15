@@ -29,8 +29,7 @@ sudo dnf update -y
 sudo dnf install -y --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
 
 # Core packages
-sudo dnf install -y fish zsh zsh-syntax-highlighting zsh-autosuggestions
-sudo dnf install -y mise starship zoxide eza
+sudo dnf install -y fish mise starship zoxide eza
 mise dot apply --force
 
 # Use binstall to avoids local compilation in Mise.

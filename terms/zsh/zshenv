@@ -1,5 +1,0 @@
-# ~/.zshenv
-# Zsh reads only this .zshenv (from $HOME). Setting ZDOTDIR here
-# moves .zshrc and friends, but not .zshenv, so source it by hand.
-export ZDOTDIR="$HOME/.config/zsh"
-[[ -r $ZDOTDIR/.zshenv ]] && source "$ZDOTDIR/.zshenv"

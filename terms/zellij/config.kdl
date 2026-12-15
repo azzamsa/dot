@@ -1,5 +1,5 @@
 copy_command "wl-copy" // I am using Wayland
-default_shell "zsh" // default: $SHELL (login shell is bash)
+default_shell "fish" // default: $SHELL (login shell is bash)
 show_startup_tips false // default: true
 
 // https://zellij.dev/documentation/theme-list.html

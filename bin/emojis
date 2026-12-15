@@ -1,27 +1,46 @@
-#!/usr/bin/env nu
+#!/usr/bin/env python3
+"""Get a random emoji."""
 
-#
-# Random Emoji
-#
+import argparse
+import random
+import sys
+import tomllib
+from pathlib import Path
 
-# Get a random emoji
-def main [
-    category?: string  # foods, nature, animals
-    --file: path       # Path to a custom emojis file
-] {
-    let file = if $file == null {
-        "~/.config/meta/emojis.toml" | path expand
-    } else {
-        $file
-    }
-    let categories = (open $file)
 
-    let emojis = if ($category | is-empty) {
-        $categories | values | flatten
-    } else {
-        $categories | get --optional $category
-    }
+def main() -> None:
+    """Print a random emoji, optionally from one category."""
+    args = parse_args()
+    try:
+        print(random_emoji(args.file, args.category))
+    except ValueError as e:
+        sys.exit(str(e))
 
-    let index = (random int 0..<($emojis | length))
-    $emojis | get --optional $index
-}
+
+def parse_args() -> argparse.Namespace:
+    """Parse command-line arguments."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("category", nargs="?", help="foods, nature, animals")
+    parser.add_argument(
+        "--file",
+        type=Path,
+        default=Path("~/.config/meta/emojis.toml").expanduser(),
+        help="Path to a custom emojis file",
+    )
+    return parser.parse_args()
+
+
+def random_emoji(file: Path, category: str | None = None) -> str:
+    """Pick a random emoji from a category, or from all of them."""
+    categories = tomllib.loads(file.read_text())
+    if category:
+        if category not in categories:
+            raise ValueError(f"Unknown category: {category}")
+        emojis = categories[category]
+    else:
+        emojis = [e for group in categories.values() for e in group]
+    return random.choice(emojis)
+
+
+if __name__ == "__main__":
+    main()

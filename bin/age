@@ -1,54 +1,84 @@
-#!/usr/bin/env -S nu --stdin
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["arrow", "termcolor"]
+# ///
+"""Show ages and anniversaries from ~/.config/meta/age.toml."""
 
-let config    = "~/.config/meta/age.toml" | path expand | open
-let people    = $config.people
-let marriage  = $config.marriage
-let companies = $config.companies
+import tomllib
+from pathlib import Path
 
-def humanize-duration [dob: string]: nothing -> string {
-  let now    = (date now)
-  let birth  = ($dob | into datetime)
-  let days   = ($now - $birth) / 1day
-  let years  = $days / 365.25 | math floor
-  let months = $days / 30.44 | math floor | $in mod 12
-  $"($years) years, ($months) months"
-}
+import arrow
+from termcolor import colored
 
-def birthdays []: nothing -> nothing {
-  for person in $people {
-    print $"👶🏼 (ansi magenta_bold)($person.name) (ansi reset)"
-    let dob     = $"(ansi default_underline)($person.dob | format date '%a, %d %b %Y')(ansi reset)"
-    let precise = (humanize-duration $person.dob)
-    print $"Born at: ($dob)"
-    print $"Age: ($person.dob | date humanize) \(($precise)\) \n"
-  }
-}
 
-def marriage []: nothing -> nothing {
-    let date    = $marriage.date
-    let precise = (humanize-duration $date)
-    print $"(ansi magenta_bold)💍 Marriage (ansi reset)"
-    let pretty_date = ($date | format date '%a, %d %b %Y')
-    print $"You got married on (ansi default_underline)($pretty_date)(ansi reset)"
-    print $"It has been ($date | date humanize) \(($precise)\) \n"
-}
+def main() -> None:
+    """Print birthdays, marriage, and work anniversaries from age.toml."""
+    config = tomllib.loads(Path("~/.config/meta/age.toml").expanduser().read_text())
+    birthdays(config["people"])
+    marriage(config["marriage"])
+    jobs(config["companies"])
 
-def jobs []: nothing -> nothing {
-  for company in $companies {
-    let precise = (humanize-duration $company.join_date)
-    print $"(ansi magenta_bold)🛠  Work️ (ansi reset)"
-    let company_name = $"(ansi default_underline)($company.name)(ansi reset)"
-    let join_date    = $"(ansi default_underline)($company.join_date | format date '%a, %d %b %Y')(ansi reset)"
-    print $"You began your career at ($company_name) on ($join_date)"
-    print $"It has been ($company.join_date | date humanize) \(($precise)\)"
-    if not ($company == ($companies | last)) {
-      print ""
-    }
-  }
-}
 
-def main []: nothing -> nothing {
-  birthdays
-  marriage
-  jobs
-}
+def birthdays(people: list) -> None:
+    """Print each person's birth date and age."""
+    for person in people:
+        print(f"👶🏼 {heading(person['name'])}")
+        print(f"Born at: {underline(pretty(person['dob']))}")
+        print(f"Age: {ago(person['dob'])} ({precise(person['dob'])}) \n")
+
+
+def marriage(info: dict) -> None:
+    """Print the wedding date and time since."""
+    d = info["date"]
+    print(heading("💍 Marriage"))
+    print(f"You got married on {underline(pretty(d))}")
+    print(f"It has been {ago(d)} ({precise(d)}) \n")
+
+
+def jobs(companies: list) -> None:
+    """Print each company's join date and time since."""
+    for i, company in enumerate(companies):
+        joined = company["join_date"]
+        print(heading("🛠  Work️"))
+        print(
+            f"You began your career at {underline(company['name'])} "
+            f"on {underline(pretty(joined))}"
+        )
+        print(f"It has been {ago(joined)} ({precise(joined)})")
+        if i != len(companies) - 1:
+            print()
+
+
+def parse(value) -> arrow.Arrow:
+    """Parse a TOML date, datetime, or ISO string in local time."""
+    return arrow.get(value, tzinfo="local")
+
+
+def pretty(value) -> str:
+    """Format a date like "Mon, 28 Nov 1994"."""
+    return parse(value).format("ddd, DD MMM YYYY")
+
+
+def ago(value) -> str:
+    """Relative time, e.g. "3 years ago"."""
+    return parse(value).humanize()
+
+
+def precise(value) -> str:
+    """Exact elapsed time, e.g. "3 years and 7 months"."""
+    return parse(value).humanize(granularity=["year", "month"], only_distance=True)
+
+
+def heading(text: str) -> str:
+    """Style text as a bold magenta heading."""
+    return colored(text, "magenta", attrs=["bold"])
+
+
+def underline(text: str) -> str:
+    """Underline text."""
+    return colored(text, attrs=["underline"])
+
+
+if __name__ == "__main__":
+    main()

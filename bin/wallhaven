@@ -1,54 +1,80 @@
-#!/usr/bin/env nu
-# wallhaven-url — download wallhaven wallpapers by URL or ID
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["httpx"]
+# ///
+"""Download wallhaven wallpapers by URL or ID."""
 
-def parse-id [url: string]: nothing -> string {
-    let url = $url | str trim
-    if ($url | str contains "wallhaven.cc") {
-        $url | parse --regex 'wallhaven\.cc/w/(?P<id>[a-zA-Z0-9]+)' | get id | first
-    } else {
-        $url
-    }
-}
+import argparse
+import os
+import re
+import sys
+from pathlib import Path
 
-def fetch [url: string, wall_dir: string, api_key: string]: nothing -> string {
-    let wall_id = parse-id $url
-    let headers = { User-Agent: "Wallhaven/1.0.0" }
-    let api_headers = if ($api_key | is-empty) { $headers } else { $headers | insert X-API-Key $api_key }
+import httpx
 
-    let img_url = (http get $"https://wallhaven.cc/api/v1/w/($wall_id)" --headers $api_headers).data.path
-    let file = $wall_dir | path join ($img_url | path basename)
+USER_AGENT = "Wallhaven/1.0.0"
 
-    if not ($file | path exists) {
-        http get $img_url --headers $headers | save --force $file
-    }
 
-    $file
-}
+def main() -> None:
+    """Download each wallpaper into the current directory."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "urls", nargs="+", help="wallhaven.cc wallpaper URLs or bare IDs"
+    )
+    args = parser.parse_args()
 
-def main [
-    ...urls: string  # wallhaven.cc wallpaper URLs or bare IDs
-] {
-    if ($urls | is-empty) {
-        error make { msg: "provide at least one wallhaven URL or ID" }
-    }
+    wall_dir = Path(".")
+    wall_dir.mkdir(parents=True, exist_ok=True)
+    api_key = os.environ.get("WALLHAVEN_API_KEY", "")
 
-    let wall_dir = "."
-    mkdir $wall_dir
-    let api_key = ($env | get -o WALLHAVEN_API_KEY | default "")
+    failed = False
+    for url in args.urls:
+        try:
+            print(fetch(url, wall_dir, api_key))
+        except (httpx.HTTPError, OSError, ValueError, KeyError) as e:
+            # httpx appends a docs link on a second line; keep only the first.
+            reason = str(e).splitlines()[0] if str(e) else type(e).__name__
+            print(f"failed: {url}: {reason}", file=sys.stderr)
+            failed = True
 
-    let results = $urls | each {|url|
-        try {
-            { url: $url, file: (fetch $url $wall_dir $api_key), error: null }
-        } catch {|err|
-            print -e $"failed: ($url): ($err.msg)"
-            { url: $url, file: null, error: $err.msg }
-        }
-    }
+    if failed:
+        sys.exit(1)
 
-    let failed = $results | where error != null
-    $results | where error == null | get file | each {|f| print $f }
 
-    if ($failed | is-not-empty) {
-        exit 1
-    }
-}
+def fetch(url: str, wall_dir: Path, api_key: str) -> Path:
+    """Download one wallpaper unless it already exists; return its path."""
+    wall_id = parse_id(url)
+    headers = {"User-Agent": USER_AGENT}
+    api_headers = {**headers, "X-API-Key": api_key} if api_key else headers
+
+    api_url = f"https://wallhaven.cc/api/v1/w/{wall_id}"
+    img_url = get(api_url, api_headers).json()["data"]["path"]
+    file = wall_dir / img_url.rsplit("/", 1)[-1]
+
+    if not file.exists():
+        file.write_bytes(get(img_url, headers).content)
+
+    return file
+
+
+def parse_id(url: str) -> str:
+    """Extract the wallpaper ID from a wallhaven URL, or return a bare ID."""
+    url = url.strip()
+    if "wallhaven.cc" in url:
+        m = re.search(r"wallhaven\.cc/w/([a-zA-Z0-9]+)", url)
+        if not m:
+            raise ValueError("could not find a wallpaper ID in URL")
+        return m.group(1)
+    return url
+
+
+def get(url: str, headers: dict) -> httpx.Response:
+    """GET a URL, raising on HTTP errors."""
+    return httpx.get(
+        url, headers=headers, timeout=60, follow_redirects=True
+    ).raise_for_status()
+
+
+if __name__ == "__main__":
+    main()

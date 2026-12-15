@@ -1,42 +1,45 @@
-#!/usr/bin/env -S nu --stdin
-#
-# Currency converter
-#
+#!/usr/bin/env python3
+"""Currency converter: USD ↔ IDR.
 
-def humanize-idr [n: float]: nothing -> string {
-    $n | math round | into int | into string --group-digits
-}
+Examples:
+  xe 12.5 usd     # USD → IDR
+  xe 1000000 idr  # IDR → USD
+"""
 
-def humanize-usd [n: float]: nothing -> string {
-    let whole = ($n | math floor | into int | into string --group-digits)
-    let cents = ($n * 100 | math round | into int) mod 100
-    $"($whole).($cents | fill --alignment right --character '0' --width 2)"
-}
+import argparse
+import json
+from urllib.request import urlopen
 
-def fetch-rate []: nothing -> float {
-    let api_url = "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json"
-    (http get $api_url).usd.idr
-}
+API_URL = "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json"
 
-# Convert USD to IDR
-def "main to-idr" [
-    amount: float  # Amount in USD to convert to IDR
-]: nothing -> nothing {
-    let rate = fetch-rate
-    print $"USD (humanize-usd $amount) = IDR (humanize-idr ($amount * $rate))"
-}
 
-# Convert IDR to USD
-def "main to-usd" [
-    amount: float  # Amount in IDR to convert to USD
-]: nothing -> nothing {
-    let rate = fetch-rate
-    print $"IDR (humanize-idr $amount) = USD (humanize-usd ($amount / $rate))"
-}
+def main() -> None:
+    """Convert the given amount and print both sides."""
+    args = parse_args()
+    rate = fetch_rate()
+    if args.currency == "usd":
+        print(f"USD {args.amount:,.2f} = IDR {args.amount * rate:,.0f}")
+    else:
+        print(f"IDR {args.amount:,.0f} = USD {args.amount / rate:,.2f}")
 
-# Currency converter: USD ↔ IDR
-def main []: nothing -> nothing {
-    print "Usage: xe <subcommand> <amount>
-  xe to-idr <amount>   Convert USD → IDR
-  xe to-usd <amount>   Convert IDR → USD"
-}
+
+def parse_args() -> argparse.Namespace:
+    """Parse command-line arguments."""
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument("amount", type=float, help="Amount to convert")
+    parser.add_argument(
+        "currency", type=str.lower, choices=["usd", "idr"], help="Currency of amount"
+    )
+    return parser.parse_args()
+
+
+def fetch_rate() -> float:
+    """Return how many IDR one USD buys."""
+    with urlopen(API_URL) as resp:
+        return json.load(resp)["usd"]["idr"]
+
+
+if __name__ == "__main__":
+    main()

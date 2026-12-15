@@ -1,4 +1,5 @@
 [tools]
+uv = "latest"
 
 [settings]
 color_theme = "dracula"

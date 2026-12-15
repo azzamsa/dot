@@ -1,24 +1,48 @@
-#!/usr/bin/env nu
+#!/usr/bin/env python3
+"""Get a random name."""
 
-#
-# Random Name
-#
+import argparse
+import random
+import tomllib
+from pathlib import Path
 
-# Get a random name
-def main [
-    file?: path           # Path to a custom names file (default: ~/.config/meta/names.toml)
-    --no-adj              # Skip the adjective prefix
-    --sep (-s): string = "-" # Separator between adjective and noun (default: "-")
-]: nothing -> string {
-    let file = $file | default ("~/.config/meta/names.toml" | path expand)
-    let data = open $file
-    let nouns = $data.nouns
-    let name = $nouns | get --optional (random int 0..<($nouns | length))
-    if $no_adj {
-        $name
-    } else {
-        let adjs = $data.adjectives
-        let adj = $adjs | get --optional (random int 0..<($adjs | length))
-        $"($adj)($sep)($name)"
-    }
-}
+
+def main() -> None:
+    """Print a random "adjective-noun" name."""
+    args = parse_args()
+    print(random_name(args.file, adjective=not args.no_adj, sep=args.sep))
+
+
+def parse_args() -> argparse.Namespace:
+    """Parse command-line arguments."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "file",
+        nargs="?",
+        type=Path,
+        default=Path("~/.config/meta/names.toml").expanduser(),
+        help="Path to a custom names file (default: ~/.config/meta/names.toml)",
+    )
+    parser.add_argument(
+        "--no-adj", action="store_true", help="Skip the adjective prefix"
+    )
+    parser.add_argument(
+        "-s",
+        "--sep",
+        default="-",
+        help='Separator between adjective and noun (default: "-")',
+    )
+    return parser.parse_args()
+
+
+def random_name(file: Path, adjective: bool = True, sep: str = "-") -> str:
+    """Pick a random noun, prefixed with a random adjective unless disabled."""
+    data = tomllib.loads(file.read_text())
+    name = random.choice(data["nouns"])
+    if adjective:
+        name = f"{random.choice(data['adjectives'])}{sep}{name}"
+    return name
+
+
+if __name__ == "__main__":
+    main()

@@ -1,105 +1,104 @@
-#!/usr/bin/env nu
+#!/usr/bin/env python3
+"""Upgrade system and apps.
 
-#
-# Upgrade everything
-#
+Runs every task by default, using curated package lists. Name tasks to
+run only those. Use --full to update every package instead of the
+curated list (affects: system, flatpak).
 
-const SELECTED_SYSTEM_PACKAGES = [
-    fish
-    starship
-    eza
-    yazi
-    podman-compose
-    mold
-    tailscale
-    mise
+Examples:
+  up                       # every task (curated)
+  up --full                # every task, every package
+  up system                # system only, curated
+  up flatpak system --full # both tasks, full package lists
+"""
+
+import argparse
+import subprocess
+import sys
+
+TASKS = {
+    "flatpak": "📦 Upgrading Flatpak apps",
+    "cargo": "🦀 Upgrading Cargo apps",
+    "system": "🐧 Upgrading System apps",
+}
+
+SELECTED_SYSTEM_PACKAGES = [
+    "fish",
+    "zsh",
+    "mise",
+    "starship",
+    "zoxide",
+    "eza",
+    "yazi",
+    "neovim",
+    "emacs",
+    "mold",
+    "podman-compose",
+    "tailscale",
+    "sane-break",
 ]
 
-const SELECTED_FLATPAK_PACKAGES = [
-    app.zen_browser.zen
-    org.mozilla.thunderbird
-    com.bilingify.readest
-    org.gnome.World.PikaBackup
-    it.mijorus.gearlever
+SELECTED_FLATPAK_PACKAGES = [
+    "app.zen_browser.zen",
+    "org.mozilla.thunderbird",
+    "com.bilingify.readest",
+    "org.gnome.World.PikaBackup",
+    "it.mijorus.gearlever",
 ]
 
-def task-flatpak [--full]: nothing -> nothing {
-    if $full {
-        flatpak update
-    } else {
-        flatpak update ...$SELECTED_FLATPAK_PACKAGES
-    }
-}
 
-def task-cargo [--full]: nothing -> nothing {
-    cargo install-update --all --locked
-    rustup update stable
-}
-
-
-def task-system [--full]: nothing -> nothing {
-    if $full {
-        sudo dnf update
-    } else {
-        sudo dnf update ...$SELECTED_SYSTEM_PACKAGES
-    }
-}
+def main() -> None:
+    """Run the given upgrade tasks, or all of them."""
+    args = parse_args()
+    try:
+        upgrade(args.tasks or list(TASKS), full=args.full)
+    except subprocess.CalledProcessError as e:
+        sys.exit(e.returncode)
+    except KeyboardInterrupt:
+        sys.exit(130)
+    print("\n✨ You have a new shiny machine!")
 
 
-def run-default [--full]: nothing -> nothing {
-    print "📦 Upgrading Flatpak apps"
-    task-flatpak --full=$full
-    print "🦀 Upgrading Cargo apps"
-    task-cargo --full=$full
-    print "🐧 Upgrading System apps"
-    task-system --full=$full
-}
+def parse_args() -> argparse.Namespace:
+    """Parse command-line arguments."""
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument(
+        "tasks", nargs="*", choices=TASKS, help="tasks to run (default: all)"
+    )
+    parser.add_argument(
+        "--full",
+        action="store_true",
+        help="update every package, not just the curated list",
+    )
+    return parser.parse_args()
 
-def run-all [--full]: nothing -> nothing {
-    print "📦 Upgrading Flatpak apps"
-    task-flatpak --full=$full
-    print "🦀 Upgrading Cargo apps"
-    task-cargo --full=$full
-    print "🐧 Upgrading System apps"
-    task-system --full=$full
-}
 
-# Upgrade system and apps.
-#
-# By default, runs flatpak, cargo, and system with curated package lists.
-# Use --all to run every task. Use --full to update every package
-# (instead of the curated list) for tasks that support it.
-#
-# Examples:
-#   up                       # flatpak + cargo + system (curated)
-#   up --all                 # every task (still curated for system/flatpak)
-#   up --all --full          # every task, every package
-#   up system                # system only, curated
-#   up system --full         # system only, full dnf update
-#   up flatpak system --full # both tasks, full package lists
-def main [
-    ...tasks: string  # tasks to run: flatpak, appimages, cargo, golang, system, node
-    --all             # run every task (only used when no tasks are listed)
-    --full            # update every package, not just the curated list (affects: system, flatpak)
-]: nothing -> nothing {
-    let tasks_map = {
-        flatpak:   { task-flatpak --full=$full }
-        appimages: { task-appimages }
-        cargo:     { task-cargo --full=$full }
-        golang:    { task-golang }
-        system:    { task-system --full=$full }
-        node:      { task-node }
-    }
-    if ($tasks | is-empty) {
-        if $all { run-all --full=$full } else { run-default --full=$full }
-    } else {
-        for task in $tasks {
-            if ($task in $tasks_map) {
-                do ($tasks_map | get --optional $task)
-            } else {
-                error make {msg: $"Unknown task: ($task)"}
-            }
-        }
-    }
-    print "\n✨ You have a new shiny machine!"
-}
+def upgrade(names: list[str], full: bool = False) -> None:
+    """Run each named task under its heading."""
+    for name in names:
+        print(TASKS[name], flush=True)
+        for cmd in commands(name, full):
+            subprocess.run(cmd, check=True)
+
+
+def commands(name: str, full: bool) -> list[list[str]]:
+    """Commands for a task; full updates every package, not just the curated list."""
+    match name:
+        case "flatpak":
+            update = ["flatpak", "update"]
+            return [update if full else [*update, *SELECTED_FLATPAK_PACKAGES]]
+        case "cargo":
+            return [
+                ["cargo", "install-update", "--all", "--locked"],
+                ["rustup", "update", "stable"],
+            ]
+        case "system":
+            update = ["sudo", "dnf", "update"]
+            return [update if full else [*update, *SELECTED_SYSTEM_PACKAGES]]
+    raise ValueError(f"Unknown task: {name}")
+
+
+if __name__ == "__main__":
+    main()

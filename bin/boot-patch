@@ -1,62 +1,83 @@
-#!/usr/bin/env nu
+#!/usr/bin/env python3
+"""Patch the latest systemd-boot entry to enable S3 suspend on ASRock Deskmini X300.
 
-# Patch the latest systemd-boot entry to enable S3 suspend on ASRock Deskmini X300.
-# Inserts `initrd /acpi_dsdt_override.cpio` before the first `initrd` line.
-# See: https://github.com/lorenz/asrock-x300-s3-fix
+Inserts `initrd /acpi_dsdt_override.cpio` before the first `initrd` line.
+See: https://github.com/lorenz/asrock-x300-s3-fix
+"""
 
-let entries_dir = "/boot/loader/entries"
+import re
+import subprocess
+import sys
 
-let latest = (
-    sudo ls $entries_dir
-    | lines
-    | where { |f| $f ends-with .conf and $f !~ rescue }
-    | sort-by {|f|
-        $f
-        | parse --regex '(\d+\.\d+\.\d+)-(\d+)\.'
-        | get --optional capture0.0
-        | split row .
-        | each { into int }
-    }
-    | last
-)
+ENTRIES_DIR = "/boot/loader/entries"
 
-let path = $"($entries_dir)/($latest)"
-let bak = $"($path).bak"
 
-let lines = (sudo cat $path | lines)
+def main() -> None:
+    """Patch the newest boot entry, then clean up stale backups."""
+    try:
+        patch_latest()
+        remove_orphaned_backups()
+    except subprocess.CalledProcessError as e:
+        sys.exit(e.returncode)
 
-let already_patched = ($lines | any {|l| $l | str contains acpi_dsdt_override })
 
-if $already_patched {
-    print "Already patched, skipping."
-} else {
-    sudo cp $path $bak
+def patch_latest() -> None:
+    """Insert the DSDT override initrd into the newest kernel entry."""
+    confs = [f for f in list_entries() if f.endswith(".conf") and "rescue" not in f]
+    if not confs:
+        sys.exit("No boot entries found.")
+    latest = max(confs, key=version_key)
 
-    let first_initrd = ($lines | enumerate | where { |it| $it.item | str starts-with initrd } | first).index
-    let patched = (
-        $lines
-        | enumerate
-        | each {|it|
-            if $it.index == $first_initrd {
-                ["initrd /acpi_dsdt_override.cpio" $it.item]
-            } else {
-                [$it.item]
-            }
-        }
-        | flatten
-        | str join "\n"
+    path = f"{ENTRIES_DIR}/{latest}"
+    bak = f"{path}.bak"
+    lines = sudo("cat", path).splitlines()
+
+    if any("acpi_dsdt_override" in line for line in lines):
+        print("Already patched, skipping.")
+        return
+
+    sudo("cp", path, bak)
+    first_initrd = next(i for i, line in enumerate(lines) if line.startswith("initrd"))
+    lines.insert(first_initrd, "initrd /acpi_dsdt_override.cpio")
+    sudo("tee", path, input="\n".join(lines) + "\n", capture=False)
+    print(f"Patched {latest}")
+
+    diff = subprocess.Popen(["sudo", "diff", bak, path], stdout=subprocess.PIPE)
+    subprocess.run(["delta"], check=False, stdin=diff.stdout)
+    diff.wait()
+
+
+def remove_orphaned_backups() -> None:
+    """Delete .bak files whose .conf entry no longer exists."""
+    entries = set(list_entries())
+    for f in sorted(entries):
+        if f.endswith(".bak") and f.removesuffix(".bak") not in entries:
+            sudo("rm", f"{ENTRIES_DIR}/{f}")
+            print(f"Removed orphaned backup: {f}")
+
+
+def list_entries() -> list[str]:
+    """List file names in the boot entries directory."""
+    return sudo("ls", ENTRIES_DIR).splitlines()
+
+
+def version_key(name: str) -> tuple[int, ...]:
+    """Sort key from the kernel version in an entry name, e.g. 6.12.4."""
+    m = re.search(r"(\d+\.\d+\.\d+)-(\d+)\.", name)
+    return tuple(int(p) for p in m.group(1).split(".")) if m else ()
+
+
+def sudo(*args: str, input: str | None = None, capture: bool = True) -> str:
+    """Run a command as root and return its stdout."""
+    result = subprocess.run(
+        ["sudo", *args],
+        input=input,
+        text=True,
+        check=True,
+        stdout=subprocess.PIPE if capture else None,
     )
-    $patched | sudo tee $path
-    print $"Patched ($latest)"
-    sudo diff $bak $path | delta
-}
+    return result.stdout or ""
 
-# Remove .bak files that no longer have a corresponding .conf
-sudo ls $entries_dir
-| lines
-| where { |f| $f ends-with .bak }
-| where { |f|
-    let conf = ($f | str replace --regex \.bak$ '')
-    not ($"($entries_dir)/($conf)" | path exists)
-}
-| each {|f| sudo rm $"($entries_dir)/($f)"; print $"Removed orphaned backup: ($f)" }
+
+if __name__ == "__main__":
+    main()

@@ -4,6 +4,8 @@ dotfiles.root = ".."
 [vars]
 install = "sudo dnf install"
 uninstall = "sudo dnf remove"
+# Extensionless scripts aren't discovered by ruff, so list them by shebang.
+python_scripts = "grep -lE '^#!.*(python|uv run)' bin/* .mise/tasks/* init/*"
 
 [dotfiles]
 # Shell
@@ -51,7 +53,7 @@ actionlint = "latest"
 zizmor = "latest"
 pinact = "latest"
 shellcheck = "latest"
-nu = "latest"
+ruff = "latest"
 
 [tasks.setup]
 hide = true
@@ -62,7 +64,7 @@ depends = ["hooks"]
 # Apply automatic fixes, run the linter, then run tests.
 # Intended to be run before pushing.
 description = "Enforce rules"
-depends = ["fmt", "lint"]
+depends = "lint"
 
 [tasks.lint]
 # Minimal, fast feedback checks.
@@ -70,24 +72,29 @@ hide = true
 description = "Lint"
 depends = "lint:*"
 run = [
-    # format
-    "dprint check",
-    "stylua . --allow-hidden --check",
-    # lint
-    "selene . --quiet",
-    # typos
     "typos",
 ]
 
 [tasks.fmt]
 hide = true
 description = "Format"
-run = ["dprint fmt", "stylua . --allow-hidden"]
+run = [
+    "{{vars.python_scripts}} | xargs -r ruff check --fix",
+    "{{vars.python_scripts}} | xargs -r ruff format",
+]
 
 [tasks."lint:shell"]
 hide = true
 description = "Lint shell scripts"
 run = "grep -lE '^#!.*\\b(bash|sh)$' bin/* .mise/tasks/* init/* | xargs -r shellcheck"
+
+[tasks."lint:python"]
+hide = true
+description = "Lint Python scripts"
+run = [
+    "{{vars.python_scripts}} | xargs -r ruff format --check",
+    "{{vars.python_scripts}} | xargs -r ruff check",
+]
 
 [tasks.apply]
 description = "Deploy configs and binaries"
@@ -97,25 +104,9 @@ run = "mise dot apply"
 [tasks.up]
 hide = true
 description = "Upgrade dependencies"
-run = "dprint config update"
-
-[tasks.fix]
-# A faster version of `check`.
-# Apply automatic fixes, then run the linter.
-# Intended to be run before committing.
-hide = true
-description = "Comply with the rules"
-depends = ["fmt", "lint"]
-
-[tasks.ci]
-# Quality check. Primarily used in CI.
-hide = true
-description = "Quality check"
-depends = "lint"
 
 [tasks.audit]
 # Extras, deep, thorough checks. Should be run locally.
-hide = true
 description = "Exhaustive quality check"
 depends = "check"
 interactive = true

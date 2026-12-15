@@ -1,34 +1,66 @@
-#!/usr/bin/env nu
-#
-# Random Quote
-#
-# Get a random motivational quote
-def main [
-    --quoted   (-q)           # Wrap with quotes
-    --period   (-p)           # End with dot
-    --emoji    (-e)           # Prefix with emoji
-    --category (-c): string   # Filter by category (e.g. islamic, general)
-    --file     (-f): path     # Path to a custom quotes file
-] {
-    let file = if $file == null {
-        "~/.config/meta/quotes.toml" | path expand
-    } else {
-        $file
-    }
-    let data = (open $file)
+#!/usr/bin/env python3
+"""Get a random motivational quote."""
 
-    let quotes = if ($category | is-empty) {
-        $data | values | flatten
-    } else {
-        $data | get --optional $category
-    }
+import argparse
+import random
+import sys
+import tomllib
+from pathlib import Path
 
-    let index = (random int 0..<($quotes | length))
-    mut quote = ($quotes | get --optional $index)
 
-    if $period { $quote = $"($quote)." }
-    if $quoted { $quote = $'"($quote)"' }
-    if $emoji  { $quote = $"🌿 ($quote)" }
+def main() -> None:
+    """Print a random quote, optionally filtered and decorated."""
+    args = parse_args()
+    try:
+        quote = random_quote(args.file, args.category)
+    except ValueError as e:
+        sys.exit(str(e))
+    print(decorate(quote, period=args.period, quoted=args.quoted, emoji=args.emoji))
 
-    print $quote
-}
+
+def parse_args() -> argparse.Namespace:
+    """Parse command-line arguments."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("-q", "--quoted", action="store_true", help="Wrap with quotes")
+    parser.add_argument("-p", "--period", action="store_true", help="End with dot")
+    parser.add_argument("-e", "--emoji", action="store_true", help="Prefix with emoji")
+    parser.add_argument(
+        "-c", "--category", help="Filter by category (e.g. islamic, general)"
+    )
+    parser.add_argument(
+        "-f",
+        "--file",
+        type=Path,
+        default=Path("~/.config/meta/quotes.toml").expanduser(),
+        help="Path to a custom quotes file",
+    )
+    return parser.parse_args()
+
+
+def random_quote(file: Path, category: str | None = None) -> str:
+    """Pick a random quote from a category, or from all of them."""
+    data = tomllib.loads(file.read_text())
+    if category:
+        if category not in data:
+            raise ValueError(f"Unknown category: {category}")
+        quotes = data[category]
+    else:
+        quotes = [q for group in data.values() for q in group]
+    return random.choice(quotes)
+
+
+def decorate(
+    quote: str, period: bool = False, quoted: bool = False, emoji: bool = False
+) -> str:
+    """Add a trailing dot, surrounding quotes, and an emoji prefix, in that order."""
+    if period:
+        quote = f"{quote}."
+    if quoted:
+        quote = f'"{quote}"'
+    if emoji:
+        quote = f"🌿 {quote}"
+    return quote
+
+
+if __name__ == "__main__":
+    main()

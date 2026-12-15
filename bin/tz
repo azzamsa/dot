@@ -1,26 +1,62 @@
-#!/usr/bin/env -S nu --stdin
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["termcolor"]
+# ///
+"""Show the current time in each location from ~/.config/meta/tz.toml.
 
-def show-clock [
-    width: int    # Column width for the location label
-    row: record   # Row with `tz` and `loc` fields
-]: nothing -> nothing {
-    let now   = (date now | date to-timezone $row.tz)
-    let hour  = ($now | format date %H | into int)
-    let time  = ($now | format date "%I:%M %p")
-    let loc_p = ($row.loc | fill --width $width)
-    let color = if ($hour >= 6 and $hour < 18) {
-        ansi green
-    } else {
-        ansi red
-    }
-    print $"($loc_p) : ($color)($time)(ansi reset)"
-}
+Each location is a `[[locations]]` table:
 
-def main []: nothing -> nothing {
-    let file      = "~/.config/meta/tz.toml" | path expand
-    let locations = open $file | get locations
-    let width = ($locations | get loc | each {|l| $l | str length } | math max)
-    for row in $locations {
-        show-clock $width $row
-    }
-}
+    [[locations]]
+    loc = "Gouda, NL"
+    tz = "Europe/Amsterdam"
+    names = ["Unggul"]  # optional
+
+Colors: the city is yellow when people are likely awake (7am-10pm) and
+blue otherwise; the time is bright cyan during working hours (9-5,
+Mon-Fri) and dimmed otherwise.
+"""
+
+import tomllib
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from termcolor import colored
+
+
+def main() -> None:
+    """Print a clock line for every configured location."""
+    config = tomllib.loads(Path("~/.config/meta/tz.toml").expanduser().read_text())
+    locations = config["locations"]
+    width = max(len(row["loc"]) for row in locations)
+    for row in locations:
+        show_clock(width, row)
+
+
+def show_clock(width: int, row: dict) -> None:
+    """Print a location's local time, followed by its names if any.
+
+    The city is yellow during waking hours (7am-10pm) and blue when people
+    are likely asleep. The time is bright cyan during working hours
+    (9-5, Mon-Fri) and dimmed otherwise.
+    """
+    now = datetime.now(ZoneInfo(row["tz"]))
+    awake = 7 <= now.hour < 22
+    working = now.weekday() < 5 and 9 <= now.hour < 17
+    loc = colored(row["loc"].ljust(width), "yellow" if awake else "blue")
+    time = now.strftime("%I:%M %p").lower()
+    time = (
+        colored(time, "light_cyan", attrs=["bold"])
+        if working
+        else colored(time, "dark_grey")
+    )
+    names = ", ".join(row.get("names", []))
+    line = f"{loc} : {time}"
+    if names:
+        line += f"  {colored(names, 'dark_grey')}"
+    print(line)
+
+
+if __name__ == "__main__":
+    main()

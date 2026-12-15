@@ -3,6 +3,7 @@ owner = "azzamsa"
 repo = "dot"
 
 [changelog]
+output = "CHANGELOG.md"
 header = """
 # Changelog
 
@@ -88,16 +89,16 @@ commit_preprocessors = [
 # Assigns commits to groups.
 # Optionally sets the commit's scope and can decide to exclude commits from further processing.
 commit_parsers = [
-  { message = "^migrate", group = "<!-- 0 --> 🚚 Migrations" },
-  { message = "^rm", group = "<!-- 1 -->🗑️ Removals" },
-  { message = "^feat", group = "<!-- 2 -->⛰️  Features" },
-  { message = "^fix", group = "<!-- 3 -->🐛 Bug Fixes" },
-  { message = "^doc", group = "<!-- 4 -->📚 Documentation" },
-  { message = "^perf", group = "<!-- 5 -->⚡ Performance" },
-  { message = "^refactor", group = "<!-- 6 -->🚜 Refactor" },
-  { message = "^style", group = "<!-- 7 -->🎨 Styling" },
-  { message = "^test", group = "<!-- 8 -->🧪 Testing" },
-  { message = "^chore|^ci", group = "<!-- 9 -->⚙️ Miscellaneous Tasks" },
+  { message = "^migrate", group = "<!-- 0 -->Migrations" },
+  { message = "^rm", group = "<!-- 1 -->Removals" },
+  { message = "^feat", group = "<!-- 2 -->Features" },
+  { message = "^fix", group = "<!-- 3 -->Bug Fixes" },
+  { message = "^doc", group = "<!-- 4 -->Documentation" },
+  { message = "^perf", group = "<!-- 5 -->Performance" },
+  { message = "^refactor", group = "<!-- 6 -->Refactor" },
+  { message = "^style", group = "<!-- 7 -->Styling" },
+  { message = "^test", group = "<!-- 8 -->Testing" },
+  { message = "^chore|^ci", group = "<!-- 9 -->Miscellaneous Tasks" },
 ]
 # Prevent commits that are breaking from being excluded by commit parsers.
 protect_breaking_commits = false

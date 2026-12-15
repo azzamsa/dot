@@ -29,7 +29,7 @@ if [[ -n "$(git status --porcelain)" ]]; then
 fi
 
 # Update and format the changelog.
-git-cliff --config .cliff.toml --tag "$tag" --output CHANGELOG.md
+git-cliff --tag "$tag"
 mise run fmt
 
 # Record the new version.

@@ -4,8 +4,6 @@ dotfiles.root = ".."
 [vars]
 install = "sudo dnf install"
 uninstall = "sudo dnf remove"
-# Extensionless scripts aren't discovered by ruff, so list them by shebang.
-python_scripts = "grep -lE '^#!.*(python|uv run)' bin/* .mise/tasks/* init/*"
 
 [dotfiles]
 # Shell
@@ -50,6 +48,7 @@ actionlint = "latest"
 zizmor = "latest"
 pinact = "latest"
 shellcheck = "latest"
+shfmt = "latest"
 ruff = "latest"
 
 [tasks.setup]
@@ -60,37 +59,13 @@ depends = ["hooks"]
 [tasks.check]
 # Run the linter, then run tests.
 description = "Enforce rules"
-depends = "lint"
+depends = "lint:*"
 
 [tasks.lint]
-# Minimal, fast feedback checks.
+# Minimal, fast feedback checks. Each one is a script in .mise/tasks/lint/.
 hide = true
 description = "Lint"
 depends = "lint:*"
-run = [
-  "typos",
-]
-
-[tasks.fmt]
-hide = true
-description = "Format"
-run = [
-  "{{vars.python_scripts}} | xargs -r ruff format",
-]
-
-[tasks."lint:shell"]
-hide = true
-description = "Lint shell scripts"
-run = "grep -lE '^#!.*\\b(bash|sh)$' bin/* .mise/tasks/* init/* | xargs -r shellcheck"
-
-[tasks."lint:python"]
-hide = true
-description = "Lint Python scripts"
-run = [
-  # ruff check --fix"
-  "{{vars.python_scripts}} | xargs -r ruff format --check",
-  "{{vars.python_scripts}} | xargs -r ruff check",
-]
 
 [tasks.apply]
 description = "Deploy configs and binaries"

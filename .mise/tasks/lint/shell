@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+#MISE description="Lint shell scripts"
+#MISE hide=true
+set -euo pipefail
+
+# Add new shell scripts here, and in .mise/tasks/fmt.
+shell_scripts=(
+    bin/hw
+    bin/pwdc
+    .mise/tasks/fmt
+    .mise/tasks/hooks
+    .mise/tasks/lint/python
+    .mise/tasks/lint/shell
+    .mise/tasks/lint/typos
+    init/base.sh
+    init/extras.sh
+)
+
+for script in "${shell_scripts[@]}"; do
+    shellcheck "$script"
+    # Formatting is checked, not applied; run `mise run fmt` to fix it.
+    shfmt --diff --indent 4 "$script"
+done

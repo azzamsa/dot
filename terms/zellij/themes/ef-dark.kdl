@@ -1,0 +1,16 @@
+// Ef Dark, colors from protesilaos/ef-themes (matches kitty/themes/ef_dark.conf)
+themes {
+    ef-dark {
+        fg "#d0d0d0"
+        bg "#2a234a"
+        black "#000000"
+        red "#ef6560"
+        green "#0faa26"
+        yellow "#bf9032"
+        blue "#3f95f6"
+        magenta "#d369af"
+        cyan "#4fbaef"
+        white "#d0d0d0"
+        orange "#d1843f"
+    }
+}

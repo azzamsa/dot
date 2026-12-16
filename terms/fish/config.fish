@@ -155,7 +155,7 @@ end
 # Theme
 #
 
-set -g theme modus_vivendi
+set -g theme ef_dark
 source ~/.config/fish/colors.fish
 
 # Syntax Highlighting Colors

@@ -1,0 +1,16 @@
+// Modus Vivendi, colors from protesilaos/modus-themes (matches kitty/themes/modus_vivendi.conf)
+themes {
+    modus-vivendi {
+        fg "#ffffff"
+        bg "#5a5a5a"
+        black "#000000"
+        red "#ff5f59"
+        green "#44bc44"
+        yellow "#d0bc00"
+        blue "#2fafff"
+        magenta "#feacd0"
+        cyan "#00d3d0"
+        white "#ffffff"
+        orange "#fec43f"
+    }
+}

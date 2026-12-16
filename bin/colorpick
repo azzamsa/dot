@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Pick a color from the screen, copy its hex to the clipboard.
+# Usage: colorpick   (click a pixel; Esc to cancel)
+set -euo pipefail
+
+point=$(slurp -p -b 00000000) || exit 0
+hex=$(grim -g "$point" -t ppm - | magick - -format '#%[hex:p{0,0}]' info:)
+
+printf '%s' "$hex" | wl-copy
+notify-send -a colorpick "Color copied" "$hex"
+echo "$hex"

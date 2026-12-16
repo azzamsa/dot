@@ -31,6 +31,7 @@ sensitivity = 0.5
 "Shift+Print" = "spawn noctalia msg screenshot-region"
 "Ctrl+Print" = "spawn noctalia msg screenshot-region --no-save-to-file --annotate"
 
+"Mod+P" = "spawn ~/.local/bin/colorpick"
 "Mod+y" = "spawn noctalia msg panel-toggle clipboard"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "spawn noctalia msg panel-toggle session"
@@ -172,6 +173,11 @@ default_floating_size_px = { width = 1020, height = 900 }
 match.app_id = "^dev.noctalia.UmbrielSharePicker$"
 default_floating = true
 default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^(gcolor3|nl\\.hjdskes\\.gcolor3)$"
+default_floating = true
+default_floating_size_px = { width = 500, height = 400 }
 
 [[window_rule]]
 match.title = "^(Picture-in-Picture|Picture in picture)$"

@@ -5,6 +5,11 @@
 
 [mgr]
 prepend_keymap = [
+    # q asks before quitting; Q is too easy to hit by accident
+    { on = "q", run = "plugin quit-confirm", desc = "Quit (with confirm)" },
+    { on = "Q", run = "noop" },
+    { on = "<C-c>", run = "quit", desc = "Quit the process" },
+
     # Hopping
     { on = ["g", "g"], run = "arrow top", desc = "Go to top" },
     # default: G

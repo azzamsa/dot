@@ -11,8 +11,33 @@ if [ $theme = modus_vivendi ]
     set -g comment 989898 # 7.27:1   #989898
 end
 
+# https://github.com/protesilaos/modus-themes (modus-vivendi-tinted, bg #0d0e1c)
+if [ $theme = modus_vivendi_tinted ]
+    set -g red ff7f86 # 7.68:1   #ff7f86 (red-cooler; base red is only 6.4:1 here)
+    set -g green 44bc44 # 7.77:1   #44bc44
+    set -g yellow fec43f # 12.02:1  #fec43f
+    set -g orange dfaf7a # 9.62:1   #dfaf7a
+    set -g purple b6a0ff # 8.63:1   #b6a0ff
+    set -g cyan 00d3d0 # 10.24:1  #00d3d0
+    set -g pink feacd0 # 10.97:1  #feacd0
+    set -g comment 989898 # 6.64:1   #989898
+end
+
+# https://github.com/protesilaos/ef-themes (ef-dark)
+if [ $theme = ef_dark ]
+    set -g red ef6560 # 6.7:1    #ef6560
+    set -g green 0faa26 # 6.8:1    #0faa26
+    set -g yellow bf9032 # 7.25:1   #bf9032
+    # set -g orange d1843f # 7.08:1   #d1843f
+    set -g orange df8a5a # 7.08:1   #df8a5a
+    set -g purple af85ff # 7.62:1   #af85ff
+    set -g cyan 1dbfcf # 9.41:1   #1dbfcf
+    set -g pink e580ea # 8.61:1   #e580ea
+    set -g comment cf9f8f # 9.01:1   #cf9f8f
+end
+
 # Based on folke's tokyonight moon
-if [ $theme = tokyo_moon ]
+if [ $theme = tokyonight_moon ]
     set -g red ff757f # 8.1:1    #ff757f
     set -g green c3e88d # 15.24:1  #c3e88d
     set -g yellow ffc777 # 13.68:1  #ffc777
@@ -20,7 +45,7 @@ if [ $theme = tokyo_moon ]
     set -g purple fca7ea # 11.85:1  #fca7ea
     set -g cyan 86e1fc # 14.18:1  #86e1fc
     set -g pink c099ff # 9.24:1   #c099ff
-    set -g comment 9aa5ce # 8.65:1   #9aa5ce
+    set -g comment 636da6 # 4.27:1   #636da6
 end
 
 # https://catppuccin.com/palette

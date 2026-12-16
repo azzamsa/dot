@@ -34,4 +34,4 @@ flatpak install -y flathub \
 flatpak install -y flathub \
     org.gnome.TextEditor org.gnome.Calculator org.gnome.Loupe \
     com.dec05eba.gpu_screen_recorder \
-    io.github.diegopvlk.Cine com.rafaelmardojai.Blanket \
+    io.github.diegopvlk.Cine com.rafaelmardojai.Blanket

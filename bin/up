@@ -24,7 +24,6 @@ TASKS = {
 
 SELECTED_SYSTEM_PACKAGES = [
     "fish",
-    "zsh",
     "mise",
     "starship",
     "zoxide",

@@ -4,7 +4,7 @@
     "autosave": "on_focus_change",
     // Font
     "ui_font_family": "Lexend Deca",
-    "buffer_font_family": "Maple Mono NF",
+    "buffer_font_family": "Intel One Mono",
     "buffer_font_fallbacks": ["Noto Naskh Arabic"],
     "buffer_font_size": 25,
     "ui_font_size": 20,

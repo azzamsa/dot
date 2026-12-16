@@ -4,6 +4,7 @@ sync_address = "{{ vars.atuin_server }}" # default: https://api.atuin.sh
 enter_accept = true # default: false
 sync_frequency = "12h" # default: 1h
 search_mode = "daemon-fuzzy"
+data_dir = "~/.local/share/atuin" # default: ~/.atuin/data if it exists
 
 [daemon]
 enabled = true
@@ -11,3 +12,6 @@ autostart = true
 
 [threads]
 enabled = true
+
+[logs]
+dir = "~/.local/state/atuin/logs"

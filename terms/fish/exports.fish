@@ -10,8 +10,6 @@ set -gx XDG_CACHE_HOME "$HOME/.cache"
 set -gx HISTFILE "$XDG_STATE_HOME/fish/history"
 set -gx HISTSIZE 100000
 set -gx HISTFILESIZE 100000
-# Note: Fish handles history differently than bash
-# HISTTIMEFORMAT and HISTCONTROL are bash-specific
 
 # Editors
 set -gx TERM xterm-256color
@@ -27,7 +25,6 @@ end
 #
 # Paths
 fish_add_path ~/.local/bin
-fish_add_path ~/.local/bin/appimages
 
 # Nvim
 fish_add_path ~/.local/share/bob/nvim-bin
@@ -37,31 +34,24 @@ fish_add_path ~/.local/share/cargo/bin
 set -gx CARGO_HOME "$XDG_DATA_HOME/cargo"
 set -gx RUSTUP_HOME "$XDG_DATA_HOME/rustup"
 
-# Python
-set -gx IPYTHONDIR "$XDG_CONFIG_HOME/ipython"
-
-# Golang
-set -gx GOPATH "$XDG_DATA_HOME/go"
-
-# Node
-set -gx PNPM_HOME "$XDG_DATA_HOME/pnpm"
-
-# Emacs
-set -gx EMACSDIR "$XDG_CONFIG_HOME/emacs"
-set -gx LSP_USE_PLISTS true
+# npm
+set -gx NPM_CONFIG_CACHE "$XDG_CACHE_HOME/npm"
 
 # Apps
-set -gx FZF_DEFAULT_COMMAND 'fd --type f --strip-cwd-prefix'
-set -gx HELIX_RUNTIME ~/.config/helix/
-set -gx QT_QPA_PLATFORMTHEME qt5ct
-set -gx ZDOTDIR ~/.config/zsh
+# Qt5 and Qt6 apps each need their own theme tool.
+set -gx QT_QPA_PLATFORMTHEME qt6ct
+set -gx QT_QPA_PLATFORMTHEME_QT6 qt6ct
+
+# GnuPG
 set -gx GNUPGHOME "$XDG_DATA_HOME/gnupg"
-set -gx GRIPHOME "$XDG_CONFIG_HOME/grip"
-set -gx SQLITE_HISTORY "$XDG_CACHE_HOME/sqlite_history"
-set -gx PSQL_HISTORY "$XDG_DATA_HOME/psql_history"
-set -gx WINEPREFIX "$XDG_DATA_HOME/wine"
-set -gx LESSHISTFILE "$XDG_STATE_HOME/less/history"
-set -gx CUDA_CACHE_PATH "$XDG_CACHE_HOME/nv"
-set -gx VIRTUALFISH_HOME "$XDG_DATA_HOME/virtualfish"
-set -gx TERMINFO "$XDG_DATA_HOME/terminfo"
-set -gx TERMINFO_DIRS "$XDG_DATA_HOME/terminfo"
+
+# Codex / Claude Code
+# Only once the data has been moved, so they never start from an empty folder.
+test -d "$XDG_CONFIG_HOME/codex"; and set -gx CODEX_HOME "$XDG_CONFIG_HOME/codex"
+test -d "$XDG_CONFIG_HOME/claude"; and set -gx CLAUDE_CONFIG_DIR "$XDG_CONFIG_HOME/claude"
+# Claude Code's long task-summary titles crowd Zellij's pane frames and tabs.
+set -gx CLAUDE_CODE_DISABLE_TERMINAL_TITLE 1
+
+# Atuin
+# Its home defaults to ~/.atuin; data_dir and [logs] in its config.toml cover the rest.
+set -gx ATUIN_HOME "$XDG_CONFIG_HOME/atuin"

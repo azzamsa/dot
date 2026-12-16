@@ -28,6 +28,7 @@ PERSONAL = [
     ".config/luciole",
     ".config/silverbullet",
     ".config/yazi",
+    ".config/claude",
     ".config/mimeapps.list",
     ".local/share/fonts",
     ".local/share/zoxide",
@@ -39,7 +40,7 @@ PERSONAL = [
     ".var/app/net.ankiweb.Anki/data",
     ".face",
     ".ssh",
-    ".gnupg",
+    ".local/share/gnupg",
     ".dot",
     ".bin",
     "Pictures",
@@ -49,7 +50,7 @@ PERSONAL = [
 # Re-downloadable data that takes time to restore.
 CACHES = [
     ".ollama",
-    ".codex",
+    ".config/codex",
     ".config/emacs",
     ".config/vesktop",
     ".local/share/mise",

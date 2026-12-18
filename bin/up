@@ -50,11 +50,12 @@ def main() -> None:
     """Run the given upgrade tasks, or all of them."""
     args = parse_args()
     try:
-        upgrade(args.tasks or list(TASKS), full=args.full)
-    except subprocess.CalledProcessError as e:
-        sys.exit(e.returncode)
+        failed = upgrade(args.tasks or list(TASKS), full=args.full)
     except KeyboardInterrupt:
         sys.exit(130)
+    if failed:
+        print(f"\n⚠️  Skipped or failed: {', '.join(failed)}")
+        sys.exit(1)
     print("\n✨ You have a new shiny machine!")
 
 
@@ -74,12 +75,21 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def upgrade(names: list[str], full: bool = False) -> None:
-    """Run each named task under its heading."""
+def upgrade(names: list[str], full: bool = False) -> list[str]:
+    """Run each named task under its heading; return the ones that failed.
+
+    A failing task (including declining its prompt) doesn't stop the rest.
+    """
+    failed = []
     for name in names:
         print(TASKS[name], flush=True)
-        for cmd in commands(name, full):
-            subprocess.run(cmd, check=True)
+        try:
+            for cmd in commands(name, full):
+                subprocess.run(cmd, check=True)
+        except subprocess.CalledProcessError:
+            print(f"⚠️  {name} skipped or failed, moving on", flush=True)
+            failed.append(name)
+    return failed
 
 
 def commands(name: str, full: bool) -> list[list[str]]:

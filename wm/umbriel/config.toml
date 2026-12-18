@@ -21,6 +21,14 @@ numlock_toggle = true
 [input.touchpad]
 sensitivity = 0.5
 
+[input.cursor]
+theme = "Bibata-Modern-Ice"
+size = 24
+
+[environment]
+XCURSOR_THEME = "Bibata-Modern-Ice"
+XCURSOR_SIZE = "24"
+
 [keybinds]
 "Mod" = { action = "overview-toggle", repeat = false }
 "Mod+Tab" = "window-focus-last"
@@ -220,4 +228,4 @@ delay_ms = 500
 action = "overview-open"
 
 [include.optional]
-files = ["noctalia-shaders.toml", "cursor.toml"]
+files = ["noctalia-shaders.toml"]

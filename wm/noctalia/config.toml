@@ -33,7 +33,7 @@ margin_ends = 20
 margin_opposite_edge = 3
 padding = 8
 scale = 1.5000000149011612
-start = ["active_window"]
+start = ["cat_2", "active_window"]
 thickness = 45
 widget_spacing = 20
 
@@ -152,7 +152,7 @@ show_running = true
 [hooks]
 
 [hot_corners]
-enabled = true
+enabled = false
 
 [hot_corners.bottom_left]
 action = "launcher"
@@ -349,13 +349,13 @@ use-bundled-alarm-sound = true
 
 [plugins]
 enabled = [
-  "vn1k/cursor",
-  "vn1k/icons",
   "barrulus/umbriel-shaders",
   "spont-427/alarm-clock",
   "thepunkoff/pomodoro",
   "imkruma/cookie-clock",
   "oldirtty/color_picker",
+  "dotnetrob/cat",
+  "ishan0121/wallpaper-deck",
 ]
 
 [shell]
@@ -490,11 +490,12 @@ memory_poll_seconds = 2.0
 network_poll_seconds = 3.0
 
 [theme]
-builtin = "Ayu"
+builtin = "Rosé Pine"
 community_palette = "Tokyo Night Moon"
-custom_palette = "GitHub Dark"
+custom_palette = "Ef Dark"
 mode = "dark"
 pure_black_dark = false
+shell_mode = "dark"
 source = "custom"
 wallpaper_scheme = "m3-content"
 
@@ -527,12 +528,12 @@ transition = [
   "melt",
   "crt",
 ]
-transition_duration = 1500
+transition_duration = 1700
 transition_on_startup = true
 
 [wallpaper.automation]
-enabled = true
-interval_seconds = 1800
+enabled = false
+interval_seconds = 3600
 order = "random"
 recursive = true
 
@@ -548,6 +549,10 @@ colorize_icons = false
 
 [widget.bluetooth.actions]
 right = "none"
+
+[widget.cat_2]
+cat_color_mode = "custom"
+type = "dotnetrob/cat:cat"
 
 [widget.clock]
 color = "secondary"

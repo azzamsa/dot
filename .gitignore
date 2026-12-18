@@ -1,6 +1,7 @@
 .ruff_cache
 
-# Machine-specific mise vars
+# Private vars
 .mise/config.local.toml
 
-
+# Private (location, API keys)
+wm/noctalia/config.local.toml

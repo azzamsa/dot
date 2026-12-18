@@ -40,17 +40,15 @@ uninstall = "sudo dnf remove"
 "~/.local/share/cargo/config.toml" = { source = "../langs/cargo/config.toml", mode = "symlink" }
 
 [tools]
-stylua = "latest"
-"aqua:Kampfkarren/selene" = "latest"
+# What `mise run check` needs.
 typos = "latest"
-dprint = "latest"
-actionlint = "latest"
-zizmor = "latest"
-pinact = "latest"
 shellcheck = "latest"
 shfmt = "latest"
 ruff = "latest"
 tombi = "latest"
+# Lua (yazi plugins), run by hand.
+stylua = "latest"
+"aqua:Kampfkarren/selene" = "latest"
 
 [tasks.setup]
 hide = true
@@ -76,6 +74,7 @@ run = "mise dot apply"
 [tasks.up]
 hide = true
 description = "Upgrade dependencies"
+tools = { pinact = "latest" }
 run = [
   # Dependencies
   "pinact run --update",
@@ -86,6 +85,7 @@ run = [
 description = "Exhaustive quality check"
 depends = "check"
 interactive = true
+tools = { actionlint = "latest", zizmor = "latest", pinact = "latest" }
 run = [
   # Dependencies
   "pinact run --check",

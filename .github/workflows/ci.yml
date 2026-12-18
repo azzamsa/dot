@@ -3,7 +3,7 @@ name: CI
 on: [push, pull_request]
 
 env:
-  # Never install tools implicitly (on `mise run`/`mise x`); only what's listed below.
+  # Never install tools implicitly.
   MISE_AUTO_INSTALL: false
 
 jobs:
@@ -20,12 +20,8 @@ jobs:
 
       - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
         with:
-          install: false
+          install: true
           cache: true
-
-      # Only what `mise run check` needs.
-      - name: Install tools
-        run: mise install typos shellcheck shfmt ruff tombi
 
       - name: Quality Check
         run: |

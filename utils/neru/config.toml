@@ -110,7 +110,7 @@ border_width = 4
 
 # Smooth cursor (animates cursor movement between positions)
 [smooth_cursor]
-move_mouse_enabled = true # Enable smooth mouse movement
+move_mouse_enabled = true  # Enable smooth mouse movement
 
 # Smooth scroll (animates scroll actions with eased chunking)
 [smooth_scroll]

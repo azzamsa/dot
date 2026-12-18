@@ -25,7 +25,7 @@ jobs:
 
       # Only what `mise run check` needs.
       - name: Install tools
-        run: mise install typos shellcheck shfmt ruff
+        run: mise install typos shellcheck shfmt ruff tombi
 
       - name: Quality Check
         run: |

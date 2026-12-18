@@ -11,6 +11,7 @@ shell_scripts=(
   .mise/tasks/hooks
   .mise/tasks/lint/python
   .mise/tasks/lint/shell
+  .mise/tasks/lint/toml
   .mise/tasks/lint/typos
   init/base.sh
   init/cleanup.sh
@@ -43,3 +44,5 @@ done
 for script in "${shell_scripts[@]}"; do
   shfmt --write "$script"
 done
+
+tombi format --quiet

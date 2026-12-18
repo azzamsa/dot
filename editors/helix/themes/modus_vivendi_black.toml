@@ -15,4 +15,4 @@ inherits = "modus_vivendi"
 # Basic values
 bg-main = "#000000"
 # darker bg-dim, default: "#1d2235"
-bg-dim = "#0d0e1c" # bg-main
+bg-dim = "#0d0e1c"  # bg-main

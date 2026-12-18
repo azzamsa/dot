@@ -50,6 +50,7 @@ pinact = "latest"
 shellcheck = "latest"
 shfmt = "latest"
 ruff = "latest"
+tombi = "latest"
 
 [tasks.setup]
 hide = true

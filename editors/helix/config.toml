@@ -27,8 +27,8 @@ hidden = false
 focus-gained = true
 
 [editor.auto-save]
-focus-lost = true # default: false
-after-delay.enable = true # default: false
+focus-lost = true  # default: false
+after-delay.enable = true  # default: false
 
 [editor.indent-guides]
 render = true

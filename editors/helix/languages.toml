@@ -4,7 +4,7 @@
 command = "uwu_colors"
 
 [language-server.fs_watcher_lsp]
-command = "fs_watcher_lsp" # maybe use the path where it is installed
+command = "fs_watcher_lsp"  # maybe use the path where it is installed
 args = []
 
 [[language]]

@@ -5,4 +5,4 @@
 
 [preview]
 # Coming from Magit status, 50.0 is too small
-width_percentage = 85.0 # default: 50.0
+width_percentage = 85.0  # default: 50.0

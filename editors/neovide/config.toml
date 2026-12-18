@@ -1,4 +1,4 @@
-maximized = true # default: false
+maximized = true  # default: false
 neovim-bin = "/usr/bin/nvim"
 
 [box-drawing]

@@ -5,25 +5,25 @@
 
 [mgr]
 prepend_keymap = [
-    # q asks before quitting; Q is too easy to hit by accident
-    { on = "q", run = "plugin quit-confirm", desc = "Quit (with confirm)" },
-    { on = "Q", run = "noop" },
-    { on = "<C-c>", run = "quit", desc = "Quit the process" },
+  # q asks before quitting; Q is too easy to hit by accident
+  { on = "q", run = "plugin quit-confirm", desc = "Quit (with confirm)" },
+  { on = "Q", run = "noop" },
+  { on = "<C-c>", run = "quit", desc = "Quit the process" },
 
-    # Hopping
-    { on = ["g", "g"], run = "arrow top", desc = "Go to top" },
-    # default: G
-    # I changed to mimic helix keymap
-    { on = ["g", "e"], run = "arrow bot", desc = "Go to bottom" },
+  # Hopping
+  { on = ["g", "g"], run = "arrow top", desc = "Go to top" },
+  # default: G
+  # I changed to mimic helix keymap
+  { on = ["g", "e"], run = "arrow bot", desc = "Go to bottom" },
 
-    # Goto
-    { on = ["g", "~"], run = "cd ~", desc = "~/" },
-    { on = ["g", "."], run = "cd ~/.dot", desc = "~/.dot" },
-    { on = ["g", "c"], run = "cd ~/.config", desc = "~/.config" },
-    { on = ["g", "l"], run = "cd ~/.local", desc = "~/.local" },
-    { on = ["g", "d"], run = "cd ~/Downloads", desc = "~/Downloads" },
-    { on = ["g", "<Space>"], run = "cd --interactive", desc = "Jump interactively" },
+  # Goto
+  { on = ["g", "~"], run = "cd ~", desc = "~/" },
+  { on = ["g", "."], run = "cd ~/.dot", desc = "~/.dot" },
+  { on = ["g", "c"], run = "cd ~/.config", desc = "~/.config" },
+  { on = ["g", "l"], run = "cd ~/.local", desc = "~/.local" },
+  { on = ["g", "d"], run = "cd ~/Downloads", desc = "~/Downloads" },
+  { on = ["g", "<Space>"], run = "cd --interactive", desc = "Jump interactively" },
 
-    { on = ["g", "L"], run = "cd ~/labs", desc = "~/labs" },
-    { on = ["g", "C"], run = "cd ~/code", desc = "~/code" },
+  { on = ["g", "L"], run = "cd ~/labs", desc = "~/labs" },
+  { on = ["g", "C"], run = "cd ~/code", desc = "~/code" },
 ]

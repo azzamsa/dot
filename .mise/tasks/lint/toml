@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Lint TOML files"
+#MISE hide=true
+set -euo pipefail
+
+# Formatting is checked, not applied; run `mise run fmt` to fix it.
+tombi format --check --quiet
+tombi lint --quiet

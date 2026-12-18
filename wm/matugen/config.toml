@@ -1,5 +1,0 @@
-[config]
-
-[templates.niri]
-input_path = "~/.config/matugen/templates/niri.kdl"
-output_path = "~/.config/niri/colors.kdl"

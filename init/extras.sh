@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# qt
-sudo dnf install -y qt6ct qt5ct
+# ui
+sudo dnf install -y bibata-cursor-theme nwg-look xcur2png qt6ct qt5ct
 # sane break
 sudo dnf copr enable -y allanchain/sane-break && sudo dnf install -y sane-break
 # devs
@@ -24,14 +24,14 @@ flatpak install https://release.silverbullet.md/flatpak/silverbullet.flatpakref
 flatpak install -y flathub io.github.kolunmi.Bazaar
 # Productivity
 flatpak install -y flathub \
-    org.mozilla.thunderbirdcom.super_productivity.SuperProductivity \
-    com.bilingify.readest com.calibre_ebook.calibre \
-    com.github.IsmaelMartinez.teams_for_linux
+  org.mozilla.thunderbirdcom.super_productivity.SuperProductivity \
+  com.bilingify.readest com.calibre_ebook.calibre \
+  com.github.IsmaelMartinez.teams_for_linux
 # Entertaiment
 flatpak install -y flathub \
-    moe.kopuz.kopuz com.valvesoftware.Steam
+  moe.kopuz.kopuz com.valvesoftware.Steam
 # Utils
 flatpak install -y flathub \
-    org.gnome.TextEditor org.gnome.Calculator org.gnome.Loupe \
-    com.dec05eba.gpu_screen_recorder \
-    io.github.diegopvlk.Cine com.rafaelmardojai.Blanket
+  org.gnome.TextEditor org.gnome.Calculator org.gnome.Loupe \
+  com.dec05eba.gpu_screen_recorder \
+  io.github.diegopvlk.Cine com.rafaelmardojai.Blanket

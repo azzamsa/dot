@@ -1,0 +1,15 @@
+root = true
+
+# Shell scripts: Google style. Read by shfmt.
+# `*.sh` is kept apart: patterns with `/` are anchored to the repo root.
+[*.sh]
+indent_style = space
+indent_size = 2
+switch_case_indent = true
+binary_next_line = true
+
+[{bin/*,.mise/tasks/**}]
+indent_style = space
+indent_size = 2
+switch_case_indent = true
+binary_next_line = true

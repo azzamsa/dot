@@ -5,25 +5,25 @@ set -euo pipefail
 
 # Add new Python scripts here, and in .mise/tasks/fmt.
 python_scripts=(
-    bin/age
-    bin/boot-patch
-    bin/clean
-    bin/emojis
-    bin/names
-    bin/quotes
-    bin/trackers
-    bin/tz
-    bin/up
-    bin/wallhaven
-    bin/xe
-    .mise/tasks/github-release
-    .mise/tasks/package
-    .mise/tasks/release
-    init/backup
+  bin/age
+  bin/boot-patch
+  bin/clean
+  bin/emojis
+  bin/names
+  bin/quotes
+  bin/trackers
+  bin/tz
+  bin/up
+  bin/wallhaven
+  bin/xe
+  .mise/tasks/github-release
+  .mise/tasks/package
+  .mise/tasks/release
+  init/backup
 )
 
 for script in "${python_scripts[@]}"; do
-    # Formatting is checked, not applied; run `mise run fmt` to fix it.
-    ruff format --check --quiet "$script"
-    ruff check --quiet "$script"
+  # Formatting is checked, not applied; run `mise run fmt` to fix it.
+  ruff format --check --quiet "$script"
+  ruff check --quiet "$script"
 done

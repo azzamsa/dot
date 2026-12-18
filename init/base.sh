@@ -4,9 +4,9 @@ set -euo pipefail
 # Ask for the sudo password up front
 sudo -v
 while true; do
-    sudo -n true
-    sleep 60
-    kill -0 "$$" || exit
+  sudo -n true
+  sleep 60
+  kill -0 "$$" || exit
 done 2>/dev/null &
 
 # Respect XDG
@@ -46,16 +46,12 @@ sudo dnf install -y kitty ghostty bat yazi fd-find ripgrep
 sudo dnf install -y nano nvim emacs
 
 # Window Manager
-sudo dnf install -y noctalia umbriel-nightly noctalia-greeter luciole-nightly \
-    NetworkManager-tui nwg-look
+sudo dnf install -y noctalia umbriel noctalia-greeter luciole \
+  NetworkManager-tui
 
 # Flatpaks
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
 flatpak install -y flathub app.zen_browser.zen \
-    com.github.tchx84.Flatseal io.github.flattool.Warehouse io.ente.auth \
-    it.mijorus.gearlever org.gnome.World.PikaBackup
-
-# Clean left-over
-sudo dnf remove -y firefox dunst foot rofi
-sudo dnf remove -y blueman network-manager-applet --exclude=bluez-obexd
+  com.github.tchx84.Flatseal io.github.flattool.Warehouse io.ente.auth \
+  it.mijorus.gearlever org.gnome.World.PikaBackup

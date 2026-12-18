@@ -1,10 +1,10 @@
-sync_address = "{{ vars.atuin_server }}" # default: https://api.atuin.sh
+sync_address = "{{ vars.atuin_server }}"  # default: https://api.atuin.sh
 # inline_height = 20 # default: 0
 # If enabled, upon hitting enter Atuin will immediately execute the command.
-enter_accept = true # default: false
-sync_frequency = "12h" # default: 1h
+enter_accept = true  # default: false
+sync_frequency = "1h"  # default: 5m
 search_mode = "daemon-fuzzy"
-data_dir = "~/.local/share/atuin" # default: ~/.atuin/data if it exists
+data_dir = "~/.local/share/atuin"  # default: ~/.atuin/data if it exists
 
 [daemon]
 enabled = true
@@ -15,3 +15,7 @@ enabled = true
 
 [logs]
 dir = "~/.local/state/atuin/logs"
+
+[stats]
+## Set commands that will be completely ignored from stats
+ignored_commands = ["cd", "ls", "nvim", "e"]

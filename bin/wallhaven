@@ -45,6 +45,10 @@ def main() -> None:
 def fetch(url: str, wall_dir: Path, api_key: str) -> Path:
     """Download one wallpaper unless it already exists; return its path."""
     wall_id = parse_id(url)
+    # Wallhaven names files `wallhaven-<id>.<ext>`; skip the API call if present.
+    if existing := next(wall_dir.glob(f"wallhaven-{wall_id}.*"), None):
+        return existing
+
     headers = {"User-Agent": USER_AGENT}
     api_headers = {**headers, "X-API-Key": api_key} if api_key else headers
 

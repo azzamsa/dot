@@ -3,6 +3,8 @@
 # Tinted has similar palletes, just different bg.
 # Keeping one Modus variant is enough.
 if [ $theme = modus_vivendi ]
+    set -g foreground ffffff # 21:1     #ffffff
+    set -g selection 5a5a5a # #5a5a5a (bg-region)
     set -g red ff5f59 # 7.48:1   #ff5f59
     set -g green 44bc44 # 13.41:1  #44bc44
     set -g yellow fec43f # 13.18:1  #fec43f
@@ -15,6 +17,8 @@ end
 
 # https://github.com/protesilaos/ef-themes (ef-dark)
 if [ $theme = ef_dark ]
+    set -g foreground d0d0d0 # 13.6:1   #d0d0d0
+    set -g selection 2a234a # #2a234a (bg-region)
     set -g red ef6560 # 6.7:1    #ef6560
     set -g green 0faa26 # 6.8:1    #0faa26
     set -g yellow bf9032 # 7.25:1   #bf9032

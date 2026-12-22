@@ -2,6 +2,7 @@
 """Currency converter: USD ↔ IDR.
 
 Examples:
+  xe 12.5         # USD → IDR (currency defaults to usd)
   xe 12.5 usd     # USD → IDR
   xe 1000000 idr  # IDR → USD
 """
@@ -30,7 +31,12 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("amount", type=float, help="Amount to convert")
     parser.add_argument(
-        "currency", type=str.lower, choices=["usd", "idr"], help="Currency of amount"
+        "currency",
+        nargs="?",
+        default="usd",
+        type=str.lower,
+        choices=["usd", "idr"],
+        help="Currency of amount (default: usd)",
     )
     return parser.parse_args()
 

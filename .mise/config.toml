@@ -32,6 +32,7 @@ uninstall = "sudo dnf remove"
 "~/.config/umbriel" = { source = "../wm/umbriel", mode = "symlink-each" }
 # Utils
 "~/.local/share/gnupg" = { source = "../utils/gnupg", mode = "symlink-each" }
+"~/.config/fastfetch" = { source = "../utils/fastfetch", mode = "symlink-each" }
 "~/.config/bottom/bottom.toml" = { source = "../utils/bottom/bottom.toml", mode = "symlink" }
 "~/.config/yazi" = { source = "../utils/yazi", mode = "symlink-each" }
 "~/.config/wl-kbptr" = { source = "../utils/wlkbptr", mode = "symlink-each" }

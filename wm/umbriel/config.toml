@@ -161,12 +161,13 @@ match.app_id = "^(zen|app\\.zen_browser\\.zen)$"
 default_workspace = 2
 
 [[window_rule]]
-match.app_id = "^(SilverBullet|plus\\.silverbullet\\.desktop)$"
+match.app_id = "^(silverbullet|SilverBullet|plus\\.silverbullet\\.desktop)$"
 default_workspace = 3
 
 [[window_rule]]
-match.app_id = "^F5 VPN$"
-default_scratchpad = "vpn"
+match.app_id = "^(F5 VPN|F5vpn-ng)$"
+default_workspace = 4
+default_floating = true
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"

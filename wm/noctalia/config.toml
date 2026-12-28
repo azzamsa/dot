@@ -24,7 +24,7 @@ tint_intensity = 0.29999999999999999
 order = ["default"]
 
 [bar.default]
-background_opacity = 0.76999998278915882
+background_opacity = 0.84999998100101948
 center = ["workspaces"]
 end = ["widget", "media", "tray", "network_rx", "group:g1", "volume", "session", "notifications", "clock"]
 font_weight = 500
@@ -33,7 +33,7 @@ margin_ends = 20
 margin_opposite_edge = 3
 padding = 8
 scale = 1.5000000149011612
-start = ["cat_2", "active_window"]
+start = ["group:g2", "active_window"]
 thickness = 45
 widget_spacing = 20
 
@@ -47,6 +47,17 @@ id = "g1"
 members = ["network", "bluetooth"]
 opacity = 1.0
 padding = 5.0
+
+[[bar.default.capsule_group]]
+accordion = true
+accordion_direction = "start"
+border_width = 1.0
+enabled = true
+fill = "surface_container_low"
+id = "g2"
+members = ["cat_2", "wallpaper"]
+opacity = 1.0
+padding = 6.0
 
 [bluetooth]
 connect_when_enabled = true
@@ -107,9 +118,11 @@ type = "imkruma/cookie-clock:clock"
 
 [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
 background = false
-background_color = "surface"
-dateStyle = "hide"
+background_color = "on_primary"
+background_opacity = 0.0
+dateStyle = "bubble"
 dialStyle = "numbers"
+hourHandStyle = "classic"
 secondHandStyle = "hide"
 
 [dock]
@@ -152,13 +165,13 @@ show_running = true
 [hooks]
 
 [hot_corners]
-enabled = false
+enabled = true
 
 [hot_corners.bottom_left]
 action = "launcher"
 
 [hot_corners.bottom_right]
-action = "launcher"
+action = "none"
 
 [hot_corners.top_left]
 action = "command"
@@ -198,7 +211,7 @@ up = ["up"]
 validate = ["return", "kp_enter", "space"]
 
 [lockscreen]
-blur_intensity = 0.5
+blur_intensity = 0.099999997764825821
 blurred_desktop = false
 edge_smoothness = 0.29999999999999999
 enabled = true
@@ -224,7 +237,7 @@ transition_duration = 1500
 [lockscreen_widgets]
 enabled = true
 schema_version = 2
-widget_order = ["lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@WL-1"]
+widget_order = ["lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@WL-1", "lockscreen-widget-0000000000000002"]
 
 [lockscreen_widgets.grid]
 cell_size = 16
@@ -289,11 +302,22 @@ show_session_buttons = true
 show_unlock_hint = true
 show_weather = true
 
+[lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+box_height = 336.0
+box_width = 352.0
+cx = 960.0
+cy = 540.0
+output = "HDMI-A-1"
+placement_height = 1080.0
+placement_width = 1920.0
+rotation = 0.0
+type = "imkruma/cookie-clock:clock"
+
 [nightlight]
 enabled = true
 force = false
 temperature_day = 6500
-temperature_night = 4500
+temperature_night = 5500
 
 [notification]
 background_opacity = 0.96999999999999997
@@ -318,7 +342,7 @@ border = true
 border_color = "outline_variant"
 border_width = 1
 follow_focused_output = false
-hide_delay_ms = 300
+hide_delay_ms = 3000
 offset_x = 20
 offset_y = 8
 orientation = "horizontal"
@@ -355,10 +379,10 @@ enabled = [
   "imkruma/cookie-clock",
   "oldirtty/color_picker",
   "dotnetrob/cat",
-  "ishan0121/wallpaper-deck",
 ]
 
 [shell]
+avatar_path = "~/.face"
 circular_avatar = true
 clipboard_auto_paste = "off"
 clipboard_enabled = true
@@ -465,7 +489,7 @@ enabled = true
 confirm_region = true
 directory = "~/Pictures/Screenshots"
 remember_last_region = true
-skip_annotate_on_copy_save = false
+skip_annotate_on_copy_save = true
 
 [shell.shadow]
 alpha = 0.55000000000000004
@@ -552,6 +576,7 @@ right = "none"
 
 [widget.cat_2]
 cat_color_mode = "custom"
+show_cpu_percent = true
 type = "dotnetrob/cat:cat"
 
 [widget.clock]

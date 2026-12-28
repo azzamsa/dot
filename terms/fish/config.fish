@@ -62,6 +62,10 @@ else
     mise activate fish --shims | source
 end
 
+# Before atuin: its init starts the daemon, which needs CLAUDE_CONFIG_DIR and CODEX_HOME
+# to find the agents' threads.
+source ~/.config/fish/exports.fish
+
 starship init fish | source
 # z is too far to reach
 zoxide init --cmd j fish | source
@@ -69,7 +73,6 @@ atuin init fish | source
 
 # jj util completion fish | source
 
-source ~/.config/fish/exports.fish
 if test -f ~/.local/share/cargo/env.fish
     source ~/.local/share/cargo/env.fish
 end

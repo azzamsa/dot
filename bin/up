@@ -23,14 +23,23 @@ TASKS = {
 }
 
 SELECTED_SYSTEM_PACKAGES = [
+    # Core
     "fish",
-    "mise",
     "starship",
     "zoxide",
     "eza",
-    "yazi",
+    # Wm
+    "noctalia",
+    "umbriel",
+    "noctalia-greeter",
+    "luciole",
+    # Editor
     "neovim",
     "emacs",
+    "gram",
+    # Utils
+    "mise",
+    "yazi",
     "mold",
     "podman-compose",
     "tailscale",

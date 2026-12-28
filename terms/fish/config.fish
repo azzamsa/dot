@@ -11,7 +11,7 @@ set fish_greeting # no greeting
 set -g fish_term24bit 1
 
 # Shorten terminal title
-# (used by Zellij pane/tab titles)
+# Used by Zellij pane/tab titles.
 function fish_title
     set -l max 20
     set -l title (status current-command)
@@ -33,10 +33,6 @@ bind \cH backward-kill-word
 alias .. 'cd ..'
 alias ... 'cd ../..'
 
-alias c clear
-alias g git
-alias sudo 'sudo '
-
 # I don’t want to replace my commands each time I move to a different Linux distro.
 alias in 'sudo dnf install'
 alias out 'sudo dnf remove'
@@ -44,7 +40,7 @@ alias out 'sudo dnf remove'
 alias cin "cargo binstall --no-confirm --no-symlinks --secure"
 alias cout "cargo remove"
 
-alias e nvim
+abbr -a e nvim
 alias r 'mise run' # runner
 alias f nyazi # file
 alias rr root

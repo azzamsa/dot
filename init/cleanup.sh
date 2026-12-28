@@ -23,3 +23,13 @@ if rpm -q --quiet fedora-release-identity-sway; then
     --action=remove fedora-release-sway fedora-release-identity-sway \
     --action=install fedora-release fedora-release-identity-basic
 fi
+
+# The installer's dependencies are now orphans, but autoremove would also take things
+# still in use. Mark those as user-installed first so autoremove keeps them (and their deps):
+# - flatpak*: Flatpak apps. flatpak-selinux / p11-kit-server are only conditional or weak
+#   deps of flatpak, so autoremove wouldn't count them.
+# - openssl (CLI), xdg-user-dirs (~/Downloads etc.), accountsservice (user accounts daemon).
+sudo dnf mark user --skip-unavailable \
+  flatpak flatpak-libs flatpak-selinux p11-kit-server openssl xdg-user-dirs accountsservice
+# No -y: review the list before confirming.
+sudo dnf autoremove

@@ -50,6 +50,8 @@ PERSONAL = [
 # Re-downloadable data that takes time to restore.
 CACHES = [
     ".ollama",
+    # Handy speech-to-text models (downloaded to the Hugging Face cache).
+    ".cache/huggingface/hub",
     ".config/codex",
     ".config/emacs",
     ".config/vesktop",

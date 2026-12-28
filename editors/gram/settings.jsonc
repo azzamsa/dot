@@ -54,9 +54,6 @@
             "editor.gutter.background": "#11111b",
             "status_bar.background": "#11111b",
         },
-        "GitHub Dark": {
-            "editor.background": "#000000",
-        },
     },
     "auto_install_extensions": {
         "basher": true,

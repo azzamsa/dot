@@ -109,7 +109,7 @@ def commands(name: str, full: bool) -> list[list[str]]:
             return [update if full else [*update, *SELECTED_FLATPAK_PACKAGES]]
         case "cargo":
             return [
-                ["cargo", "install-update", "--all", "--locked"],
+                ["cargo", "install-update", "--quiet", "--all", "--locked"],
                 ["rustup", "update", "stable"],
             ]
         case "system":

@@ -37,7 +37,7 @@ alias ... 'cd ../..'
 alias in 'sudo dnf install'
 alias out 'sudo dnf remove'
 
-alias cin "cargo binstall --no-confirm --no-symlinks --secure"
+alias cin "cargo binstall -q --no-confirm --no-symlinks --secure"
 alias cout "cargo remove"
 
 alias r 'mise run' # runner

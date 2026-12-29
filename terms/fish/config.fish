@@ -40,7 +40,6 @@ alias out 'sudo dnf remove'
 alias cin "cargo binstall --no-confirm --no-symlinks --secure"
 alias cout "cargo remove"
 
-abbr -a e nvim
 alias r 'mise run' # runner
 alias f nyazi # file
 alias rr root
@@ -61,6 +60,9 @@ end
 # Before atuin: its init starts the daemon, which needs CLAUDE_CONFIG_DIR and CODEX_HOME
 # to find the agents' threads.
 source ~/.config/fish/exports.fish
+
+# After exports, as it expands to the real editor name.
+abbr -a e $EDITOR
 
 starship init fish | source
 # z is too far to reach

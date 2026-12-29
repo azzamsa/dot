@@ -13,8 +13,9 @@ set -gx HISTFILESIZE 100000
 
 # Editors
 set -gx TERM xterm-256color
-set -gx VISUAL nvim
-set -gx EDITOR nvim
+# The only place to change the default editor.
+set -gx EDITOR ms
+set -gx VISUAL $EDITOR
 
 #
 # Private envs

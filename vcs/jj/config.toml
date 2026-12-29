@@ -3,5 +3,4 @@ name = "Azzam S.A"
 email = "vcs@azzamsa.com"
 
 [ui]
-editor = "nvim"
 diff-editor = "meld"

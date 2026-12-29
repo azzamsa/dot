@@ -13,7 +13,7 @@ set -g fish_term24bit 1
 # Shorten terminal title
 # Used by Zellij pane/tab titles.
 function fish_title
-    set -l max 20
+    set -l max 10
     set -l title (status current-command)
     if test "$title" = fish
         set title (basename $PWD)
@@ -40,6 +40,7 @@ alias out 'sudo dnf remove'
 alias cin "cargo binstall -q --no-confirm --no-symlinks --secure"
 alias cout "cargo remove"
 
+alias g git # old habits die hard
 alias r 'mise run' # runner
 alias f nyazi # file
 alias rr root
@@ -144,6 +145,13 @@ function gcl
 
     git clone --depth 1 $repo_url
     cd $repo_name
+end
+
+# Shorten jjui PATH
+# jjui builds file paths from the logical $PWD, so inside a symlinked repo
+# (e.g. ~/notes) they become `../../../run/media/...`.
+function jjui
+    env PWD=(pwd -P) jjui $argv
 end
 
 #

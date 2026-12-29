@@ -1,0 +1,263 @@
+# Adapted from https://protesilaos.com/emacs/ef-themes, by Protesilaos Stavrou
+# Source: https://github.com/protesilaos/ef-themes/blob/main/ef-dark-theme.el
+# License: GPL-3.0
+
+# Syntax highlighting
+# -------------------
+"attribute" = "red"
+"comment" = "yellow-faint"
+"comment.block.documentation" = "cyan-faint"
+"comment.line.documentation" = "cyan-faint"
+"comment.error" = { fg = "red-warmer", modifiers = ["bold"] }
+"comment.warning" = { fg = "yellow", modifiers = ["bold"] }
+"comment.info" = { fg = "green", modifiers = ["bold"] }
+"comment.hint" = { fg = "cyan", modifiers = ["bold"] }
+
+"constant" = "blue-cooler"
+"constant.character.escape" = "green-warmer"
+"constant.macro" = "red"
+"constructor" = "green-cooler"
+
+"function" = "magenta-warmer"
+"function.call" = "magenta-faint"
+"function.method.call" = "magenta-faint"
+"function.builtin" = "magenta"
+"function.macro" = "red"
+"function.special" = "red"
+
+"keyword" = "magenta-cooler"
+"keyword.directive" = "red"
+"label" = "cyan"
+"namespace" = "fg-main"
+"operator" = "fg-main"
+"punctuation" = "fg-main"
+"punctuation.special" = "green-warmer"
+"special" = "magenta"
+
+"string" = "blue-warmer"
+"string.regexp" = "red"
+"string.special" = "blue-faint"
+"string.special.url" = { fg = "cyan", modifiers = ["underlined"] }
+
+"tag" = "magenta-warmer"
+"type" = "green-cooler"
+"type.builtin" = "green-cooler"
+
+"variable" = "cyan-faint"
+"variable.definition" = "cyan-cooler"
+"variable.declaration" = "cyan-cooler"
+"variable.parameter" = "cyan-cooler"
+"variable.other.member" = "cyan-cooler"
+"variable.builtin" = "magenta"
+"variable.readonly" = "blue-cooler"
+"variable.other.member.readonly" = "blue-cooler"
+
+"markup.heading.marker" = "fg-dim"
+"markup.heading.1" = { fg = "blue", modifiers = ["bold"] }
+"markup.heading.2" = { fg = "magenta-warmer", modifiers = ["bold"] }
+"markup.heading.3" = { fg = "cyan-cooler", modifiers = ["bold"] }
+"markup.heading.4" = { fg = "yellow-cooler", modifiers = ["bold"] }
+"markup.heading.5" = { fg = "magenta-cooler", modifiers = ["bold"] }
+"markup.heading.6" = { fg = "red-cooler", modifiers = ["bold"] }
+"markup.list" = "fg-dim"
+"markup.list.checked" = "green"
+"markup.list.unchecked" = "red-warmer"
+"markup.bold" = { modifiers = ["bold"] }
+"markup.italic" = { modifiers = ["italic"] }
+"markup.strikethrough" = { modifiers = ["crossed_out"] }
+"markup.link.label" = "cyan"
+"markup.link.text" = { fg = "cyan", modifiers = ["underlined"] }
+"markup.link.url" = "fg-alt"
+"markup.quote" = "yellow-faint"
+"markup.raw.block" = { bg = "bg-dim" }
+"markup.raw.inline" = "magenta-warmer"
+
+"diff.plus" = { fg = "fg-added", bg = "bg-added" }
+"diff.plus.gutter" = "green"
+"diff.plus.word" = { bg = "bg-added-refine" }
+"diff.minus" = { fg = "fg-removed", bg = "bg-removed" }
+"diff.minus.gutter" = "red"
+"diff.minus.word" = { bg = "bg-removed-refine" }
+"diff.delta" = { fg = "fg-changed", bg = "bg-changed" }
+"diff.delta.gutter" = "yellow"
+
+# User Interface
+# --------------
+"ui.background" = { bg = "bg-main" }
+"ui.background.separator" = "border"
+"ui.border" = "border"
+"ui.window" = "border"
+
+"ui.text" = "fg-main"
+"ui.text.directory" = "blue"
+"ui.text.symlink" = "cyan"
+"ui.text.focus" = { fg = "fg-main", bg = "bg-completion", modifiers = ["bold"] }
+"ui.text.inactive" = "fg-dim"
+"ui.text.info" = "blue-cooler"
+"ui.link" = { modifiers = ["underlined"] }
+
+"ui.linenr" = "fg-dim"
+"ui.linenr.selected" = { fg = "fg-main", modifiers = ["bold"] }
+"ui.gutter" = { bg = "bg-main" }
+
+"ui.statusline" = { fg = "fg-mode-line-active", bg = "bg-mode-line-active" }
+"ui.statusline.inactive" = { fg = "fg-dim", bg = "bg-dim" }
+"ui.statusline.normal" = { fg = "bg-main", bg = "blue", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "bg-main", bg = "green", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "bg-main", bg = "magenta-warmer", modifiers = ["bold"] }
+"ui.statusline.separator" = "fg-alt"
+
+"ui.bufferline" = { fg = "fg-alt", bg = "bg-alt" }
+"ui.bufferline.active" = { fg = "fg-main", bg = "bg-main", modifiers = ["bold"] }
+"ui.bufferline.background" = { bg = "bg-alt" }
+"ui.breadcrumb" = "fg-dim"
+
+"ui.popup" = { fg = "fg-main", bg = "bg-popup" }
+"ui.popup.info" = { fg = "fg-main", bg = "bg-popup" }
+"ui.help" = { fg = "fg-main", bg = "bg-popup" }
+"ui.menu" = { fg = "fg-main", bg = "bg-popup" }
+"ui.menu.selected" = { fg = "fg-main", bg = "bg-completion", modifiers = ["bold"] }
+"ui.menu.scroll" = { fg = "fg-dim", bg = "bg-alt" }
+"ui.picker.header" = { fg = "fg-main", bg = "bg-alt", modifiers = ["bold"] }
+"ui.picker.header.column" = { fg = "fg-alt", bg = "bg-alt" }
+"ui.picker.header.column.active" = { fg = "fg-main", bg = "bg-alt", modifiers = ["bold"] }
+"ui.picker.match" = { fg = "magenta-warmer", modifiers = ["bold"] }
+"ui.welcome.heading" = "magenta-warmer"
+"ui.welcome.command" = "blue-cooler"
+
+"ui.selection" = { bg = "bg-inactive" }
+"ui.selection.primary" = { bg = "bg-region" }
+"ui.cursor" = { fg = "bg-main", bg = "fg-dim" }
+"ui.cursor.primary" = { fg = "bg-main", bg = "cursor" }
+"ui.cursor.match" = { fg = "fg-main", bg = "bg-paren-match" }
+"ui.cursorline.primary" = { bg = "bg-hl-line" }
+"ui.cursorcolumn.primary" = { bg = "bg-hl-line" }
+"ui.highlight" = { bg = "bg-hl-line" }
+"ui.highlight.symbol" = { bg = "bg-cyan-subtle" }
+"ui.highlight.frameline" = { bg = "bg-yellow-subtle" }
+"ui.debug" = "yellow"
+"ui.debug.active" = "yellow"
+"ui.debug.breakpoint" = "red"
+
+"ui.virtual" = "fg-dim"
+"ui.virtual.indent-guide" = "bg-active"
+"ui.virtual.inlay-hint" = { fg = "fg-dim", modifiers = ["italic"] }
+"ui.virtual.jump-label" = { fg = "bg-main", bg = "magenta-warmer", modifiers = ["bold"] }
+"ui.virtual.ruler" = { bg = "bg-dim" }
+"ui.virtual.whitespace" = "bg-active"
+"tabstop" = { bg = "bg-inactive" }
+
+"diagnostic.error" = { underline = { color = "red-warmer", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "yellow", style = "curl" } }
+"diagnostic.info" = { underline = { color = "green", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "cyan", style = "curl" } }
+"diagnostic.unnecessary" = { modifiers = ["dim"] }
+"diagnostic.deprecated" = { modifiers = ["crossed_out"] }
+"ui.diagnostic.inline.error" = { fg = "red-warmer", bg = "bg-err" }
+"ui.diagnostic.inline.warning" = { fg = "yellow", bg = "bg-warning" }
+"ui.diagnostic.inline.info" = { fg = "green", bg = "bg-info" }
+"ui.diagnostic.inline.hint" = { fg = "cyan", bg = "bg-dim" }
+
+error = "red-warmer"
+warning = "yellow"
+info = "green"
+hint = "cyan"
+
+rainbow = [
+  "green-cooler",
+  "blue",
+  "magenta-warmer",
+  "cyan-cooler",
+  "yellow-cooler",
+  "magenta-cooler",
+  "red-cooler",
+  "green-warmer",
+  "yellow",
+]
+
+[palette]
+# Basic values
+cursor = "#ff76ff"
+bg-main = "#000000"
+bg-dim = "#1a1a1a"
+bg-alt = "#2b2b2b"
+fg-main = "#d0d0d0"
+fg-dim = "#857f8f"
+fg-alt = "#89afef"
+bg-active = "#4b4b4b"
+bg-inactive = "#222222"
+border = "#4f4f5f"
+
+# Common accent foregrounds
+red = "#ef6560"
+red-warmer = "#f47360"
+red-cooler = "#ff5a7a"
+red-faint = "#d56f72"
+green = "#0faa26"
+green-warmer = "#6aad0f"
+green-cooler = "#00a692"
+green-faint = "#61a06c"
+yellow = "#bf9032"
+yellow-warmer = "#d1843f"
+yellow-cooler = "#df8a5a"
+yellow-faint = "#cf9f8f"
+blue = "#3f95f6"
+blue-warmer = "#6a9fff"
+blue-cooler = "#029fff"
+blue-faint = "#7a94df"
+magenta = "#d369af"
+magenta-warmer = "#e580ea"
+magenta-cooler = "#af85ff"
+magenta-faint = "#c58faf"
+cyan = "#4fbaef"
+cyan-warmer = "#6fafff"
+cyan-cooler = "#1dbfcf"
+cyan-faint = "#8aa0df"
+
+# Common accent backgrounds
+bg-red-intense = "#b02930"
+bg-green-intense = "#337133"
+bg-yellow-intense = "#8f5040"
+bg-blue-intense = "#4648d0"
+bg-magenta-intense = "#804fdd"
+bg-cyan-intense = "#2270cf"
+
+bg-red-subtle = "#72002a"
+bg-green-subtle = "#00422a"
+bg-yellow-subtle = "#603000"
+bg-blue-subtle = "#2f2f74"
+bg-magenta-subtle = "#572060"
+bg-cyan-subtle = "#004065"
+
+# Diffs
+bg-added = "#00381f"
+bg-added-faint = "#002910"
+bg-added-refine = "#034f2f"
+bg-added-fringe = "#047847"
+fg-added = "#a0e0a0"
+
+bg-changed = "#363300"
+bg-changed-faint = "#2a1f00"
+bg-changed-refine = "#4a4a00"
+bg-changed-fringe = "#767600"
+fg-changed = "#efef80"
+
+bg-removed = "#4f1119"
+bg-removed-faint = "#380a0f"
+bg-removed-refine = "#781a1f"
+bg-removed-fringe = "#962026"
+fg-removed = "#ffbfbf"
+
+# Special purpose
+bg-mode-line-active = "#2a2a75"
+fg-mode-line-active = "#e0e0ff"
+bg-completion = "#0f2d4a"
+bg-popup = "#0c0c0c"
+bg-hover = "#004a5f"
+bg-hover-secondary = "#551f5a"
+bg-hl-line = "#002435"
+bg-paren-match = "#20577a"
+bg-err = "#461210"  # check with err
+bg-warning = "#3a3004"  # check with warning
+bg-info = "#10350a"  # check with info
+bg-region = "#2a234a"

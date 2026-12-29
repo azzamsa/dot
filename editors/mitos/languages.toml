@@ -1,0 +1,15 @@
+# Spell check is off by default, and words complete only after 7 characters.
+
+[[language]]
+name = "git-commit"
+# Catch typos in commit buffer.
+spelling.languages = ["en_US"]
+# Most English words are shorter than 7 characters, they would never complete.
+word-completion.trigger-length = 3  # default: 7
+
+[[language]]
+name = "jjdescription"
+spelling.languages = [
+  "en_US",
+]  # needs `runtime/queries/jjdescription/spellcheck.scm`
+word-completion.trigger-length = 3  # default: 7

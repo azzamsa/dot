@@ -17,6 +17,7 @@ uninstall = "sudo dnf remove"
 "~/.local/bin" = { source = "../bin", mode = "symlink-each" }
 # Editor
 "~/.config/helix" = { source = "../editors/helix", mode = "symlink-each" }
+"~/.config/mitos" = { source = "../editors/mitos", mode = "symlink-each" }
 "~/.config/zed" = { source = "../editors/zed", mode = "symlink-each", exclude = ["settings.json"] }
 # Only the keys in the source are managed; Zed-written keys stay local
 "~/.config/zed/settings.json/shared" = { source = "../editors/zed/settings.json", merge = true, format = "jsonc" }

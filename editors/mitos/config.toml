@@ -1,0 +1,35 @@
+[editor]
+# How is anyone supposed to know it's `6j` without relative numbers?
+line-number = "relative"
+
+[editor.files.auto-save]
+# It's the 21st century. Why am I still saving files by hand?
+focus-lost = true  # default: false
+after-delay.enable = true  # default: false
+
+[editor.clipboard]
+# I prefer to use single clipboard.
+default-yank-register = "+"
+
+[editor.mouse]
+# Mouse selections go to the clipboard, not the primary selection (`*`)
+yank-register = "+"
+
+[editor.cursor.shape]
+# Tell the modes apart, they all look the same by default.
+normal = "block"
+insert = "bar"
+select = "underline"
+
+[keys.normal]
+# Enter to save, inspired by Nik Rev.
+ret = ":write"
+
+[keys.normal.space]
+# Pick a file in Yazi and open it here.
+# `grep .` fails on empty output, so quitting Yazi opens nothing.
+o = { label = "Open Yazi", command = ":open %sh_interactive{yazi '%{buffer_name}' --chooser-file=/dev/stdout | grep .}" }
+
+[keys.normal.space.g]
+# Save first, so lazygit sees the latest changes. Reload after, it may change files.
+g = [":write-all", ":noop %sh_interactive{lazygit > /dev/tty}", ":reload-all"]

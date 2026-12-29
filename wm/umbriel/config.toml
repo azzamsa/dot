@@ -131,11 +131,13 @@ XCURSOR_SIZE = "24"
 
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad main", repeat = false }
 "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad main", repeat = false }
-"Mod+V" = { action = "scratchpad-toggle vpn", repeat = false }
 
 # Hints
 "Mod+F" = "spawn wl-kbptr -o modes=floating,click -o mode_floating.source=detect"
 "Mod+L" = "spawn wl-kbptr -o modes=tile,click"
+
+# Speech-to-text (Handy)
+"Mod+D" = { action = "spawn handy --toggle-transcription", repeat = false }
 
 [layout]
 extent_presets = [0.333, 0.5, 0.667, 1.0]
@@ -154,7 +156,7 @@ default_workspace = 1
 
 [[window_rule]]
 match.app_id = "^dev.zed.Zed$"
-default_workspace = 2
+default_workspace = 1
 
 [[window_rule]]
 match.app_id = "^(zen|app\\.zen_browser\\.zen)$"
@@ -166,7 +168,7 @@ default_workspace = 3
 
 [[window_rule]]
 match.app_id = "^(F5 VPN|F5vpn-ng)$"
-default_workspace = 4
+default_workspace = 5
 default_floating = true
 
 [[window_rule]]
@@ -198,9 +200,6 @@ default_pinned = true
 
 [[scratchpad]]
 name = "main"
-
-[[scratchpad]]
-name = "vpn"
 
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"

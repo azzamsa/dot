@@ -28,6 +28,7 @@ uninstall = "sudo dnf remove"
 # VCS
 "~/.config/git" = { source = "../vcs/git", mode = "symlink-each" }
 "~/.config/jj" = { source = "../vcs/jj", mode = "symlink-each" }
+"~/.config/jjui" = { source = "../vcs/jjui", mode = "symlink-each" }
 # Window Managers
 "~/.config/noctalia" = { source = "../wm/noctalia", mode = "symlink-each" }
 "~/.config/umbriel" = { source = "../wm/umbriel", mode = "symlink-each" }

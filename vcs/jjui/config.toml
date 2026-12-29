@@ -1,8 +1,32 @@
-[ui.colors]
-# The default was too bright, making underlying text almost unreadable
-"selected" = { bg = "#1e1e2e" }
-"revisions details selected" = { bg = "#1e1e2e" }
+[ui]
+# The full path is too long for Zellij and Kitty tabs
+set_window_title = "base"  # default: true (full path)
 
 [preview]
+show_at_start = true
 # Coming from Magit status, 50.0 is too small
-width_percentage = 85.0  # default: 50.0
+width_percentage = 70.0  # default: 50.0
+# jjui can't wrap the preview itself, so let bat do it
+file_command = [
+  "util",
+  "exec",
+  "--",
+  "sh",
+  "-c",
+  'jj diff --color always -r "$1" "$2" | bat -pp --color=always --theme=ansi -l txt --wrap=character --terminal-width="$3"',
+  "sh",
+  "$change_id",
+  "$file",
+  "$preview_width",
+]
+revision_command = [
+  "util",
+  "exec",
+  "--",
+  "sh",
+  "-c",
+  'jj show --color always -r "$1" | bat -pp --color=always --theme=ansi -l txt --wrap=character --terminal-width="$2"',
+  "sh",
+  "$change_id",
+  "$preview_width",
+]

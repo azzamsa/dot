@@ -6,9 +6,13 @@ sudo dnf install -y bibata-cursor-theme nwg-look xcur2png qt6ct qt5ct
 # sane break
 sudo dnf copr enable -y allanchain/sane-break && sudo dnf install -y sane-break
 # devs
-cargo-binstall bacon
+cargo-binstall -y zellij bacon bob-nvim cargo-edit cargo-update digs \
+  git-delta gitu jj-cli toor
 sudo dnf install -y zed lazygit just
+# language servers, linters, formatters
+cargo-binstall -y dprint rumdl taplo-cli
 # utils
+cargo-binstall -y bilal dua-cli
 sudo dnf install -y bottom steam-devices fastfetch wl-kbptr
 
 # Fish Completions

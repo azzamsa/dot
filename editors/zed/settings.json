@@ -4,11 +4,7 @@
   "buffer_font_family": "Intel One Mono",
   "buffer_font_size": 25,
   "ui_font_size": 20,
-  "vim_mode": true,
-  "helix_mode": false,
-  "vim": {
-    "use_system_clipboard": "always",
-  },
+  "helix_mode": true,
   "languages": {
     "Rust": {
       "inlay_hints": {
@@ -21,7 +17,6 @@
       "enabled": true,
     },
   },
-  "show_edit_predictions": true,
   "minimap": {
     "show": "auto",
   },
@@ -33,8 +28,8 @@
   "lsp_document_colors": "background",
   "theme": {
     "mode": "dark",
-    "light": "Modus Operandi",
-    "dark": "Modus Vivendi",
+    "light": "Ef Light",
+    "dark": "Ef Dark",
   },
   "theme_overrides": {
     // I love Modus's WCAG AAA syntax colors, but its UI chrome feels dated,
@@ -51,14 +46,15 @@
   },
   "auto_install_extensions": {
     "basher": true,
+    "catppuccin": true,
     "catppuccin-icons": true,
     "color-highlight": true,
     "dockerfile": true,
+    "ef-themes": true,
     "elisp": true,
     "fish": true,
     "git-firefly": true,
     "graphql": true,
-    "html": true,
     "jsonnet": true,
     "just": true,
     "make": true,

@@ -1,0 +1,40 @@
+[
+  {
+    "bindings": {
+      "ctrl--": "zed::DecreaseBufferFontSize",
+      "ctrl-=": "zed::IncreaseBufferFontSize",
+      "ctrl-0": "zed::ResetBufferFontSize",
+    },
+  },
+  // Doom Emacs style
+  //
+  // `space p` is paste in Helix mode. Not needed here: the system clipboard
+  // is already used, so plain `p` does the same thing.
+  {
+    "context": "((vim_mode == helix_normal || vim_mode == helix_select) && !menu) || (!Editor && !Terminal)",
+    "bindings": {
+      "space space": "file_finder::Toggle",
+      "space ,": "tab_switcher::Toggle",
+      "space g g": "git_panel::ToggleFocus",
+      "space o p": "project_panel::ToggleFocus",
+      "space o t": "terminal_panel::Toggle",
+      "space p p": "projects::OpenRecent",
+    },
+  },
+  // Enter to save, inspired by Nik Rev (https://github.com/nik-rev).
+  // Only in full editors, so Enter still submits in search bars and code actions.
+  {
+    "context": "Editor && mode == full && vim_mode == helix_normal && !menu && !showing_code_actions",
+    "bindings": {
+      "enter": "workspace::Save",
+    },
+  },
+  // Same as Emacs `C-/`. Replaces toggle comment, use `space c` or `ctrl-c` instead.
+  // `Editor` is needed: its default `ctrl-/` wins over a `Workspace` binding.
+  {
+    "context": "Workspace || Editor || Terminal",
+    "bindings": {
+      "ctrl-/": "terminal_panel::Toggle",
+    },
+  },
+]

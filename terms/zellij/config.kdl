@@ -12,11 +12,41 @@ ui {
     }
 }
 
-// Zellij's own terminal (`zellij terminal`)
 terminal {
-    font "Maple Mono NF"
+    font "IntoneMono Nerd Font Mono"
     font_size 20.5
+    cursor_style "bar"
+    cursor_blink true
+    window_decorations false
+    copy_keys "Ctrl Shift c" "Alt w"
+
     // Vertical breathing room (pixels) around the grid
     padding_top 8
     padding_bottom 8
+    // kitty: 2pt padding + 2pt margin
+    padding_left 6
+    padding_right 6
+
+    // Ef Dark
+    theme {
+        foreground "#d0d0d0"
+        background "#000000"
+        cursor "#ff76ff"
+        black "#000000"
+        red "#ef6560"
+        green "#0faa26"
+        yellow "#bf9032"
+        blue "#3f95f6"
+        magenta "#d369af"
+        cyan "#4fbaef"
+        white "#a6a6a6"
+        bright_black "#595959"
+        bright_red "#f47360"
+        bright_green "#00a692"
+        bright_yellow "#d1843f"
+        bright_blue "#6a9fff"
+        bright_magenta "#af85ff"
+        bright_cyan "#1dbfcf"
+        bright_white "#ffffff"
+    }
 }

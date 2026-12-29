@@ -3,4 +3,8 @@ name = "Azzam S.A"
 email = "vcs@azzamsa.com"
 
 [ui]
-diff-editor = "meld"
+diff-editor = ":builtin"
+
+[templates]
+# Show the full diff in the commit buffer, not just the file names
+draft_commit_description = "builtin_draft_commit_description_with_diff"
